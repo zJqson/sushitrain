@@ -1,0 +1,72 @@
+diff --git a/iosApp/iosApp.swift b/iosApp/iosApp.swift
+index 638dbe5..e645a25 100644
+--- a/iosApp/iosApp.swift
++++ b/iosApp/iosApp.swift
+@@ -44,6 +44,26 @@ struct MetrolistApp: App {
+         if UserDefaults.standard.bool(forKey: "sentryEnabled") {
+             startSentryReporting()
+         }
++        // fork: saved videos: AVFoundation joins YouTube's picture and sound files into one
++        YtJoinerBridge.shared.register(joiner: JTubeJoinerHost())
++        // fork: the full screen button turns the picture. Done in Swift: these calls exist from iOS 16, and Kotlin naming one
++        // of their classes stops the app from starting on iOS 15 (seen on an iPhone 7)
++        NotificationCenter.default.addObserver(forName: Notification.Name("JTubeVideoLandscape"), object: nil, queue: .main) { note in
++            let landscape = (note.userInfo?["landscape"] as? Bool) ?? false
++            guard #available(iOS 16.0, *) else {
++                // iOS 15 has no geometry request: the older way of turning the phone
++                MainActor.assumeIsolated {
++                    let way: UIInterfaceOrientation = landscape ? .landscapeRight : .portrait
++                    UIDevice.current.setValue(way.rawValue, forKey: "orientation")
++                    UIViewController.attemptRotationToDeviceOrientation()
++                }
++                return
++            }
++            MainActor.assumeIsolated {
++                guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
++                scene.requestGeometryUpdate(.iOS(interfaceOrientations: landscape ? .landscapeRight : .portrait))
++            }
++        }
+     }
+ 
+     var body: some Scene {
+@@ -65,6 +85,40 @@ struct MetrolistApp: App {
+     }
+ }
+ 
++/// fork: puts a picture file and a sound file into one MP4 without re-encoding (saved videos).
++private final class JTubeJoinerHost: NSObject, YtJoiner {
++    func join(picture: String, sound: String, output: String, done: YtJoinDone) {
++        let composition = AVMutableComposition()
++        let parts: [(String, AVMediaType)] = [(picture, .video), (sound, .audio)]
++        do {
++            for (path, kind) in parts {
++                let asset = AVURLAsset(url: URL(fileURLWithPath: path), options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
++                guard let track = asset.tracks(withMediaType: kind).first,
++                      let copy = composition.addMutableTrack(withMediaType: kind, preferredTrackID: kCMPersistentTrackID_Invalid)
++                else {
++                    done.finished(problem: kind == .video ? "no picture in the download" : "no sound in the download")
++                    return
++                }
++                try copy.insertTimeRange(CMTimeRange(start: .zero, duration: asset.duration), of: track, at: .zero)
++                if kind == .video { copy.preferredTransform = track.preferredTransform }
++            }
++        } catch {
++            done.finished(problem: error.localizedDescription)
++            return
++        }
++        guard let export = AVAssetExportSession(asset: composition, presetName: AVAssetExportPresetPassthrough) else {
++            done.finished(problem: "this iPhone cannot join the two files")
++            return
++        }
++        export.outputURL = URL(fileURLWithPath: output)
++        export.outputFileType = .mp4
++        export.shouldOptimizeForNetworkUse = true
++        export.exportAsynchronously {
++            done.finished(problem: export.status == .completed ? nil : (export.error?.localizedDescription ?? "the join failed"))
++        }
++    }
++}
++
+ private final class AutomaticBackupAppDelegate: NSObject, UIApplicationDelegate {
+     private static let taskIdentifier = "com.metrolist.automatic-backup"
+     private let settingsChanged = Notification.Name("com.metrolist.automaticBackupSettingsChanged")
