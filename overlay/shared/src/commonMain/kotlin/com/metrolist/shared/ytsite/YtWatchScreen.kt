@@ -1,0 +1,804 @@
+package com.metrolist.shared.ytsite
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import coil3.compose.AsyncImage
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.mobile.MobileMusicVideoSurface
+import com.metrolist.shared.ui.playback.LocalPlaybackController
+import com.metrolist.shared.ui.playback.PlaybackController
+import com.metrolist.shared.ui.playback.PlaybackUiState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+private const val SEEK_STEP_MS = 10_000L
+private const val HOLD_SPEED = 2f
+private val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
+
+/**
+ * The watch page, laid out like YouTube's (measured on the S10 for our own saver page): the video on top (the app's own player
+ * plays it: sound, watch-time reports, background play, lock-screen controls), one-line title, "@channel likes views age
+ * ...more", the channel row with Subscribe and the round action buttons, the comments card, then the next videos.
+ */
+@Composable
+internal fun YtWatchScreen(
+    videoId: String,
+    session: YtSession,
+    repository: YtRepository,
+    loggedIn: Boolean,
+    fullscreen: Boolean,
+    onFullscreen: (Boolean) -> Unit,
+    onSignIn: () -> Unit,
+    onBack: () -> Unit,
+    onOpen: (YtVideo) -> Unit,
+    onChannel: (String, String) -> Unit,
+) {
+    val controller = LocalPlaybackController.current
+    val state by controller.presentationState.collectAsState(initial = controller.state.value)
+    val positions = remember(controller) { controller.positionFlow ?: controller.state.map { it.positionMs }.distinctUntilChanged() }
+    val position by positions.collectAsState(initial = controller.state.value.positionMs)
+
+    var shownId by rememberSaveable(videoId) { mutableStateOf(videoId) }
+    var info by remember(shownId) { mutableStateOf<YtWatchInfo?>(null) }
+    var infoFailed by remember(shownId) { mutableStateOf(false) }
+    var attempt by remember { mutableStateOf(0) }
+    var expanded by remember(shownId) { mutableStateOf(false) }
+    var comments by remember(shownId) { mutableStateOf<YtComments?>(null) }
+    var commentsOpen by remember(shownId) { mutableStateOf(false) }
+    var related by remember(shownId) { mutableStateOf<List<YtVideo>>(emptyList()) }
+    var moreToken by remember(shownId) { mutableStateOf<String?>(null) }
+    val currentId = state.currentSong?.id
+    val isCurrent = currentId == shownId
+
+    // Autoplay moved on from the video on this page to another one that came from these screens: follow it. (Only then:
+    // coming Back to an older page while another video plays must stay on that older page.)
+    var previousId by remember { mutableStateOf(currentId) }
+    LaunchedEffect(currentId) {
+        val previous = previousId
+        previousId = currentId
+        if (currentId != null && currentId != shownId && previous == shownId && session.knows(currentId)) shownId = currentId
+    }
+    LaunchedEffect(shownId, attempt, loggedIn) {
+        infoFailed = false
+        try {
+            val loaded = repository.watch(shownId)
+            session.remember(loaded.related)
+            info = loaded
+            related = loaded.related
+            moreToken = loaded.relatedContinuation
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Throwable) {
+            infoFailed = true
+        }
+    }
+    // The comments card shows the top comment, so load the first page of them with the page.
+    LaunchedEffect(info?.commentsToken) {
+        val token = info?.commentsToken ?: return@LaunchedEffect
+        try {
+            comments = repository.comments(token)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Throwable) {
+            comments = YtComments(emptyList())
+        }
+    }
+    // The "up next" videos become the queue, so the next one starts by itself.
+    LaunchedEffect(info, currentId) {
+        val next = info?.takeIf { it.videoId == currentId }?.related.orEmpty()
+        // a fresh play has only this video queued; later, top the queue up when it is about to run out
+        if (next.isNotEmpty() && (state.queue.size <= 1 || state.currentQueueIndex >= state.queue.lastIndex - 1)) {
+            val queued = state.queue.mapTo(HashSet()) { it.id }
+            controller.addToQueue(next.filter { it.id !in queued && it.id != currentId }.map { it.toSongItem() })
+        }
+    }
+    // Picture on (unless "Audio only"): the player only shows a video after it is asked to. At most twice per video, so a
+    // picture that keeps failing is not asked again and again.
+    var pictureTries by remember(shownId, session.audioOnly) { mutableStateOf(0) }
+    LaunchedEffect(currentId, shownId, session.audioOnly, state.isVideoModeActive) {
+        if (currentId == shownId) {
+            if (session.audioOnly) {
+                if (state.isVideoModeActive) controller.setVideoMode(false)
+            } else if (!state.isVideoModeActive && !state.isVideoResolving && pictureTries < 2) {
+                pictureTries += 1
+                controller.setVideoMode(true)
+            }
+        }
+    }
+
+    val video =
+        session.find(shownId)
+            ?: YtVideo(id = shownId, title = info?.title.orEmpty(), channelName = info?.channelName.orEmpty())
+
+    Column(Modifier.fillMaxSize().background(if (fullscreen) Color.Black else YtBlack)) {
+        YtPlayerBox(
+            video = video,
+            isCurrent = isCurrent,
+            state = state,
+            positionMs = if (isCurrent) position else 0L,
+            controller = controller,
+            fullscreen = fullscreen,
+            modifier = if (fullscreen) Modifier.fillMaxSize() else Modifier.zIndex(1f).fillMaxWidth().aspectRatio(16f / 9f),
+            onBack = onBack, // the shell leaves full screen first, then the page
+            onFullscreen = { onFullscreen(!fullscreen) },
+            onPlayHere = { onOpen(video) },
+        )
+        if (fullscreen) return@Column
+        val opened = comments
+        if (commentsOpen && opened != null) {
+            YtCommentList(
+                countText = info?.commentCountText.orEmpty(),
+                comments = opened,
+                onClose = { commentsOpen = false },
+                onMore = { token ->
+                    val next = repository.comments(token)
+                    comments = YtComments(opened.comments + next.comments, next.continuation)
+                },
+            )
+            return@Column
+        }
+        val listState = rememberLazyListState()
+        LaunchedEffect(listState, moreToken, related.size) {
+            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            val token = moreToken
+            if (token != null && related.isNotEmpty() && last >= listState.layoutInfo.totalItemsCount - 3) {
+                try {
+                    val page = repository.moreRelated(token)
+                    val known = related.mapTo(HashSet()) { it.id }
+                    session.remember(page.videos)
+                    related = related + page.videos.filter { it.id !in known && it.id != shownId }
+                    moreToken = page.continuation.takeIf { it != token && page.videos.isNotEmpty() }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Throwable) {
+                    moreToken = null
+                }
+            }
+        }
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+            item(key = "title") {
+                Text(
+                    info?.title?.ifEmpty { null } ?: video.title,
+                    color = YtWhite,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = if (expanded) 6 else 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(start = 12.dp, top = 14.dp, end = 12.dp),
+                )
+            }
+            item(key = "stats") {
+                YtStatsLine(info, video, onClick = { expanded = !expanded })
+            }
+            if (expanded) {
+                val description = info?.description.orEmpty()
+                item(key = "description") {
+                    Text(
+                        description.ifEmpty { "No description." },
+                        color = if (description.isEmpty()) YtGrey else YtWhite,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(start = 12.dp, top = 10.dp, end = 12.dp),
+                    )
+                }
+            }
+            item(key = "channel") {
+                YtChannelRow(
+                    info = info,
+                    video = video,
+                    session = session,
+                    repository = repository,
+                    loggedIn = loggedIn,
+                    controller = controller,
+                    onSignIn = onSignIn,
+                    onChannel = onChannel,
+                )
+            }
+            val commentsToken = info?.commentsToken
+            if (commentsToken != null) {
+                item(key = "comments") {
+                    YtCommentsCard(info?.commentCountText.orEmpty(), comments) { if (comments != null) commentsOpen = true }
+                }
+            }
+            if (infoFailed) {
+                item(key = "failed") {
+                    Column(Modifier.padding(12.dp)) {
+                        Text("Could not load the rest of the page.", color = YtGrey)
+                        Spacer(Modifier.height(8.dp))
+                        Button(onClick = { attempt += 1 }) { Text("Try again") }
+                    }
+                }
+            } else if (info == null) {
+                item(key = "wait") {
+                    Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = YtRed)
+                    }
+                }
+            }
+            item(key = "gap") { Spacer(Modifier.height(16.dp)) }
+            items(related, key = { "related-" + it.id }) { next ->
+                YtVideoCard(
+                    next,
+                    onClick = {
+                        session.remember(listOf(next))
+                        onOpen(next)
+                    },
+                    onChannel = { onChannel(next.channelId.orEmpty(), next.channelName) },
+                )
+            }
+        }
+    }
+}
+
+/** "@handle  19M likes  1.7B views  16y ago  ...more" on one line; the numbers give way, "more" never does. */
+@Composable
+private fun YtStatsLine(
+    info: YtWatchInfo?,
+    video: YtVideo,
+    onClick: () -> Unit,
+) {
+    val who = info?.channelHandle?.ifEmpty { null } ?: info?.channelName?.ifEmpty { null } ?: video.channelName
+    val likes = info?.likeText.orEmpty()
+    val views = info?.viewsText?.ifEmpty { null } ?: video.viewsText
+    val date = shortAge(info?.dateText?.ifEmpty { null } ?: video.ageText)
+    val rest =
+        listOf(
+            if (likes.isEmpty()) "" else "$likes likes",
+            if (views.isEmpty() || views.contains("view") || views.contains("watching")) views else "$views views",
+            date,
+        ).filter { it.isNotEmpty() }.joinToString("  ")
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 12.dp, top = 9.dp, end = 12.dp),
+    ) {
+        Text(who, color = YtGrey, fontSize = 12.sp, maxLines = 1)
+        if (info?.channelVerified == true) {
+            Icon(MetrolistIcons.Filled.Verified, contentDescription = "Verified", tint = YtGrey, modifier = Modifier.padding(start = 3.dp).size(12.dp))
+        }
+        Text(
+            rest,
+            color = YtGrey,
+            fontSize = 12.sp,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Clip,
+            modifier = Modifier.padding(start = 8.dp).weight(1f, fill = false),
+        )
+        Text("...more", color = YtWhite, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 4.dp))
+    }
+}
+
+/** "15 years ago" as YouTube's watch page writes it: "15y ago". Anything else stays as it is. */
+internal fun shortAge(text: String): String {
+    val match = Regex("""^(.*?)(\d+) (year|month|week|day|hour|minute|second)s? ago$""").find(text.trim()) ?: return text
+    val unit =
+        when (match.groupValues[3]) {
+            "year" -> "y"
+            "month" -> "mo"
+            "week" -> "w"
+            "day" -> "d"
+            "hour" -> "h"
+            "minute" -> "m"
+            else -> "s"
+        }
+    return "${match.groupValues[1]}${match.groupValues[2]}$unit ago"
+}
+
+/** Round channel picture, white Subscribe pill, then like, dislike, share, audio only and the menu. */
+@Composable
+private fun YtChannelRow(
+    info: YtWatchInfo?,
+    video: YtVideo,
+    session: YtSession,
+    repository: YtRepository,
+    loggedIn: Boolean,
+    controller: PlaybackController,
+    onSignIn: () -> Unit,
+    onChannel: (String, String) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val share = LocalYtShare.current
+    val videoId = info?.videoId ?: video.id
+    val channelName = info?.channelName?.ifEmpty { null } ?: video.channelName
+    val channelId = info?.channelId ?: video.channelId
+    var subscribed by remember(channelId, info?.subscribed) { mutableStateOf(info?.subscribed == true) }
+    var like by remember(videoId, info?.likeStatus) { mutableStateOf(info?.likeStatus.orEmpty()) }
+    var menu by remember { mutableStateOf(false) }
+
+    /** Runs a change of the account (subscribe, like); shows it at once and puts it back if YouTube refuses. */
+    fun change(
+        apply: () -> Unit,
+        undo: () -> Unit,
+        send: suspend () -> Unit,
+    ) {
+        if (!loggedIn) {
+            onSignIn()
+            return
+        }
+        apply()
+        scope.launch {
+            try {
+                send()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Throwable) {
+                undo()
+            }
+        }
+    }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, top = 12.dp).height(40.dp),
+    ) {
+        YtAvatar(
+            channelName,
+            info?.channelAvatar ?: video.channelAvatar,
+            Modifier.size(32.dp).clickable(enabled = !channelId.isNullOrEmpty()) { onChannel(channelId.orEmpty(), channelName) },
+        )
+        if (!channelId.isNullOrEmpty()) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .padding(start = 8.dp)
+                        .height(32.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(if (subscribed) YtChip else YtWhite)
+                        .clickable {
+                            val before = subscribed
+                            change({ subscribed = !before }, { subscribed = before }) { repository.setSubscribed(channelId, !before) }
+                        }.padding(horizontal = 12.dp),
+            ) {
+                Text(
+                    if (subscribed) "Subscribed" else "Subscribe",
+                    color = if (subscribed) YtWhite else YtBlack,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                )
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        // the thumb is Material's "thumb down" drawn upside down
+        YtRound(MetrolistIcons.Outlined.ThumbDown, "Like", flip = true, on = like == "LIKE") {
+            val before = like
+            change({ like = if (before == "LIKE") "" else "LIKE" }, { like = before }) { repository.setLiked(videoId, before != "LIKE") }
+        }
+        YtRound(MetrolistIcons.Outlined.ThumbDown, "Dislike", on = like == "DISLIKE") {
+            val before = like
+            change({ like = if (before == "DISLIKE") "" else "DISLIKE" }, { like = before }) { repository.setDisliked(videoId, before != "DISLIKE") }
+        }
+        YtRound(MetrolistIcons.Outlined.Share, "Share") { share(youtubeLink(videoId)) }
+        YtRound(MetrolistIcons.Outlined.Headphones, if (session.audioOnly) "Show video" else "Audio only", on = session.audioOnly) {
+            session.audioOnly = !session.audioOnly
+        }
+        Box {
+            YtRound(MetrolistIcons.Filled.MoreHoriz, "More") { menu = true }
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                if (!channelId.isNullOrEmpty()) {
+                    DropdownMenuItem(text = { Text("Go to channel") }, onClick = { menu = false; onChannel(channelId, channelName) })
+                }
+                val speed = controller.state.value.playbackSpeed
+                for (option in SPEEDS) {
+                    DropdownMenuItem(
+                        text = { Text(if (option == 1f) "Speed: normal" else "Speed: ${speedLabel(option)}") },
+                        trailingIcon = {
+                            if (option == speed) Icon(MetrolistIcons.Filled.Check, contentDescription = null)
+                        },
+                        onClick = { menu = false; controller.setPlaybackSpeed(option) },
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.width(4.dp))
+    }
+}
+
+private fun speedLabel(speed: Float): String = if (speed == speed.toInt().toFloat()) "${speed.toInt()}x" else "${speed}x"
+
+@Composable
+private fun YtRound(
+    icon: ImageVector,
+    label: String,
+    flip: Boolean = false,
+    on: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.size(width = 41.dp, height = 40.dp).clip(CircleShape).background(if (on) YtChip else Color.Transparent).clickable(onClick = onClick),
+    ) {
+        Icon(icon, contentDescription = label, tint = YtWhite, modifier = Modifier.size(24.dp).graphicsLayer { rotationZ = if (flip) 180f else 0f })
+    }
+}
+
+/** YouTube's one compact comments card: count and the top comment; a tap opens the list. */
+@Composable
+private fun YtCommentsCard(
+    countText: String,
+    comments: YtComments?,
+    onClick: () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp, top = 12.dp, end = 12.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(YtPanel)
+            .clickable(onClick = onClick)
+            .padding(start = 12.dp, top = 9.dp, end = 12.dp, bottom = 14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Comments", color = YtWhite, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            if (countText.isNotEmpty()) Text(countText, color = YtGrey, fontSize = 14.sp, modifier = Modifier.padding(start = 8.dp))
+        }
+        val first = comments?.comments?.firstOrNull()
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 10.dp)) {
+            YtAvatar(first?.author?.removePrefix("@").orEmpty(), first?.avatar, Modifier.size(20.dp))
+            Spacer(Modifier.width(12.dp))
+            Text(
+                when {
+                    first != null -> first.text.replace('\n', ' ')
+                    comments == null -> "Loading…"
+                    else -> "No comments"
+                },
+                color = if (first != null) YtWhite else YtGrey,
+                fontSize = 13.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(YtField).padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+        }
+    }
+}
+
+/** The comment list, in place of the page under the video (like YouTube's comment sheet). */
+@Composable
+private fun YtCommentList(
+    countText: String,
+    comments: YtComments,
+    onClose: () -> Unit,
+    onMore: suspend (String) -> Unit,
+) {
+    val listState = rememberLazyListState()
+    var loading by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    LaunchedEffect(listState, comments.comments.size) {
+        val token = comments.continuation
+        if (token != null && !loading && !failed) {
+            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            if (last >= comments.comments.size - 3) {
+                loading = true
+                try {
+                    onMore(token)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Throwable) {
+                    failed = true
+                } finally {
+                    loading = false
+                }
+            }
+        }
+    }
+    Column(Modifier.fillMaxSize()) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(52.dp).padding(start = 16.dp, end = 4.dp)) {
+            Text("Comments", color = YtWhite, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            if (countText.isNotEmpty()) Text(countText, color = YtGrey, fontSize = 14.sp, modifier = Modifier.padding(start = 8.dp))
+            Spacer(Modifier.weight(1f))
+            YtRound(MetrolistIcons.Outlined.Close, "Close comments", onClick = onClose)
+        }
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+            items(comments.comments) { comment ->
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 9.dp)) {
+                    YtAvatar(comment.author.removePrefix("@"), comment.avatar, Modifier.size(36.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("${comment.author}  ${comment.ageText}", color = YtGrey, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(comment.text, color = YtWhite, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 3.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+                            Icon(
+                                MetrolistIcons.Outlined.ThumbDown,
+                                contentDescription = "Likes",
+                                tint = YtGrey,
+                                modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = 180f },
+                            )
+                            Text(comment.likesText, color = YtGrey, fontSize = 12.sp, modifier = Modifier.padding(start = 6.dp))
+                            if (comment.replyCount.isNotEmpty() && comment.replyCount != "0") {
+                                Text(
+                                    if (comment.replyCount == "1") "1 reply" else "${comment.replyCount} replies",
+                                    color = Color(0xFF3EA6FF),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.padding(start = 18.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (loading) {
+                item {
+                    Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = YtRed) }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The picture and its controls: tap shows / hides them, double tap left or right jumps 10 s, holding plays at 2x, the thin red
+ * progress line stays at the bottom edge, "full screen" fills the screen.
+ */
+@Composable
+private fun YtPlayerBox(
+    video: YtVideo,
+    isCurrent: Boolean,
+    state: PlaybackUiState,
+    positionMs: Long,
+    controller: PlaybackController,
+    fullscreen: Boolean,
+    modifier: Modifier,
+    onBack: () -> Unit,
+    onFullscreen: () -> Unit,
+    onPlayHere: () -> Unit,
+) {
+    var controls by remember { mutableStateOf(true) }
+    var boosted by remember { mutableStateOf(false) }
+    var speedBeforeHold by remember { mutableStateOf(1f) }
+    var drag by remember { mutableStateOf<Float?>(null) }
+    val latest by rememberUpdatedState(state)
+    val current by rememberUpdatedState(isCurrent)
+    val duration = if (isCurrent) state.durationMs else 0L
+    val busy = isCurrent && (state.isLoading || state.isVideoResolving)
+
+    LaunchedEffect(controls, state.isPlaying, drag) {
+        if (controls && state.isPlaying && isCurrent && drag == null) {
+            delay(3000)
+            controls = false
+        }
+    }
+    Box(modifier.background(Color.Black)) {
+        if (isCurrent && state.isVideoModeActive) {
+            MobileMusicVideoSurface(Modifier.fillMaxSize(), 0.dp, false, false, null)
+        } else {
+            AsyncImage(
+                model = video.thumbnail ?: "https://i.ytimg.com/vi/${video.id}/hqdefault.jpg",
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+        Box(
+            Modifier.fillMaxSize().pointerInput(Unit) {
+                detectTapGestures(
+                    onTap = { controls = !controls },
+                    onDoubleTap = { offset ->
+                        if (current) {
+                            val step = if (offset.x < size.width / 2) -SEEK_STEP_MS else SEEK_STEP_MS
+                            controller.seekTo((controller.currentPositionMs() + step).coerceAtLeast(0L))
+                        }
+                    },
+                    onLongPress = {
+                        if (current && latest.isPlaying && !boosted) {
+                            boosted = true
+                            speedBeforeHold = latest.playbackSpeed
+                            controller.setPlaybackSpeed(HOLD_SPEED)
+                        }
+                    },
+                    onPress = {
+                        tryAwaitRelease()
+                        if (boosted) {
+                            boosted = false
+                            controller.setPlaybackSpeed(speedBeforeHold)
+                        }
+                    },
+                )
+            },
+        )
+        if (controls) Box(Modifier.fillMaxSize().background(Color(0x55000000)))
+        if (boosted) {
+            Text(
+                "2x ▶▶",
+                color = Color.White,
+                fontSize = 13.sp,
+                modifier =
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(8.dp)
+                        .background(Color(0x99000000), RoundedCornerShape(14.dp))
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+        }
+        if (busy) CircularProgressIndicator(color = Color.White, modifier = Modifier.align(Alignment.Center))
+        if (controls) {
+            YtPlayerButton(MetrolistIcons.Outlined.KeyboardArrowDown, "Back", 28.dp, Modifier.align(Alignment.TopStart).size(48.dp), onClick = onBack)
+            if (!busy) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.align(Alignment.Center)) {
+                    YtPlayerButton(
+                        MetrolistIcons.Filled.SkipNext,
+                        "Previous",
+                        22.dp,
+                        Modifier.size(40.dp),
+                        disc = true,
+                        mirrored = true,
+                        onClick = { if (current) controller.skipToPrevious() },
+                    )
+                    Spacer(Modifier.width(36.dp))
+                    YtPlayerButton(
+                        if (isCurrent && state.isPlaying) MetrolistIcons.Filled.Pause else MetrolistIcons.Filled.PlayArrow,
+                        if (isCurrent && state.isPlaying) "Pause" else "Play",
+                        34.dp,
+                        Modifier.size(56.dp),
+                        disc = true,
+                        onClick = { if (current) controller.togglePlayPause() else onPlayHere() },
+                    )
+                    Spacer(Modifier.width(36.dp))
+                    YtPlayerButton(
+                        MetrolistIcons.Filled.SkipNext,
+                        "Next",
+                        22.dp,
+                        Modifier.size(40.dp),
+                        disc = true,
+                        onClick = { if (current) controller.skipToNext() },
+                    )
+                }
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 12.dp, bottom = 6.dp),
+            ) {
+                if (duration > 0L) {
+                    val shown = drag?.let { (it * duration).toLong() } ?: positionMs
+                    Text("${clock(shown)} / ${clock(duration)}", color = Color.White, fontSize = 13.sp)
+                }
+                Spacer(Modifier.weight(1f))
+                YtPlayerButton(
+                    if (fullscreen) MetrolistIcons.Outlined.FullscreenExit else MetrolistIcons.Outlined.Fullscreen,
+                    "Full screen",
+                    24.dp,
+                    Modifier.size(44.dp),
+                    onClick = onFullscreen,
+                )
+            }
+        }
+        // YouTube's progress line on the bottom edge: with a round handle while the controls show; tap or drag to seek.
+        if (duration > 0L && !video.isLive) {
+            YtSeekBar(
+                progress = drag ?: (positionMs.toFloat() / duration).coerceIn(0f, 1f),
+                handle = controls,
+                onDrag = { drag = it },
+                onSeek = { controller.seekTo((it * duration).toLong()) },
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .then(if (fullscreen) Modifier.padding(horizontal = 12.dp, vertical = 4.dp) else Modifier.offset(y = 12.dp)),
+            )
+        }
+    }
+}
+
+@Composable
+private fun YtSeekBar(
+    progress: Float,
+    handle: Boolean,
+    onDrag: (Float?) -> Unit,
+    onSeek: (Float) -> Unit,
+    modifier: Modifier,
+) {
+    val drag by rememberUpdatedState(onDrag)
+    val seek by rememberUpdatedState(onSeek)
+    Canvas(
+        modifier
+            .height(24.dp)
+            .pointerInput(Unit) { detectTapGestures { seek((it.x / size.width).coerceIn(0f, 1f)) } }
+            .pointerInput(Unit) {
+                var at = 0f
+                detectHorizontalDragGestures(
+                    onDragStart = {
+                        at = (it.x / size.width).coerceIn(0f, 1f)
+                        drag(at)
+                    },
+                    onDragEnd = {
+                        seek(at)
+                        drag(null)
+                    },
+                    onDragCancel = { drag(null) },
+                ) { change, _ ->
+                    at = (change.position.x / size.width).coerceIn(0f, 1f)
+                    drag(at)
+                    change.consume()
+                }
+            },
+    ) {
+        val y = size.height / 2
+        val thickness = (if (handle) 3.dp else 2.dp).toPx()
+        drawLine(Color(0x55FFFFFF), Offset(0f, y), Offset(size.width, y), thickness)
+        drawLine(YtRed, Offset(0f, y), Offset(size.width * progress, y), thickness)
+        if (handle) drawCircle(YtRed, 6.dp.toPx(), Offset(size.width * progress, y))
+    }
+}
+
+@Composable
+private fun YtPlayerButton(
+    icon: ImageVector,
+    label: String,
+    iconSize: Dp,
+    modifier: Modifier,
+    disc: Boolean = false,
+    mirrored: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.clip(CircleShape).background(if (disc) Color(0x88000000) else Color.Transparent).clickable(onClick = onClick),
+    ) {
+        Icon(icon, contentDescription = label, tint = Color.White, modifier = Modifier.size(iconSize).graphicsLayer { scaleX = if (mirrored) -1f else 1f })
+    }
+}
+
+private fun clock(ms: Long): String {
+    val total = (ms / 1000).coerceAtLeast(0)
+    val hours = total / 3600
+    val minutes = (total % 3600) / 60
+    val seconds = total % 60
+    val tail = seconds.toString().padStart(2, '0')
+    return if (hours > 0) "$hours:${minutes.toString().padStart(2, '0')}:$tail" else "$minutes:$tail"
+}
