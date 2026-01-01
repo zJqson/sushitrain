@@ -1,0 +1,1507 @@
+package com.metrolist.shared.ytsite
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.navigation.NavigationBackHandler
+import com.metrolist.shared.ui.playback.LocalPlaybackController
+import com.metrolist.shared.ui.playback.PlaybackController
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+internal enum class YtTab { HOME, SUBSCRIPTIONS, NOTIFICATIONS, YOU }
+
+/** The chips above Subscriptions (YouTube's own, without Shorts and Posts). */
+internal enum class YtSubFilter(
+    val label: String,
+) {
+    ALL("All"),
+    TODAY("Today"),
+    VIDEOS("Videos"),
+    SHORTS("Shorts"),
+    LIVE("Live"),
+    WATCHING("Continue watching"),
+    UNWATCHED("Unwatched"),
+    ;
+
+    fun matches(video: YtVideo): Boolean =
+        when (this) {
+            ALL -> true
+            TODAY -> video.isLive || Regex("""\b(second|minute|hour)s? ago""").containsMatchIn(video.ageText)
+            VIDEOS -> !video.isLive
+            SHORTS -> true // that chip shows the feed's Shorts list instead
+            LIVE -> video.isLive
+            UNWATCHED -> video.watched <= 0f
+            WATCHING -> video.watched > 0f && video.watched < 0.95f
+        }
+}
+
+internal sealed interface YtRoute {
+    data object Search : YtRoute
+
+    data class Watch(
+        val videoId: String,
+    ) : YtRoute
+
+    data class Channel(
+        val id: String,
+        val name: String,
+    ) : YtRoute
+
+    /** A plain list of videos: history, liked videos, watch later or one playlist. */
+    data class Videos(
+        val source: YtSource,
+        val title: String,
+    ) : YtRoute
+
+    data object Playlists : YtRoute
+
+    data object Channels : YtRoute
+
+    data object Downloads : YtRoute
+
+    data object Files : YtRoute
+}
+
+private const val SEEN_KEY = "jtube_subs_seen"
+private const val CHIPS_KEY = "jtube_home_chips"
+private val LIKED = YtRoute.Videos(YtSource.Liked, "Liked videos")
+private val WATCH_LATER = YtRoute.Videos(YtSource.Playlist("WL", "Watch later"), "Watch later")
+
+/** Everything the YouTube screens remember while the app runs (so switching to Music and back loses nothing). */
+@Stable
+internal class YtShellState(
+    private val scope: CoroutineScope,
+    val repository: YtRepository,
+    val downloads: YtDownloads = YtDownloads(),
+    val localFiles: YtLocalFiles? = null,
+    val colour: YtColour = YtColour(null),
+    val saver: YtVideoSaver? = null,
+) {
+    var visible by mutableStateOf(true)
+    internal var tab by mutableStateOf(YtTab.HOME)
+    internal val stack = mutableStateListOf<YtRoute>()
+    val session = YtSession()
+    val home = YtFeed(scope, repository, YtSource.Home)
+    val subscriptions = YtFeed(scope, repository, YtSource.Subscriptions)
+    val history = YtFeed(scope, repository, YtSource.History)
+    val search = YtFeed(scope, repository, YtSource.Search(""))
+    var searchText by mutableStateOf("")
+    var homeChip by mutableStateOf<String?>(null)
+    internal var subscriptionFilter by mutableStateOf(YtSubFilter.ALL)
+    var fullscreen by mutableStateOf(false)
+    var dismissedSongId by mutableStateOf<String?>(null)
+    var loggedIn by mutableStateOf(repository.isLoggedIn())
+    var saved by mutableStateOf<List<YtVideo>>(emptyList())
+    val channels = YtLoad(scope) { repository.subscribedChannels() }
+    val playlists = YtLoad(scope) { repository.playlists() }
+    val inbox = YtLoad(scope) { repository.notifications() }
+    val ownChannel = YtLoad(scope) { repository.ownChannelId().orEmpty() }
+    val unseen = YtLoad(scope) { repository.unseenNotifications() }
+    /** The newest subscriptions video already looked at (the red dot on Subscriptions shows for a newer one). */
+    var seenSubscription by mutableStateOf(Settings.shared.settings.getString(SEEN_KEY, ""))
+        private set
+    /** Home's topic chips: off by default, like the S10's JTube (the gear on You turns them on). */
+    var homeChipsShown by mutableStateOf(Settings.shared.settings.getBoolean(CHIPS_KEY, false))
+        private set
+    var incognito by mutableStateOf(repository.isIncognito())
+        private set
+
+    val newInSubscriptions: Boolean
+        get() = subscriptions.videos.firstOrNull()?.id?.let { it != seenSubscription } == true
+
+    fun sawSubscriptions(videoId: String) {
+        seenSubscription = videoId
+        Settings.shared.settings.putString(SEEN_KEY, videoId)
+    }
+
+    fun showHomeChips(on: Boolean) {
+        homeChipsShown = on
+        Settings.shared.settings.putBoolean(CHIPS_KEY, on)
+        if (!on) {
+            homeChip = null
+            home.show(YtSource.Home)
+        }
+    }
+
+    fun toggleIncognito() {
+        repository.setIncognito(!incognito)
+        incognito = repository.isIncognito()
+    }
+    val homeList = LazyListState()
+    val subscriptionsList = LazyListState()
+    val youList = LazyListState()
+    val savedScroll = LazyListState()
+    val filesScroll = LazyListState()
+    val searchList = LazyListState()
+    val inboxList = LazyListState()
+    val channelList = LazyListState()
+    val playlistList = LazyListState()
+    private val videoLists = HashMap<YtSource, Pair<YtFeed, LazyListState>>()
+
+    /** The list behind a sub page (a channel, liked videos, a playlist), kept while the app runs. */
+    fun list(source: YtSource): Pair<YtFeed, LazyListState> =
+        videoLists.getOrPut(source) {
+            if (source == YtSource.History) history to LazyListState() else YtFeed(scope, repository, source) to LazyListState()
+        }
+
+    fun back() {
+        if (fullscreen) {
+            fullscreen = false
+        } else if (stack.isNotEmpty()) {
+            stack.removeAt(stack.lastIndex)
+        }
+    }
+
+    /** Signed in or out on the app's own pages: every list belongs to someone else now. */
+    fun accountChanged(now: Boolean) {
+        loggedIn = now
+        homeChip = null
+        home.show(YtSource.Home)
+        home.refresh()
+        subscriptions.refresh()
+        history.refresh()
+        videoLists.values.forEach { if (it.first !== history) it.first.refresh() }
+        channels.clear()
+        playlists.clear()
+        inbox.clear()
+        ownChannel.clear()
+        unseen.clear()
+    }
+}
+
+/**
+ * Draws the YouTube screens over the app's own screens (which stay alive underneath: playback, sign-in and settings are
+ * theirs). "Music" (on the You tab) hides them; a small "YouTube" button brings them back.
+ */
+@Composable
+internal fun YtOverlayHost(
+    playbackController: PlaybackController,
+    onSignIn: () -> Unit,
+    onShare: (String) -> Unit,
+    downloads: YtDownloads,
+    localFiles: YtLocalFiles? = rememberYtLocalFiles(),
+    saver: YtVideoSaver? = rememberYtVideoSaver(),
+    content: @Composable () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val state = remember { YtShellState(scope, YtRepository(), downloads, localFiles, YtColour(ytPcAddress()?.let { YtHttpColourSource(it) }), saver) }
+    Box(Modifier.fillMaxSize()) {
+        content()
+        // The first-run pages of the app must stay usable.
+        if (Settings.shared.iosOnboardingComplete) {
+            if (state.visible) {
+                CompositionLocalProvider(LocalPlaybackController provides playbackController, LocalYtShare provides onShare) {
+                    YtShell(state, playbackController, onSignIn = {
+                        state.visible = false
+                        onSignIn()
+                    })
+                }
+            } else {
+                YtReturnButton(Modifier.align(Alignment.TopCenter)) { state.visible = true }
+            }
+        }
+    }
+}
+
+@Composable
+private fun YtReturnButton(
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            modifier
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(top = 4.dp)
+                .background(Color(0xCC000000), RoundedCornerShape(16.dp))
+                .clickable(onClick = onClick)
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+    ) {
+        Icon(MetrolistIcons.Filled.PlayArrow, contentDescription = null, tint = YtRed, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(4.dp))
+        Text("YouTube", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+internal fun YtShell(
+    state: YtShellState,
+    controller: PlaybackController,
+    onSignIn: () -> Unit,
+) {
+    val player by controller.presentationState.collectAsState(initial = controller.state.value)
+    val top = state.stack.lastOrNull()
+    LaunchedEffect(state) {
+        state.downloads.saved.collect { list ->
+            // a saved copy knows less (no views, no channel picture): never overwrite what the site told us
+            state.session.remember(list.filterNot { state.session.knows(it.id) })
+            state.saved = list
+        }
+    }
+    // what the bar's badges need, asked once like the YouTube app does when it opens
+    LaunchedEffect(state.loggedIn) {
+        if (state.loggedIn) {
+            state.unseen.ensure()
+            if (!state.subscriptions.loadedOnce && !state.subscriptions.loading) state.subscriptions.refresh()
+        }
+    }
+    // Signing in (or out) on the app's own pages changes every list.
+    LaunchedEffect(state.visible) {
+        val now = state.repository.isLoggedIn()
+        if (now != state.loggedIn) state.accountChanged(now)
+    }
+
+    // The full-screen button turns the screen (only on changes, so opening the app never forces a way up).
+    var turned by remember { mutableStateOf(false) }
+    LaunchedEffect(state.fullscreen) {
+        if (state.fullscreen != turned) {
+            turned = state.fullscreen
+            requestVideoLandscape(state.fullscreen)
+        }
+    }
+    // The iPhone's swipe from the left edge goes back one page (or leaves full screen).
+    NavigationBackHandler(enabled = top != null || state.fullscreen, onBack = { state.back() })
+
+    fun open(video: YtVideo) {
+        state.session.remember(listOf(video))
+        state.dismissedSongId = null
+        // The player only shows a picture when this setting is on.
+        Settings.shared.musicVideoPlaybackEnabled = true
+        if (controller.state.value.currentSong?.id != video.id) {
+            val item = video.toSongItem()
+            controller.play(item, listOf(item))
+        } else {
+            controller.resumePlayback()
+        }
+        if (!state.session.audioOnly) controller.setVideoMode(true)
+        if (state.stack.lastOrNull() != YtRoute.Watch(video.id)) state.stack.add(YtRoute.Watch(video.id))
+    }
+
+    fun go(route: YtRoute) {
+        if (state.stack.lastOrNull() != route) state.stack.add(route)
+    }
+
+    fun openChannel(
+        id: String?,
+        name: String,
+    ) {
+        if (!id.isNullOrEmpty()) go(YtRoute.Channel(id, name))
+    }
+
+    val playFile: (YtLocalFile) -> Unit = { file ->
+        // one sound at a time: the music stops for a file of the folder
+        if (player.isPlaying) controller.togglePlayPause()
+        state.localFiles?.play?.invoke(file)
+    }
+    val music: () -> Unit = { state.visible = false }
+
+    val savedVideos = state.saver?.saved?.collectAsState()?.value.orEmpty()
+    YtTheme {
+        CompositionLocalProvider(LocalYtDownloadedIds provides savedVideos.mapTo(HashSet()) { it.video.id }) {
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                // a phone held sideways shows a video full screen, as YouTube does
+                val fullscreen = state.fullscreen || (maxWidth > maxHeight && top is YtRoute.Watch)
+                Box(Modifier.fillMaxSize().background(if (fullscreen) Color.Black else YtBlack).pointerInput(Unit) { detectTapGestures { } }) {
+                    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                        Box(Modifier.weight(1f).fillMaxWidth()) {
+                            when (top) {
+                                null ->
+                                    when (state.tab) {
+                                        YtTab.HOME -> YtHomePage(state, ::open, ::openChannel, onSignIn)
+                                        YtTab.SUBSCRIPTIONS -> YtSubscriptionsPage(state, ::open, ::openChannel, ::go, onSignIn)
+                                        YtTab.NOTIFICATIONS -> YtNotificationsPage(state, ::open, ::go, onSignIn)
+                                        YtTab.YOU -> YtYouPage(state, ::open, ::openChannel, ::go, onSignIn, music)
+                                    }
+
+                                YtRoute.Search -> YtSearchPage(state, ::open, ::openChannel)
+
+                                is YtRoute.Watch ->
+                                    YtWatchScreen(
+                                        videoId = top.videoId,
+                                        session = state.session,
+                                        repository = state.repository,
+                                        loggedIn = state.loggedIn,
+                                        fullscreen = fullscreen,
+                                        onFullscreen = {
+                                            state.fullscreen = it
+                                            if (!it) requestVideoLandscape(false)
+                                        },
+                                        onSignIn = onSignIn,
+                                        onBack = { state.back() },
+                                        onOpen = ::open,
+                                        onChannel = { id, name -> openChannel(id, name) },
+                                        savedIds = state.saved.mapTo(HashSet()) { it.id },
+                                        onSave = state.downloads.save,
+                                        saver = state.saver,
+                                        onSavedList = {
+                                            state.stack.clear()
+                                            state.tab = YtTab.YOU
+                                            go(YtRoute.Downloads)
+                                        },
+                                        colour = state.colour,
+                                    )
+
+                                is YtRoute.Channel -> YtChannelPage(state, top, ::open, ::go, onSignIn)
+
+                                is YtRoute.Videos -> YtVideosPage(state, top, ::open, ::openChannel, ::go)
+
+                                YtRoute.Playlists -> YtPlaylistsPage(state, ::go)
+
+                                YtRoute.Channels -> YtChannelsPage(state, ::openChannel, ::go)
+
+                                YtRoute.Downloads ->
+                                    Column(Modifier.fillMaxSize()) {
+                                        YtPageHeader("Downloads", onBack = { state.back() }, onSearch = { go(YtRoute.Search) })
+                                        YtSavedList(state.saved, state.savedScroll, ::open, state.saver) {}
+                                    }
+
+                                YtRoute.Files ->
+                                    Column(Modifier.fillMaxSize()) {
+                                        YtPageHeader("Files", onBack = { state.back() })
+                                        state.localFiles?.let { YtFilesList(it, state.filesScroll, playFile) }
+                                    }
+                            }
+                        }
+                        val song = player.currentSong
+                        if (!fullscreen && song != null && top !is YtRoute.Watch && state.dismissedSongId != song.id) {
+                            YtMiniPlayer(
+                                thumbnail = song.thumbnail,
+                                title = song.title,
+                                channel = song.artists.joinToString { it.name },
+                                isPlaying = player.isPlaying,
+                                onClick = {
+                                    val known = state.session.find(song.id)
+                                    if (known != null) go(YtRoute.Watch(known.id)) else state.visible = false
+                                },
+                                onToggle = { controller.togglePlayPause() },
+                                onClose = {
+                                    controller.pausePlayback()
+                                    state.dismissedSongId = song.id
+                                },
+                            )
+                        }
+                        // the S10's empty search page has no bottom bar (only its results do)
+                        val typing = top == YtRoute.Search && (state.search.source as? YtSource.Search)?.query.isNullOrEmpty()
+                        if (!fullscreen && top !is YtRoute.Watch && !typing) YtBottomBar(state)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A round icon button of the headers (24 dp icon in a 48 dp touch area). */
+@Composable
+private fun YtBarButton(
+    icon: ImageVector,
+    label: String,
+    modifier: Modifier = Modifier.size(48.dp),
+    /** A number on the icon (the bell). */
+    badge: Int = 0,
+    onClick: () -> Unit,
+) {
+    // a clipped circle would cut the badge off at its corner
+    Box(modifier.then(if (badge > 0) Modifier else Modifier.clip(CircleShape)).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        YtBadged(count = badge) { Icon(icon, contentDescription = label, tint = Color.White, modifier = Modifier.size(26.dp)) }
+    }
+}
+
+/** The logo left and search right: the header of Home and Subscriptions. */
+@Composable
+private fun YtTopBar(onSearch: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, bottom = 8.dp).height(48.dp)) {
+        YtLogo()
+        Spacer(Modifier.weight(1f))
+        YtBarButton(YtIcons.Search, "Search", onClick = onSearch)
+    }
+}
+
+/** A sub page's header: back, the title, search. */
+@Composable
+private fun YtPageHeader(
+    title: String,
+    onBack: () -> Unit,
+    onSearch: (() -> Unit)? = null,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(56.dp).padding(start = 4.dp)) {
+        YtBarButton(YtIcons.Back, "Back", onClick = onBack)
+        Text(
+            title,
+            color = Color.White,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(start = 8.dp),
+        )
+        if (onSearch != null) YtBarButton(YtIcons.Search, "Search", onClick = onSearch)
+    }
+}
+
+@Composable
+private fun YtHomePage(
+    state: YtShellState,
+    onOpen: (YtVideo) -> Unit,
+    onChannel: (String?, String) -> Unit,
+    onSignIn: () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    Column(Modifier.fillMaxSize()) {
+        YtTopBar(onSearch = { state.stack.add(YtRoute.Search) })
+        val chips = state.home.chips
+        val header: (@Composable () -> Unit)? =
+            if (!state.homeChipsShown || chips.size < 2) {
+                null
+            } else {
+                {
+                    YtChipRow(chips.map { it.label }, state.homeChip ?: chips.first().label) { label ->
+                        val chip = chips.first { it.label == label }
+                        val token = chip.token
+                        state.homeChip = label
+                        state.home.show(if (token == null || chip == chips.first()) YtSource.Home else YtSource.Chip(label, token))
+                        scope.launch { state.homeList.scrollToItem(0) }
+                    }
+                }
+            }
+        YtVideoList(
+            feed = state.home,
+            listState = state.homeList,
+            onOpen = onOpen,
+            onChannel = { onChannel(it.channelId, it.channelName) },
+            header = header,
+            emptyContent = {
+                if (!state.loggedIn) {
+                    YtSignInCard(onSignIn)
+                } else {
+                    Text("Nothing here yet.", color = YtGrey, modifier = Modifier.padding(24.dp))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun YtSubscriptionsPage(
+    state: YtShellState,
+    onOpen: (YtVideo) -> Unit,
+    onChannel: (String?, String) -> Unit,
+    onRoute: (YtRoute) -> Unit,
+    onSignIn: () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(state.loggedIn) { if (state.loggedIn) state.channels.ensure() }
+    val newest = state.subscriptions.videos.firstOrNull()?.id
+    LaunchedEffect(newest) { if (newest != null) state.sawSubscriptions(newest) }
+    Column(Modifier.fillMaxSize()) {
+        YtTopBar(onSearch = { onRoute(YtRoute.Search) })
+        val choice = state.subscriptionFilter
+        val header: (@Composable () -> Unit)? =
+            if (!state.loggedIn) {
+                null
+            } else {
+                {
+                    Column(Modifier.fillMaxWidth()) {
+                        val channels = state.channels.value.orEmpty()
+                        if (channels.isNotEmpty()) {
+                            // a blue dot: that channel has an unwatched video of the last day
+                            val fresh =
+                                state.subscriptions.videos
+                                    .filter { it.watched <= 0f && YtSubFilter.TODAY.matches(it) }
+                                    .mapNotNullTo(HashSet()) { it.channelId }
+                            YtChannelStrip(channels, fresh, onChannel = { onChannel(it.id, it.name) }, onAll = { onRoute(YtRoute.Channels) })
+                        }
+                        YtChipRow(YtSubFilter.entries.map { it.label }, choice.label) { label ->
+                            state.subscriptionFilter = YtSubFilter.entries.first { it.label == label }
+                            scope.launch { state.subscriptionsList.scrollToItem(0) }
+                        }
+                    }
+                }
+            }
+        YtVideoList(
+            feed = state.subscriptions,
+            listState = state.subscriptionsList,
+            onOpen = onOpen,
+            onChannel = { onChannel(it.channelId, it.channelName) },
+            header = header,
+            filter = { choice.matches(it) },
+            filterKey = choice,
+            override = if (choice == YtSubFilter.SHORTS) state.subscriptions.shorts else null,
+            emptyContent = {
+                if (!state.loggedIn) {
+                    YtSignInCard(onSignIn)
+                } else {
+                    Text("Nothing here yet.", color = YtGrey, modifier = Modifier.padding(24.dp))
+                }
+            },
+        )
+    }
+}
+
+/** The round pictures of the subscribed channels, with "All" at the right end. */
+@Composable
+private fun YtChannelStrip(
+    channels: List<YtChannelTile>,
+    fresh: Set<String>,
+    onChannel: (YtChannelTile) -> Unit,
+    onAll: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth().height(100.dp)) {
+        LazyRow(Modifier.weight(1f), contentPadding = PaddingValues(start = 4.dp)) {
+            items(channels, key = { it.id }) { channel ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.width(72.dp).clickable { onChannel(channel) }.padding(top = 2.dp),
+                ) {
+                    Box {
+                        YtAvatar(channel.name, channel.avatar, Modifier.size(56.dp))
+                        if (channel.id in fresh) {
+                            Box(Modifier.align(Alignment.BottomEnd).size(13.dp).clip(CircleShape).background(YtBlack).padding(2.dp)) {
+                                Box(Modifier.fillMaxSize().clip(CircleShape).background(YtBlue))
+                            }
+                        }
+                    }
+                    Text(
+                        channel.name,
+                        color = YtWhite,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(start = 4.dp, top = 14.dp, end = 4.dp),
+                    )
+                }
+            }
+        }
+        Box(Modifier.width(48.dp).height(60.dp).clickable(onClick = onAll), contentAlignment = Alignment.Center) {
+            Text("All", color = YtBlue, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
+    }
+}
+
+@Composable
+private fun YtChannelsPage(
+    state: YtShellState,
+    onChannel: (String?, String) -> Unit,
+    onRoute: (YtRoute) -> Unit,
+) {
+    LaunchedEffect(Unit) { state.channels.ensure() }
+    Column(Modifier.fillMaxSize()) {
+        YtPageHeader("Subscriptions", onBack = { state.back() }, onSearch = { onRoute(YtRoute.Search) })
+        val channels = state.channels.value
+        if (channels == null) {
+            YtWaiting(state.channels)
+        } else {
+            LazyColumn(state = state.channelList, modifier = Modifier.fillMaxSize()) {
+                items(channels, key = { it.id }) { channel ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().clickable { onChannel(channel.id, channel.name) }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    ) {
+                        YtAvatar(channel.name, channel.avatar, Modifier.size(40.dp))
+                        Text(channel.name, color = YtWhite, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A spinner while something loads, or what went wrong with a way to try again. */
+@Composable
+private fun YtWaiting(load: YtLoad<*>) {
+    val error = load.error
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(32.dp)) {
+        if (error != null) {
+            Text(error, color = YtGrey)
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = { load.refresh() }) { Text("Try again") }
+        } else {
+            CircularProgressIndicator(color = YtRed)
+        }
+    }
+}
+
+@Composable
+private fun YtNotificationsPage(
+    state: YtShellState,
+    onOpen: (YtVideo) -> Unit,
+    onRoute: (YtRoute) -> Unit,
+    onSignIn: () -> Unit,
+) {
+    LaunchedEffect(state.loggedIn) {
+        if (state.loggedIn) {
+            state.inbox.ensure()
+            state.unseen.put(0)
+        }
+    }
+    Column(Modifier.fillMaxSize()) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(56.dp).padding(start = 16.dp)) {
+            Text("Notifications", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.weight(1f))
+            YtBarButton(YtIcons.Search, "Search", onClick = { onRoute(YtRoute.Search) })
+        }
+        val list = state.inbox.value
+        when {
+            !state.loggedIn -> YtSignInCard(onSignIn)
+            list == null -> YtWaiting(state.inbox)
+            list.isEmpty() -> Text("No notifications.", color = YtGrey, modifier = Modifier.padding(24.dp))
+            else ->
+                LazyColumn(state = state.inboxList, modifier = Modifier.fillMaxSize()) {
+                    items(list) { note ->
+                        YtNotificationRow(note) {
+                            val id = note.videoId ?: return@YtNotificationRow
+                            val title = note.text.substringAfter(": ", note.text)
+                            val channel = note.text.substringBefore(" uploaded", "").trim()
+                            onOpen(YtVideo(id = id, title = title, thumbnail = note.thumbnail, channelName = channel, channelAvatar = note.avatar))
+                        }
+                    }
+                }
+        }
+    }
+}
+
+@Composable
+private fun YtNotificationRow(
+    note: YtNotification,
+    onClick: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth().clickable(enabled = note.videoId != null, onClick = onClick).padding(vertical = 10.dp)) {
+        Box(Modifier.width(16.dp).height(48.dp), contentAlignment = Alignment.Center) {
+            if (note.unread) Box(Modifier.size(6.dp).clip(CircleShape).background(YtBlue))
+        }
+        YtAvatar(note.text, note.avatar, Modifier.size(48.dp))
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Text(note.text, color = YtWhite, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            if (note.ageText.isNotEmpty()) Text(note.ageText, color = YtGrey, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+        }
+        AsyncImage(
+            model = note.thumbnail,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.padding(end = 12.dp).width(86.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(6.dp)).background(YtChip),
+        )
+    }
+}
+
+/** The "You" tab: the account, history and playlists as rows of cards, then the list of places. */
+@Composable
+private fun YtYouPage(
+    state: YtShellState,
+    onOpen: (YtVideo) -> Unit,
+    onChannel: (String?, String) -> Unit,
+    onRoute: (YtRoute) -> Unit,
+    onSignIn: () -> Unit,
+    onMusic: () -> Unit,
+) {
+    val loggedIn = state.loggedIn
+    val liked = state.list(LIKED.source).first
+    val later = state.list(WATCH_LATER.source).first
+    LaunchedEffect(loggedIn) {
+        if (loggedIn) {
+            for (feed in listOf(state.history, liked, later)) if (!feed.loadedOnce && !feed.loading) feed.refresh()
+            state.playlists.ensure()
+            state.ownChannel.ensure()
+        }
+    }
+    val uri = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
+    val channelId = state.ownChannel.value.orEmpty()
+    val account = remember(loggedIn) { state.repository.account() }
+    var creating by remember { mutableStateOf(false) }
+    var createFailed by remember { mutableStateOf(false) }
+    if (creating) {
+        YtNewPlaylist { name ->
+            creating = false
+            if (name != null) {
+                createFailed = false
+                scope.launch {
+                    try {
+                        state.repository.createPlaylist(name)
+                        state.playlists.refresh()
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Throwable) {
+                        createFailed = true
+                    }
+                }
+            }
+        }
+    }
+    LazyColumn(state = state.youList, modifier = Modifier.fillMaxSize()) {
+        item(key = "top") {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                if (loggedIn) {
+                    YtBarButton(YtIcons.Bell, "Open notifications", badge = state.unseen.value ?: 0, onClick = { state.tab = YtTab.NOTIFICATIONS })
+                }
+                YtBarButton(YtIcons.Search, "Search", onClick = { onRoute(YtRoute.Search) })
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    YtBarButton(YtIcons.Gear, "Settings", onClick = { menu = true })
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text("Account and sign-in") }, onClick = { menu = false; onSignIn() })
+                        DropdownMenuItem(
+                            text = { Text("Topic chips on Home: ${if (state.homeChipsShown) "on" else "off"}") },
+                            onClick = { menu = false; state.showHomeChips(!state.homeChipsShown) },
+                        )
+                        DropdownMenuItem(text = { Text("Music app and its settings") }, onClick = { menu = false; onMusic() })
+                    }
+                }
+                Spacer(Modifier.width(4.dp))
+            }
+        }
+        if (loggedIn) {
+            item(key = "account") {
+                Row(Modifier.fillMaxWidth().padding(start = 12.dp, top = 12.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    YtAvatar(account.name, account.avatar, Modifier.size(72.dp))
+                    Column(Modifier.padding(start = 12.dp)) {
+                        Text(account.name.ifEmpty { "You" }, color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                            if (account.handle.isNotEmpty()) Text(account.handle, color = YtWhite, fontSize = 13.sp, maxLines = 1)
+                            if (channelId.isNotEmpty()) {
+                                Text(
+                                    "  •  View channel",
+                                    color = YtGrey,
+                                    fontSize = 13.sp,
+                                    maxLines = 1,
+                                    modifier = Modifier.clickable { onChannel(channelId, account.name) },
+                                )
+                                Icon(YtIcons.Chevron, contentDescription = null, tint = YtGrey, modifier = Modifier.size(16.dp))
+                            }
+                        }
+                    }
+                }
+            }
+            item(key = "pills") {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
+                ) {
+                    item { YtPill(YtIcons.Person, "Switch account", onClick = onSignIn) }
+                    item { YtPill(null, "Google Account", letter = "G") { runCatching { uri.openUri("https://myaccount.google.com/") } } }
+                    item {
+                        YtPill(YtIcons.Incognito, if (state.incognito) "Turn off Incognito" else "Turn on Incognito") { state.toggleIncognito() }
+                    }
+                }
+                if (state.incognito) {
+                    Text("Incognito: what you watch is not saved to your history.", color = YtGrey, fontSize = 12.sp, modifier = Modifier.padding(start = 16.dp, top = 8.dp))
+                }
+            }
+            item(key = "history title") { YtSectionHeader("History", onClick = { onRoute(YtRoute.Videos(YtSource.History, "History")) }) }
+            item(key = "history") {
+                val videos = state.history.videos
+                when {
+                    videos.isNotEmpty() ->
+                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            items(videos.take(SHELF), key = { it.id }) { video ->
+                                YtShelfCard(video, onClick = { onOpen(video) }, onChannel = { onChannel(video.channelId, video.channelName) })
+                            }
+                        }
+
+                    state.history.loading -> Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = YtRed) }
+
+                    else -> Text(state.history.error ?: "No history yet.", color = YtGrey, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp))
+                }
+            }
+            item(key = "playlists title") {
+                YtSectionHeader("Playlists", onClick = { onRoute(YtRoute.Playlists) }) {
+                    YtBarButton(YtIcons.Plus, "New playlist", Modifier.size(40.dp)) { creating = true }
+                }
+                if (createFailed) Text("Could not make the playlist.", color = YtGrey, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp))
+            }
+            item(key = "playlists") {
+                // the account's own order, with Liked videos first as on the phone
+                val own = state.playlists.value.orEmpty().filter { it.id != "LL" }
+                val cards = if (own.any { it.id == "WL" }) own else own + YtPlaylist("WL", "Watch later", detail = "Private")
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    item {
+                        val count = liked.countText.takeWhile { it.isDigit() || it == ',' }
+                        YtPlaylistCard("LL", "Liked videos", "Private", liked.videos.firstOrNull()?.thumbnail, liked = true, count = count) { onRoute(LIKED) }
+                    }
+                    items(cards, key = { it.id }) { list ->
+                        val watchLater = list.id == "WL"
+                        val picture = list.thumbnail ?: if (watchLater) later.videos.firstOrNull()?.thumbnail else null
+                        YtPlaylistCard(list.id, list.title, list.detail.ifEmpty { "Playlist" }, picture, count = list.countText) {
+                            onRoute(if (watchLater) WATCH_LATER else YtRoute.Videos(YtSource.Playlist(list.id, list.title), list.title))
+                        }
+                    }
+                }
+            }
+            item(key = "places") { Spacer(Modifier.height(20.dp)) }
+        } else {
+            item(key = "signin") { YtSignInCard(onSignIn) }
+        }
+        if (loggedIn && channelId.isNotEmpty()) {
+            item(key = "your videos") { YtMenuRow(YtIcons.YourVideos, "Your videos") { onChannel(channelId, account.name) } }
+        }
+        item(key = "downloads") { YtMenuRow(YtIcons.Download, "Downloads") { onRoute(YtRoute.Downloads) } }
+        if (state.localFiles != null) {
+            item(key = "files") { YtMenuRow(YtIcons.Folder, "Files") { onRoute(YtRoute.Files) } }
+        }
+        item(key = "music") { YtMenuRow(YtIcons.Music, "Music") { onMusic() } }
+        item(key = "end") { Spacer(Modifier.height(12.dp)) }
+    }
+}
+
+private const val SHELF = 20
+
+@Composable
+private fun YtPill(
+    icon: ImageVector?,
+    label: String,
+    letter: String = "",
+    onClick: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(16.dp)).background(YtCard).clickable(onClick = onClick).padding(horizontal = 10.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.padding(end = 5.dp).size(18.dp))
+        }
+        if (letter.isNotEmpty()) Text(letter, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = 5.dp))
+        Text(label, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+    }
+}
+
+@Composable
+private fun YtSectionHeader(
+    title: String,
+    onClick: () -> Unit,
+    trailing: @Composable () -> Unit = {},
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 8.dp).height(32.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable(onClick = onClick).padding(start = 16.dp, end = 8.dp)) {
+            Text(title, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Icon(YtIcons.Chevron, contentDescription = null, tint = Color.White, modifier = Modifier.padding(start = 4.dp).size(20.dp))
+        }
+        Spacer(Modifier.weight(1f))
+        trailing()
+        Spacer(Modifier.width(12.dp))
+    }
+}
+
+/** A history card: the picture, two lines of title, the channel. */
+@Composable
+private fun YtShelfCard(
+    video: YtVideo,
+    onClick: () -> Unit,
+    onChannel: () -> Unit,
+) {
+    Column(Modifier.width(144.dp).clickable(onClick = onClick)) {
+        YtThumbnail(video, Modifier.width(144.dp).height(81.dp).clip(RoundedCornerShape(10.dp)))
+        Row(Modifier.padding(top = 8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(video.title, color = YtWhite, fontSize = 14.sp, lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (video.channelName.isNotEmpty()) {
+                    Text(video.channelName, color = YtGrey, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
+            YtCardMenu(video, onChannel)
+        }
+    }
+}
+
+/** A playlist card with the little "stack" line above the picture and its three dots. */
+@Composable
+private fun YtPlaylistCard(
+    id: String,
+    title: String,
+    detail: String,
+    thumbnail: String?,
+    liked: Boolean = false,
+    count: String = "",
+    onClick: () -> Unit,
+) {
+    var menu by remember { mutableStateOf(false) }
+    val share = LocalYtShare.current
+    Column(Modifier.width(144.dp).clickable(onClick = onClick)) {
+        Box(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)).background(Color(0xFF5C6774)))
+        Box(Modifier.padding(top = 1.dp).width(144.dp).height(81.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF182635))) {
+            if (thumbnail != null) AsyncImage(model = thumbnail, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            val number = count.takeWhile { it.isDigit() || it == ',' }
+            if (liked) {
+                Box(Modifier.fillMaxSize().background(Color(0x66000000)))
+                Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(YtIcons.Like, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                    if (number.isNotEmpty()) Text(number, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                }
+            } else if (number.isNotEmpty()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp).background(Color(0xCC000000), RoundedCornerShape(6.dp)).padding(horizontal = 5.dp, vertical = 2.dp),
+                ) {
+                    Icon(YtIcons.Playlist, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+                    Text(number, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 3.dp))
+                }
+            }
+        }
+        Row(Modifier.padding(top = 8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(title, color = YtWhite, fontSize = 14.sp, lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(detail, color = YtGrey, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Box {
+                Box(Modifier.size(width = 24.dp, height = 24.dp).clip(CircleShape).clickable { menu = true }, contentAlignment = Alignment.Center) {
+                    Icon(YtIcons.More, contentDescription = "Playlist options", tint = YtWhite, modifier = Modifier.size(16.dp))
+                }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(text = { Text("Open") }, onClick = { menu = false; onClick() })
+                    DropdownMenuItem(text = { Text("Share") }, onClick = { menu = false; share("https://www.youtube.com/playlist?list=$id") })
+                }
+            }
+        }
+    }
+}
+
+/** A row of the You tab's list: the icon, the name. */
+@Composable
+private fun YtMenuRow(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(52.dp).clickable(onClick = onClick)) {
+        Box(Modifier.width(72.dp), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+        }
+        Text(label, color = YtWhite, fontSize = 17.sp)
+    }
+}
+
+@Composable
+private fun YtPlaylistsPage(
+    state: YtShellState,
+    onRoute: (YtRoute) -> Unit,
+) {
+    LaunchedEffect(Unit) { state.playlists.ensure() }
+    Column(Modifier.fillMaxSize()) {
+        YtPageHeader("Playlists", onBack = { state.back() }, onSearch = { onRoute(YtRoute.Search) })
+        val own = state.playlists.value
+        if (own == null) {
+            YtWaiting(state.playlists)
+        } else {
+            val rows =
+                listOf(YtPlaylist("LL", "Liked videos", detail = "Private"), YtPlaylist("WL", "Watch later", detail = "Private")) +
+                    own.filter { it.id != "LL" && it.id != "WL" }
+            LazyColumn(state = state.playlistList, modifier = Modifier.fillMaxSize()) {
+                items(rows, key = { it.id }) { list ->
+                    Row(
+                        Modifier.fillMaxWidth().clickable {
+                            onRoute(
+                                when (list.id) {
+                                    "LL" -> LIKED
+                                    "WL" -> WATCH_LATER
+                                    else -> YtRoute.Videos(YtSource.Playlist(list.id, list.title), list.title)
+                                },
+                            )
+                        }.padding(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Box(Modifier.width(160.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(8.dp)).background(YtChip)) {
+                            if (list.thumbnail != null) {
+                                AsyncImage(model = list.thumbnail, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            } else {
+                                Icon(YtIcons.Playlist, contentDescription = null, tint = Color.White, modifier = Modifier.align(Alignment.Center).size(28.dp))
+                            }
+                        }
+                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                            Text(list.title, color = YtWhite, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            val line = listOf(list.detail, list.countText).filter { it.isNotEmpty() }.joinToString(" · ")
+                            if (line.isNotEmpty()) Text(line, color = YtGrey, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun YtVideosPage(
+    state: YtShellState,
+    route: YtRoute.Videos,
+    onOpen: (YtVideo) -> Unit,
+    onChannel: (String?, String) -> Unit,
+    onRoute: (YtRoute) -> Unit,
+) {
+    val (feed, listState) = state.list(route.source)
+    Column(Modifier.fillMaxSize()) {
+        YtPageHeader(route.title, onBack = { state.back() }, onSearch = { onRoute(YtRoute.Search) })
+        YtVideoList(
+            feed = feed,
+            listState = listState,
+            onOpen = onOpen,
+            onChannel = { onChannel(it.channelId, it.channelName) },
+            compact = true,
+            emptyContent = { Text("Nothing here yet.", color = YtGrey, modifier = Modifier.padding(24.dp)) },
+        )
+    }
+}
+
+@Composable
+private fun YtSearchPage(
+    state: YtShellState,
+    onOpen: (YtVideo) -> Unit,
+    onChannel: (String?, String) -> Unit,
+) {
+    val focus = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        if (state.searchText.isEmpty()) focus.requestFocus()
+    }
+    val source = state.search.source as? YtSource.Search
+    val query = source?.query.orEmpty()
+
+    fun search(
+        text: String,
+        sort: YtSort,
+    ) {
+        if (text.isEmpty()) return
+        focusManager.clearFocus()
+        state.search.show(YtSource.Search(text, sort))
+        scope.launch { state.searchList.scrollToItem(0) }
+    }
+    Column(Modifier.fillMaxSize()) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+            Box(Modifier.width(56.dp).height(48.dp).clickable { state.back() }, contentAlignment = Alignment.Center) {
+                Icon(YtIcons.Back, contentDescription = "Back", tint = Color.White, modifier = Modifier.size(24.dp))
+            }
+            // YouTube's search box: a filled dark pill
+            BasicTextField(
+                value = state.searchText,
+                onValueChange = { state.searchText = it },
+                singleLine = true,
+                textStyle = TextStyle(color = Color.White, fontSize = 17.sp, fontFamily = ytFont()),
+                cursorBrush = SolidColor(Color.White),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { search(state.searchText.trim(), source?.sort ?: YtSort.RELEVANCE) }),
+                modifier = Modifier.weight(1f).focusRequester(focus),
+                decorationBox = { field ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(16.dp)).background(YtField).padding(start = 12.dp),
+                    ) {
+                        Box(Modifier.weight(1f)) {
+                            if (state.searchText.isEmpty()) Text("Search YouTube", color = YtGrey, fontSize = 17.sp, maxLines = 1)
+                            field()
+                        }
+                        if (state.searchText.isNotEmpty()) {
+                            Box(Modifier.size(32.dp).clip(CircleShape).clickable { state.searchText = "" }, contentAlignment = Alignment.Center) {
+                                Icon(MetrolistIcons.Outlined.Close, contentDescription = "Clear", tint = Color.White, modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    }
+                },
+            )
+            Spacer(Modifier.width(if (query.isNotEmpty()) 16.dp else 8.dp))
+            // the microphone brings up the keyboard, whose own microphone key types what is said
+            Box(Modifier.size(32.dp).clip(CircleShape).background(YtField).clickable { focus.requestFocus() }, contentAlignment = Alignment.Center) {
+                Icon(YtIcons.Mic, contentDescription = "Voice search", tint = Color.White, modifier = Modifier.size(20.dp))
+            }
+            if (query.isNotEmpty()) {
+                var menu by remember { mutableStateOf(false) }
+                Spacer(Modifier.width(8.dp))
+                Box {
+                    YtBarButton(YtIcons.More, "Search options", Modifier.width(40.dp).height(48.dp)) { menu = true }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        for (sort in YtSort.entries) {
+                            DropdownMenuItem(
+                                text = { Text("Sort by ${sort.label.lowercase()}") },
+                                trailingIcon = { if (source?.sort == sort) Icon(MetrolistIcons.Filled.Check, contentDescription = null) },
+                                onClick = {
+                                    menu = false
+                                    search(query, sort)
+                                },
+                            )
+                        }
+                    }
+                }
+            } else {
+                Spacer(Modifier.width(8.dp))
+            }
+        }
+        if (query.isNotEmpty()) {
+            YtVideoList(
+                feed = state.search,
+                listState = state.searchList,
+                onOpen = onOpen,
+                onChannel = { onChannel(it.channelId, it.channelName) },
+                emptyContent = { Text("No results.", color = YtGrey, modifier = Modifier.padding(24.dp)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun YtChannelPage(
+    state: YtShellState,
+    route: YtRoute.Channel,
+    onOpen: (YtVideo) -> Unit,
+    onRoute: (YtRoute) -> Unit,
+    onSignIn: () -> Unit,
+) {
+    val (feed, listState) = state.list(YtSource.Channel(route.id, route.name))
+    val channel = feed.channel
+    Column(Modifier.fillMaxSize()) {
+        YtPageHeader("", onBack = { state.back() }, onSearch = { onRoute(YtRoute.Search) })
+        val name = channel?.name?.ifEmpty { null } ?: route.name
+        YtVideoList(
+            feed = feed,
+            listState = listState,
+            // a channel list carries no channel name of its own: keep the page's for the watch page
+            onOpen = {
+                onOpen(
+                    it.copy(
+                        channelName = it.channelName.ifEmpty { name },
+                        channelId = it.channelId ?: route.id,
+                        channelAvatar = it.channelAvatar ?: channel?.avatar,
+                    ),
+                )
+            },
+            onChannel = {},
+            compact = true,
+            header = { YtChannelHeader(state, route.id, name, channel, feed.videos, onSignIn) },
+            emptyContent = { Text("No videos.", color = YtGrey, modifier = Modifier.padding(24.dp)) },
+        )
+    }
+}
+
+/** Banner, round picture, name, "@handle", "subscribers · videos", description, Subscribe and the "Videos" tab. */
+@Composable
+private fun YtChannelHeader(
+    state: YtShellState,
+    channelId: String,
+    name: String,
+    channel: YtChannelInfo?,
+    videos: List<YtVideo>,
+    onSignIn: () -> Unit,
+) {
+    var subscribed by remember(channelId, channel?.subscribed) { mutableStateOf(channel?.subscribed == true) }
+    var more by remember(channelId) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    Column(Modifier.fillMaxWidth()) {
+        val banner = channel?.banner
+        if (banner != null) {
+            AsyncImage(
+                model = banner,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().aspectRatio(3.65f).clip(RoundedCornerShape(12.dp)),
+            )
+        }
+        Row(Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            YtAvatar(name, channel?.avatar, Modifier.size(72.dp))
+            Spacer(Modifier.width(16.dp))
+            Column {
+                Text(name, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val handle = channel?.handle.orEmpty()
+                if (handle.isNotEmpty()) Text(handle, color = YtWhite, fontSize = 13.sp)
+                val counts = listOfNotNull(channel?.subscribersText, channel?.videosText).filter { it.isNotEmpty() }.joinToString(" • ")
+                if (counts.isNotEmpty()) Text(counts, color = YtGrey, fontSize = 13.sp)
+            }
+        }
+        val description = channel?.description.orEmpty()
+        if (description.isNotEmpty()) {
+            Text(
+                description,
+                color = YtGrey,
+                fontSize = 13.sp,
+                maxLines = if (more) 100 else 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().clickable { more = !more }.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .fillMaxWidth()
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(if (subscribed) YtChip else YtWhite)
+                    .clickable {
+                        if (!state.loggedIn) {
+                            onSignIn()
+                        } else {
+                            val before = subscribed
+                            subscribed = !before
+                            scope.launch {
+                                try {
+                                    state.repository.setSubscribed(channelId, !before)
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (_: Throwable) {
+                                    subscribed = before
+                                }
+                            }
+                        }
+                    },
+        ) {
+            Text(if (subscribed) "Subscribed" else "Subscribe", color = if (subscribed) YtWhite else YtBlack, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(end = 16.dp)) {
+            Column(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 12.dp).width(IntrinsicSize.Max)) {
+                Text("Videos", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(3.dp).background(Color.White))
+            }
+            Spacer(Modifier.weight(1f))
+            val save = state.downloads.save
+            if (save != null && videos.isNotEmpty()) {
+                var queued by remember(channelId) { mutableStateOf(false) }
+                YtChipButton(if (queued) "Saving…" else "Save all (sound)") {
+                    if (!queued) {
+                        queued = true
+                        scope.launch {
+                            save(videos.map { it.copy(channelName = it.channelName.ifEmpty { name }, channelId = it.channelId ?: channelId).toSongItem() })
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun YtMiniPlayer(
+    thumbnail: String?,
+    title: String,
+    channel: String,
+    isPlaying: Boolean,
+    onClick: () -> Unit,
+    onToggle: () -> Unit,
+    onClose: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().background(YtCard).clickable(onClick = onClick),
+    ) {
+        AsyncImage(
+            model = thumbnail,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.width(96.dp).aspectRatio(16f / 9f),
+        )
+        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+            Text(title, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(channel, color = YtGrey, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        IconButton(onClick = onToggle) {
+            Icon(
+                if (isPlaying) MetrolistIcons.Filled.Pause else MetrolistIcons.Filled.PlayArrow,
+                contentDescription = if (isPlaying) "Pause" else "Play",
+                tint = Color.White,
+            )
+        }
+        IconButton(onClick = onClose) {
+            Icon(MetrolistIcons.Outlined.Close, contentDescription = "Close", tint = Color.White)
+        }
+    }
+}
+
+/** Home, Subscriptions, Notifications, You: the S10's bar (a thin line, outline icons, the chosen one filled). */
+@Composable
+private fun YtBottomBar(state: YtShellState) {
+    fun select(tab: YtTab) {
+        val again = state.stack.isEmpty() && state.tab == tab
+        state.stack.clear()
+        state.tab = tab
+        // tapping the open tab again refreshes it, as in the YouTube app
+        if (again) {
+            when (tab) {
+                YtTab.HOME -> state.home.refresh()
+                YtTab.SUBSCRIPTIONS -> {
+                    state.subscriptions.refresh()
+                    state.channels.refresh()
+                }
+                YtTab.NOTIFICATIONS -> state.inbox.refresh()
+                YtTab.YOU -> {
+                    state.history.refresh()
+                    state.playlists.refresh()
+                }
+            }
+        }
+    }
+    val account = remember(state.loggedIn) { if (state.loggedIn) state.repository.account() else null }
+    Column(Modifier.fillMaxWidth().background(YtBlack)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(YtDivider))
+        Row(Modifier.fillMaxWidth().height(47.dp)) {
+            val tab = state.tab
+            YtBottomItem("Home", tab == YtTab.HOME, onClick = { select(YtTab.HOME) }) { chosen ->
+                Icon(if (chosen) YtIcons.HomeFilled else YtIcons.Home, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+            }
+            val fresh = tab != YtTab.SUBSCRIPTIONS && state.newInSubscriptions
+            YtBottomItem("Subscriptions", tab == YtTab.SUBSCRIPTIONS, onClick = { select(YtTab.SUBSCRIPTIONS) }) { chosen ->
+                YtBadged(dot = fresh) {
+                    Icon(if (chosen) YtIcons.SubscriptionsFilled else YtIcons.Subscriptions, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                }
+            }
+            YtBottomItem("Notifications", tab == YtTab.NOTIFICATIONS, onClick = { select(YtTab.NOTIFICATIONS) }) { chosen ->
+                YtBadged(count = state.unseen.value ?: 0) {
+                    Icon(if (chosen) YtIcons.BellFilled else YtIcons.Bell, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                }
+            }
+            YtBottomItem("You", tab == YtTab.YOU, onClick = { select(YtTab.YOU) }) { chosen ->
+                if (account == null) {
+                    Icon(YtIcons.Account, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                } else {
+                    Box(
+                        Modifier.size(24.dp).then(if (chosen) Modifier.border(1.5.dp, Color.White, CircleShape).padding(2.5.dp) else Modifier),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        YtAvatar(account.name, account.avatar, Modifier.fillMaxSize())
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.YtBottomItem(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    icon: @Composable (Boolean) -> Unit,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.weight(1f).height(47.dp).clickable(onClick = onClick).padding(top = 4.dp),
+    ) {
+        icon(selected)
+        Text(label, color = Color.White, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+    }
+}
+
+
+/** The S10's marks on an icon: a red dot, or a red number ("9+" from ten). */
+@Composable
+private fun YtBadged(
+    dot: Boolean = false,
+    count: Int = 0,
+    icon: @Composable () -> Unit,
+) {
+    Box {
+        icon()
+        if (count > 0) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.align(Alignment.TopEnd).offset(x = 9.dp, y = (-4).dp).height(15.dp).background(YtBadge, RoundedCornerShape(8.dp)).padding(horizontal = 4.dp),
+            ) {
+                Text(if (count > 9) "9+" else count.toString(), color = Color.White, fontSize = 9.sp, lineHeight = 11.sp, fontWeight = FontWeight.Medium)
+            }
+        } else if (dot) {
+            Box(Modifier.align(Alignment.TopEnd).offset(x = 2.dp, y = (-1).dp).size(8.dp).clip(CircleShape).background(YtBadge))
+        }
+    }
+}
+
+/** "+" on Playlists: a name, then a new private playlist in the account. */
+@Composable
+private fun YtNewPlaylist(
+    onDone: (String?) -> Unit,
+) {
+    var name by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = { onDone(null) },
+        containerColor = Color(0xFF212121),
+        title = { Text("New playlist") },
+        text = {
+            BasicTextField(
+                value = name,
+                onValueChange = { name = it },
+                singleLine = true,
+                textStyle = TextStyle(color = Color.White, fontSize = 16.sp, fontFamily = ytFont()),
+                cursorBrush = SolidColor(Color.White),
+                decorationBox = { field ->
+                    Column {
+                        Box(Modifier.padding(bottom = 6.dp)) {
+                            if (name.isEmpty()) Text("Title", color = YtGrey, fontSize = 16.sp)
+                            field()
+                        }
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White))
+                    }
+                },
+            )
+        },
+        confirmButton = { TextButton(onClick = { onDone(name.trim().takeIf { it.isNotEmpty() }) }) { Text("Create") } },
+        dismissButton = { TextButton(onClick = { onDone(null) }) { Text("Cancel") } },
+    )
+}
