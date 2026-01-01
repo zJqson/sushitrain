@@ -1,0 +1,506 @@
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
+@@ -43,10 +43,15 @@
+ import kotlinx.cinterop.BetaInteropApi
+ import kotlinx.cinterop.CValue
+ import kotlinx.cinterop.ExperimentalForeignApi
++import kotlinx.cinterop.ObjCObjectVar
+ import kotlinx.cinterop.addressOf
++import kotlinx.cinterop.alloc
++import kotlinx.cinterop.memScoped
++import kotlinx.cinterop.ptr
+ import kotlinx.cinterop.readValue
+ import kotlinx.cinterop.useContents
+ import kotlinx.cinterop.usePinned
++import kotlinx.cinterop.value
+ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.CoroutineStart
+@@ -237,10 +242,25 @@
+ private const val CROSSFADE_BRIDGE_MAX_SONG_MS = 10 * 60_000L
+ private const val CROSSFADE_BRIDGE_JOIN_TIMEOUT_MS = 1_000L
+ 
++@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
++private fun activateIosAudioSession(): String? =
++    memScoped {
++        val errPtr = alloc<ObjCObjectVar<NSError?>>()
++        errPtr.value = null
++        val ok = AVAudioSession.sharedInstance().setActive(true, error = errPtr.ptr)
++        val err = errPtr.value
++        if (!ok || err != null) {
++            val domain = (err?.domain ?: "err").removeSuffix("ErrorDomain")
++            "$domain:${err?.code ?: -1}"
++        } else {
++            null
++        }
++    }
++
+ @OptIn(ExperimentalForeignApi::class)
+ class MusicPlayer internal constructor(
+     initialPlayer: AVPlayer? = null,
+-    private val activateAudioSession: () -> Unit = { AVAudioSession.sharedInstance().setActive(true, error = null) },
++    private val activateAudioSession: () -> String? = ::activateIosAudioSession,
+     private val outputVolume: () -> Float,
+     private val animatedArtworkService: AnimatedArtworkService = AnimatedArtworkService(GlobalYouTube.client),
+ ) {
+@@ -422,6 +442,11 @@
+     private var audioTapInstalled = false
+     private var audioTapAttempted = false
+     private var audioTapGain = MutableStateFlow(1f)
++    private var lastAudioSessionError: String = "ok"
++    private val audioWaitClock = TimeSource.Monotonic.markNow()
++    private var audioPlayCallAtMs: Long? = null
++    private var audioRtpReportedForSong: String? = null
++    private var audioPlayReportedForSong: String? = null
+     private val activePitchAvailability = MutableStateFlow(MutableStateFlow(false))
+ 
+     @OptIn(ExperimentalCoroutinesApi::class)
+@@ -751,7 +776,9 @@
+                 val _ = completeCrossfadeBridge()
+                 val activePlayer = player
+                 val isRendering = activePlayer.timeControlStatus == AVPlayerTimeControlStatusPlaying
+-                _isWaitingToPlay.value = activePlayer.timeControlStatus == AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate
++                _isWaitingToPlay.value =
++                    activePlayer.timeControlStatus == AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate ||
++                        (wantsPlayback && !audioProcessingReady)
+                 val rawCurrentSec = CMTimeGetSeconds(activePlayer.currentTime())
+                 val currentSec = if (rawCurrentSec.isFinite() && rawCurrentSec >= 0.0) rawCurrentSec else null
+                 val currentItem = activePlayer.currentItem
+@@ -759,6 +786,32 @@
+                     if (currentItem.status == AVPlayerItemStatusFailed) {
+                         handlePlaybackFailed()
+                     } else {
++                        val activeSongId = _currentSong.value?.id
++                        if (activeSongId != null && currentItem.status == AVPlayerItemStatusReadyToPlay && audioRtpReportedForSong != activeSongId) {
++                            audioRtpReportedForSong = activeSongId
++                            com.metrolist.shared.ytsite.YtColourVideo.markAudioItemReady(activeSongId)
++                        }
++                        if (activeSongId != null && isRendering && audioPlayReportedForSong != activeSongId) {
++                            audioPlayReportedForSong = activeSongId
++                            val waitMs = audioPlayCallAtMs?.let { (audioWaitClock.elapsedNow().inWholeMilliseconds - it).coerceAtLeast(0L) } ?: 0L
++                            val res = _currentPlaybackResource.value
++                            val srcToken =
++                                when {
++                                    res == null -> "none"
++                                    res.url.startsWith("file:", ignoreCase = true) || res.url.startsWith("/") -> "local"
++                                    res.isSabr -> "sabr"
++                                    res.url.contains(".m3u8", ignoreCase = true) -> "hls"
++                                    else -> res.clientName.ifBlank { "yt" }
++                                }
++                            com.metrolist.shared.ytsite.YtColourVideo.markAudioPlaying(
++                                activeSongId,
++                                waitMs,
++                                audioTapInstalled,
++                                srcToken,
++                                currentAudioRouteToken(),
++                                lastAudioSessionError,
++                            )
++                        }
+                         readinessFlow.value =
+                             if (currentItem.status ==
+                                 AVPlayerItemStatusReadyToPlay
+@@ -856,7 +909,7 @@
+     private fun newPlayer(): AVPlayer =
+         AVQueuePlayer().apply {
+             actionAtItemEnd = AVPlayerActionAtItemEndPause
+-            automaticallyWaitsToMinimizeStalling = false
++            automaticallyWaitsToMinimizeStalling = true
+             preventsDisplaySleepDuringVideoPlayback = false
+             // External playback hands the stream to the AirPlay receiver, which plays it silently. The phone must render it.
+             allowsExternalPlayback = false
+@@ -930,20 +983,79 @@
+         return durationMs
+     }
+ 
++    private fun currentAudioRouteToken(): String =
++        AVAudioSession.sharedInstance().currentRoute.outputs
++            .filterIsInstance<AVAudioSessionPortDescription>()
++            .joinToString("_") { it.portType.orEmpty() }
++            .ifBlank { "none" }
++
++    private fun markAudioPlayStarted() {
++        if (audioPlayCallAtMs == null) {
++            audioPlayCallAtMs = audioWaitClock.elapsedNow().inWholeMilliseconds
++        }
++    }
++
++    @OptIn(BetaInteropApi::class)
+     private fun configureAudioSession(activate: Boolean = true) {
+-        val _ =
+-            runCatching {
+-                val session = AVAudioSession.sharedInstance()
+-                // Reapplying the category to an active session can reconfigure the audio route on resume.
+-                if (session.category != AVAudioSessionCategoryPlayback) {
+-                    session.setCategory(AVAudioSessionCategoryPlayback, error = null)
+-                }
+-                if (activate) {
+-                    audioSessionInterrupted = false
+-                    activateAudioSession()
++        try {
++            val session = AVAudioSession.sharedInstance()
++            var callError: String? = null
++            // Reapplying the category to an active session can reconfigure the audio route on resume.
++            if (session.category != AVAudioSessionCategoryPlayback) {
++                val categoryError =
++                    memScoped {
++                        val errPtr = alloc<ObjCObjectVar<NSError?>>()
++                        errPtr.value = null
++                        val ok = session.setCategory(AVAudioSessionCategoryPlayback, error = errPtr.ptr)
++                        val err = errPtr.value
++                        if (!ok || err != null) {
++                            "${(err?.domain ?: "err").removeSuffix("ErrorDomain")}:${err?.code ?: -1}"
++                        } else {
++                            null
++                        }
++                    }
++                if (categoryError != null) {
++                    callError = categoryError
++                    PlaybackEventLog.warn(
++                        PlaybackEventKind.PLAYER,
++                        "iOS audio session setCategory failed",
++                        details = mapOf("error" to categoryError),
++                    )
++                }
++            }
++            if (activate) {
++                audioSessionInterrupted = false
++                val activateError = activateAudioSession()
++                if (activateError != null) {
++                    callError = activateError
++                    PlaybackEventLog.error(
++                        PlaybackEventKind.PLAYER,
++                        "iOS audio session setActive failed",
++                        details = mapOf("error" to activateError),
++                    )
++                } else {
+                     logAudioSession("iOS audio session activated")
+                 }
+-            }
++                lastAudioSessionError = callError ?: "ok"
++                _currentSong.value?.id?.let { songId ->
++                    com.metrolist.shared.ytsite.YtColourVideo.markAudioError(songId, lastAudioSessionError)
++                    com.metrolist.shared.ytsite.YtColourVideo.markAudioRoute(songId, currentAudioRouteToken())
++                }
++            } else if (callError != null) {
++                lastAudioSessionError = callError
++            }
++        } catch (error: Exception) {
++            val errToken = "exc_${error::class.simpleName ?: "err"}"
++            lastAudioSessionError = errToken
++            PlaybackEventLog.error(
++                PlaybackEventKind.PLAYER,
++                "iOS audio session exception",
++                details = mapOf("error" to errToken),
++            )
++            _currentSong.value?.id?.let { songId ->
++                com.metrolist.shared.ytsite.YtColourVideo.markAudioError(songId, errToken)
++            }
++        }
+     }
+ 
+     private fun logAudioSession(
+@@ -1190,6 +1302,10 @@
+             }
+             finishPlaybackReporting()
+             cleanupItemObservers()
++            audioPlayCallAtMs = null
++            audioRtpReportedForSong = null
++            audioPlayReportedForSong = null
++            lastAudioSessionError = "ok"
+             playbackInstanceId = ++nextPlaybackInstanceId
+             playbackInstanceFlow.value = playbackInstanceId to song
+             _currentPosition.value = positionMs
+@@ -1302,9 +1418,11 @@
+                     applyPlaybackVolume()
+                     if (wantsPlayback && !isResourceReloadSeekPending) {
+                         configureAudioSession()
++                        markAudioPlayStarted()
+                         player.play()
+                         if (_playbackSpeed.value != 1f) player.rate = _playbackSpeed.value
+                     }
++                    sampleChanges.trySend(Unit)
+                 }
+             }
+         }
+@@ -1333,6 +1451,7 @@
+             if (positionMs > 0L) {
+                 isResourceReloadSeekPending = true
+                 player.pause()
++                if (wantsPlayback) markAudioPlayStarted()
+                 val targetTime = CMTimeMakeWithSeconds(positionMs.toDouble() / 1000.0, 600)
+                 val seekTolerance = CMTimeMakeWithSeconds(0.25, 600)
+                 player.seekToTime(targetTime, toleranceBefore = seekTolerance, toleranceAfter = seekTolerance) {
+@@ -1341,6 +1460,7 @@
+                         sampleChanges.trySend(Unit)
+                         if (wantsPlayback && playbackInstanceId == instanceId && audioProcessingReady) {
+                             configureAudioSession()
++                            markAudioPlayStarted()
+                             player.play()
+                             if (_playbackSpeed.value != 1f) player.rate = _playbackSpeed.value
+                         }
+@@ -1348,6 +1468,7 @@
+                 }
+             } else if (wasPlaying && audioProcessingReady) {
+                 configureAudioSession()
++                markAudioPlayStarted()
+                 player.play()
+                 if (_playbackSpeed.value != 1f) player.rate = _playbackSpeed.value
+             } else {
+@@ -1355,6 +1476,7 @@
+             }
+             _currentPosition.value = positionMs
+         } else {
++            if (startPlaying) markAudioPlayStarted()
+             if (startPlaying && audioProcessingReady) {
+                 configureAudioSession()
+                 player.play()
+@@ -1576,12 +1698,14 @@
+             val _ = reloadBridgeHead(currentPositionMs())
+         }
+         if (isResourceReloadSeekPending || !audioProcessingReady) {
++            markAudioPlayStarted()
+             wantsPlayback = true
+             _isPlaying.value = true
+             updateNowPlayingInfo()
+             return
+         }
+         configureAudioSession()
++        markAudioPlayStarted()
+         player.play()
+         if (_playbackSpeed.value != 1f) {
+             player.rate = _playbackSpeed.value
+@@ -1889,9 +2013,11 @@
+                         applyPlaybackVolume()
+                         if (wantsPlayback && !isResourceReloadSeekPending) {
+                             configureAudioSession()
++                            markAudioPlayStarted()
+                             player.play()
+                             if (_playbackSpeed.value != 1f) player.rate = _playbackSpeed.value
+                         }
++                        sampleChanges.trySend(Unit)
+                     }
+                 }
+             }
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+@@ -2,6 +2,7 @@
+ 
+ import com.metrolist.shared.api.artwork.CanvasPlaybackWatchdog
+ import kotlinx.cinterop.ExperimentalForeignApi
++import kotlinx.cinterop.useContents
+ import platform.AVFoundation.AVLayerVideoGravityResizeAspect
+ import platform.AVFoundation.AVLayerVideoGravityResizeAspectFill
+ import platform.AVFoundation.AVPlayer
+@@ -19,6 +20,7 @@
+ import platform.AVFoundation.muted
+ import platform.AVFoundation.pause
+ import platform.AVFoundation.preferredForwardBufferDuration
++import platform.AVFoundation.presentationSize
+ import platform.AVFoundation.preventsDisplaySleepDuringVideoPlayback
+ import platform.AVFoundation.rate
+ import platform.AVFoundation.replaceCurrentItemWithPlayerItem
+@@ -29,6 +31,7 @@
+ import platform.Foundation.NSNotificationCenter
+ import platform.Foundation.NSOperationQueue
+ import platform.Foundation.NSURL
++import platform.QuartzCore.CATransaction
+ import kotlin.math.abs
+ import kotlin.time.TimeMark
+ import kotlin.time.TimeSource
+@@ -38,6 +41,7 @@
+     url: String,
+     headers: Map<String, String>,
+     isPcOrLocal: Boolean = false,
++    initialFillContainer: Boolean = false,
+ ) {
+     private val isRemoteYt = !isPcOrLocal && !url.startsWith("file://") && !url.startsWith("/")
+     private val player = AVPlayer()
+@@ -78,7 +82,7 @@
+         player.muted = true
+         player.automaticallyWaitsToMinimizeStalling = isRemoteYt
+         player.preventsDisplaySleepDuringVideoPlayback = false
+-        setFillContainer(false)
++        setFillContainer(initialFillContainer)
+         val nativeUrl = NSURL.URLWithString(url)
+         if (nativeUrl != null) {
+             val asset =
+@@ -127,9 +131,29 @@
+     val ready: Boolean
+         get() = !closed && layer.readyForDisplay
+ 
++    val videoWidth: Int
++        get() {
++            if (closed) return 0
++            val item = player.currentItem ?: return 0
++            return item.presentationSize.useContents { if (width.isFinite() && width > 0.0) width.toInt() else 0 }
++        }
++
++    val videoHeight: Int
++        get() {
++            if (closed) return 0
++            val item = player.currentItem ?: return 0
++            return item.presentationSize.useContents { if (height.isFinite() && height > 0.0) height.toInt() else 0 }
++        }
++
++    val hasValidSize: Boolean
++        get() = videoWidth > 0 && videoHeight > 0
++
+     fun setFillContainer(fillContainer: Boolean) {
+         if (!closed) {
++            CATransaction.begin()
++            CATransaction.setDisableActions(true)
+             layer.videoGravity = if (fillContainer) AVLayerVideoGravityResizeAspectFill else AVLayerVideoGravityResizeAspect
++            CATransaction.commit()
+         }
+     }
+ 
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+@@ -12,6 +12,7 @@
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.key
++import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+@@ -23,16 +24,20 @@
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.viewinterop.UIKitInteropProperties
+ import androidx.compose.ui.viewinterop.UIKitView
++import coil3.compose.AsyncImage
++import coil3.compose.LocalPlatformContext
++import coil3.request.ImageRequest
+ import com.metrolist.shared.generated.resources.Res
+ import com.metrolist.shared.generated.resources.enter_fullscreen
+ import com.metrolist.shared.playback.IosMusicVideoSurfacePlayer
+ import com.metrolist.shared.playback.IosPlaybackController
+-import com.metrolist.shared.ui.components.images.AsyncImage
+ import com.metrolist.shared.ui.icons.MetrolistIcons
+ import com.metrolist.shared.ui.playback.LocalPlaybackController
+ import com.metrolist.shared.ui.player.LocalPlayerPositionActive
+ import com.metrolist.shared.ui.settings.IosKeepScreenOnEffect
++import com.metrolist.shared.ytsite.preferHighResWideThumbnail
+ import kotlinx.cinterop.ExperimentalForeignApi
++import kotlinx.cinterop.useContents
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.distinctUntilChanged
+ import kotlinx.coroutines.flow.map
+@@ -75,7 +80,8 @@
+             iosController?.musicVideoSurfacePlayer(url, resource.headers, isPcOrLocal = isPcOrLocal)
+                 ?: IosMusicVideoSurfacePlayer(url, resource.headers, isPcOrLocal = isPcOrLocal)
+         }
+-    var firstFrameRendered by remember(video) { mutableStateOf(video.ready && video.positionSynchronized) }
++    val hostBoundsNonZero = remember(video) { BooleanArray(1) }
++    var firstFrameRendered by remember(video) { mutableStateOf(false) }
+     var foreground by remember {
+         mutableStateOf(UIApplication.sharedApplication.applicationState == UIApplicationState.UIApplicationStateActive)
+     }
+@@ -101,7 +107,6 @@
+             if (iosController == null) video.close() else video.detach(surfaceGeneration)
+         }
+     }
+-    LaunchedEffect(video, fillContainer) { video.setFillContainer(fillContainer) }
+     LaunchedEffect(
+         video,
+         state.isPlaying,
+@@ -175,9 +180,14 @@
+             }
+             video.applyPendingSeek()
+             val wasRendered = firstFrameRendered
+-            firstFrameRendered = video.ready && (firstFrameRendered || video.positionSynchronized)
++            firstFrameRendered =
++                video.ready && video.hasValidSize && hostBoundsNonZero[0] && (firstFrameRendered || video.positionSynchronized)
+             if (!wasRendered && firstFrameRendered) {
+-                com.metrolist.shared.ytsite.YtColourVideo.markFirstFrame(resource.videoId)
++                com.metrolist.shared.ytsite.YtColourVideo.markFirstFrame(
++                    resource.videoId,
++                    video.videoWidth,
++                    video.videoHeight,
++                )
+             }
+             delay(if (firstFrameRendered) 200 else 50)
+         }
+@@ -190,7 +200,15 @@
+                     object : UIView(frame = CGRectMake(0.0, 0.0, 0.0, 0.0)) {
+                         init {
+                             clipsToBounds = true
+-                            layer.addSublayer(video.layer)
++                            video.setFillContainer(fillContainer)
++                            if (video.layer.superlayer !== layer) {
++                                layer.addSublayer(video.layer)
++                            }
++                            CATransaction.begin()
++                            CATransaction.setDisableActions(true)
++                            video.layer.frame = bounds
++                            CATransaction.commit()
++                            hostBoundsNonZero[0] = bounds.useContents { size.width > 0.0 && size.height > 0.0 }
+                         }
+ 
+                         override fun layoutSubviews() {
+@@ -199,19 +217,59 @@
+                             CATransaction.setDisableActions(true)
+                             video.layer.frame = bounds
+                             CATransaction.commit()
++                            hostBoundsNonZero[0] = bounds.useContents { size.width > 0.0 && size.height > 0.0 }
+                         }
+                     }
+                 },
+                 modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(cornerRadius)),
++                update = { view ->
++                    video.setFillContainer(fillContainer)
++                    if (video.layer.superlayer !== view.layer) {
++                        view.layer.addSublayer(video.layer)
++                    }
++                    CATransaction.begin()
++                    CATransaction.setDisableActions(true)
++                    video.layer.frame = view.bounds
++                    CATransaction.commit()
++                    hostBoundsNonZero[0] = view.bounds.useContents { size.width > 0.0 && size.height > 0.0 }
++                },
++                onRelease = { view ->
++                    if (video.layer.superlayer === view.layer) {
++                        video.layer.removeFromSuperlayer()
++                    }
++                },
+                 properties = UIKitInteropProperties(interactionMode = null, isNativeAccessibilityEnabled = false),
+             )
+         }
+         if (!firstFrameRendered) {
++            val context = LocalPlatformContext.current
++            val songThumb = state.currentSong?.thumbnail
++            val thumbnailCandidates =
++                remember(resource.videoId, songThumb) {
++                    buildList {
++                        add(preferHighResWideThumbnail(resource.videoId, songThumb))
++                        val mq = "https://i.ytimg.com/vi/${resource.videoId}/mqdefault.jpg"
++                        if (mq !in this) add(mq)
++                        if (!songThumb.isNullOrBlank() && songThumb !in this) add(songThumb)
++                    }
++                }
++            var fallbackStep by remember(resource.videoId, songThumb) { mutableIntStateOf(0) }
++            val thumbUrl = thumbnailCandidates[fallbackStep.coerceIn(0, thumbnailCandidates.lastIndex)]
++            val req =
++                remember(context, thumbUrl) {
++                    ImageRequest
++                        .Builder(context)
++                        .data(thumbUrl)
++                        .size(960, 540)
++                        .memoryCacheKeyExtra("yt_player", "960x540")
++                        .build()
++                }
+             AsyncImage(
+-                url = state.currentSong?.thumbnail,
++                model = req,
++                contentDescription = null,
++                contentScale = if (fillContainer) ContentScale.Crop else ContentScale.Fit,
++                onError = { if (fallbackStep < thumbnailCandidates.lastIndex) fallbackStep += 1 },
+                 modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(cornerRadius)),
+-                contentScale = ContentScale.Crop,
+-                previewUrl = null,
+             )
+         }
+         if (showControls && onFullscreenClick != null) {

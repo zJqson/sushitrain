@@ -1,0 +1,23 @@
+diff --git a/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt b/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
+--- a/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
++++ b/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
+@@ -42,6 +42,19 @@ class ArtworkSizingInterceptor(
+     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
+         val request = chain.request
+         val url = request.data as? String ?: return chain.proceed()
++        val thumbSwap = com.metrolist.shared.ytsite.YtThumbOverride.resolveUrl(url)
++        if (thumbSwap != url) {
++            val swapped =
++                chain
++                    .withRequest(
++                        request
++                            .newBuilder()
++                            .data(thumbSwap)
++                            .diskCachePolicy(CachePolicy.DISABLED)
++                            .build(),
++                    ).proceed()
++            if (swapped is SuccessResult) return swapped
++        }
+         val width = (chain.size.width as? Dimension.Pixels)?.px
+         val height = (chain.size.height as? Dimension.Pixels)?.px
+         val resolvedSize = maxOf(width ?: 0, height ?: 0)

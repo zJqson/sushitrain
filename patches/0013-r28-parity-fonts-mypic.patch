@@ -1,0 +1,190 @@
+diff --git a/iosApp/iosApp.swift b/iosApp/iosApp.swift
+index e645a255a..f1ce02956 100644
+--- a/iosApp/iosApp.swift
++++ b/iosApp/iosApp.swift
+@@ -8,10 +8,12 @@ import BackgroundTasks
+ import Combine
+ import Foundation
+ import MediaPlayer
++import PhotosUI
+ import Sentry
+ import Shared
+ import SwiftUI
+ import UIKit
++import UniformTypeIdentifiers
+ import WidgetKit
+ 
+ @main
+@@ -46,6 +48,8 @@ struct MetrolistApp: App {
+         }
+         // fork: saved videos: AVFoundation joins YouTube's picture and sound files into one
+         YtJoinerBridge.shared.register(joiner: JTubeJoinerHost())
++        // fork: in-app MyPic picker (PHPickerViewController + UIDocumentPickerViewController)
++        YtMediaPickerBridge.shared.register(picker: JTubeMediaPickerHost())
+         // fork: the full screen button turns the picture. Done in Swift: these calls exist from iOS 16, and Kotlin naming one
+         // of their classes stops the app from starting on iOS 15 (seen on an iPhone 7)
+         NotificationCenter.default.addObserver(forName: Notification.Name("JTubeVideoLandscape"), object: nil, queue: .main) { note in
+@@ -119,6 +123,125 @@ private final class JTubeJoinerHost: NSObject, YtJoiner {
+     }
+ }
+ 
++/// fork: in-app gallery and file picker for MyPic overlays (no photo-library permission prompt).
++private final class JTubeMediaPickerHost: NSObject, YtMediaPicker, PHPickerViewControllerDelegate, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
++    private static var activeDelegate: JTubeMediaPickerHost?
++    private var pendingDone: YtMediaPickDone?
++
++    private func topPresenter() -> UIViewController? {
++        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
++        let window = scenes.flatMap { $0.windows }.first(where: { $0.isKeyWindow }) ?? scenes.flatMap { $0.windows }.first
++        var vc = window?.rootViewController
++        while let next = vc?.presentedViewController {
++            vc = next
++        }
++        return vc
++    }
++
++    private func finish(path: String?, name: String?, problem: String?) {
++        guard let done = pendingDone else { return }
++        pendingDone = nil
++        Self.activeDelegate = nil
++        done.picked(path: path, name: name, problem: problem)
++    }
++
++    func pickGallery(done: YtMediaPickDone) {
++        DispatchQueue.main.async {
++            guard let presenter = self.topPresenter() else {
++                done.picked(path: nil, name: nil, problem: "no screen to open the picker")
++                return
++            }
++            var cfg = PHPickerConfiguration()
++            cfg.selectionLimit = 1
++            cfg.filter = .any(of: [.images, .videos])
++            let picker = PHPickerViewController(configuration: cfg)
++            self.pendingDone = done
++            Self.activeDelegate = self
++            picker.delegate = self
++            picker.presentationController?.delegate = self
++            presenter.present(picker, animated: true)
++        }
++    }
++
++    func pickFile(done: YtMediaPickDone) {
++        DispatchQueue.main.async {
++            guard let presenter = self.topPresenter() else {
++                done.picked(path: nil, name: nil, problem: "no screen to open the file picker")
++                return
++            }
++            let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.image, .movie, .audiovisualContent], asCopy: true)
++            picker.allowsMultipleSelection = false
++            self.pendingDone = done
++            Self.activeDelegate = self
++            picker.delegate = self
++            picker.presentationController?.delegate = self
++            presenter.present(picker, animated: true)
++        }
++    }
++
++    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
++        picker.dismiss(animated: true)
++        guard let provider = results.first?.itemProvider else {
++            finish(path: nil, name: nil, problem: nil)
++            return
++        }
++        let typeId = provider.hasItemConformingToTypeIdentifier(UTType.movie.identifier)
++            ? UTType.movie.identifier
++            : (provider.registeredTypeIdentifiers.first ?? UTType.image.identifier)
++        let fallbackName = provider.suggestedName ?? "media"
++        provider.loadFileRepresentation(forTypeIdentifier: typeId) { [weak self] url, err in
++            guard let self else { return }
++            if let err {
++                DispatchQueue.main.async { self.finish(path: nil, name: nil, problem: err.localizedDescription) }
++                return
++            }
++            guard let url else {
++                DispatchQueue.main.async { self.finish(path: nil, name: nil, problem: "could not load picked file") }
++                return
++            }
++            let ext = url.pathExtension.isEmpty ? (UTType(typeId)?.preferredFilenameExtension ?? "bin") : url.pathExtension
++            let safeName = url.lastPathComponent.isEmpty ? "\(fallbackName).\(ext)" : url.lastPathComponent
++            let dest = FileManager.default.temporaryDirectory.appendingPathComponent("jtube-pick-\(UUID().uuidString).\(ext)")
++            do {
++                if FileManager.default.fileExists(atPath: dest.path) {
++                    try FileManager.default.removeItem(at: dest)
++                }
++                try FileManager.default.copyItem(at: url, to: dest)
++                DispatchQueue.main.async { self.finish(path: dest.path, name: safeName, problem: nil) }
++            } catch {
++                DispatchQueue.main.async { self.finish(path: nil, name: nil, problem: error.localizedDescription) }
++            }
++        }
++    }
++
++    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
++        guard let url = urls.first else {
++            finish(path: nil, name: nil, problem: nil)
++            return
++        }
++        let ext = url.pathExtension.isEmpty ? "bin" : url.pathExtension
++        let safeName = url.lastPathComponent.isEmpty ? "media.\(ext)" : url.lastPathComponent
++        let dest = FileManager.default.temporaryDirectory.appendingPathComponent("jtube-pick-\(UUID().uuidString).\(ext)")
++        do {
++            if FileManager.default.fileExists(atPath: dest.path) {
++                try FileManager.default.removeItem(at: dest)
++            }
++            try FileManager.default.copyItem(at: url, to: dest)
++            finish(path: dest.path, name: safeName, problem: nil)
++        } catch {
++            finish(path: nil, name: nil, problem: error.localizedDescription)
++        }
++    }
++
++    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
++        finish(path: nil, name: nil, problem: nil)
++    }
++
++    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
++        finish(path: nil, name: nil, problem: nil)
++    }
++}
++
+ private final class AutomaticBackupAppDelegate: NSObject, UIApplicationDelegate {
+     private static let taskIdentifier = "com.metrolist.automatic-backup"
+     private let settingsChanged = Notification.Name("com.metrolist.automaticBackupSettingsChanged")
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+index 20bab8dc5..643586db3 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+@@ -2183,9 +2183,11 @@ internal class IosPlaybackController(
+                                 videoUrl = pcCopyUrl,
+                             )
+                         } else {
+-                            // JTube: a saved video plays from its file (also without internet)
++                            // JTube: a saved video plays from its file (also without internet), unless user chose Online quality
++                            val forcedOnlineHeight = com.metrolist.shared.ytsite.ytOnlineHeight(videoSong.id)
+                             val savedCopy =
+-                                com.metrolist.shared.ytsite.ytSavedResource(videoSong.id, picture = true).takeUnless { refreshFailedResource || retry > 0 }
++                                com.metrolist.shared.ytsite.ytSavedResource(videoSong.id, picture = true)
++                                    .takeUnless { refreshFailedResource || retry > 0 || forcedOnlineHeight != null }
+                             val previousKind = lastVideoAttemptKind[videoSong.id]
+                             // On retry force the alternate path (HLS <-> direct H.264) instead of repeating the broken URL.
+                             val tryHlsFirst =
+@@ -2194,7 +2196,7 @@ internal class IosPlaybackController(
+                                     retry > 0 || refreshFailedResource -> previousKind != "hls"
+                                     else -> true
+                                 }
+-                            val maxHeight = Settings.shared.musicVideoQuality.targetHeight ?: 720
++                            val maxHeight = forcedOnlineHeight ?: Settings.shared.musicVideoQuality.targetHeight ?: 720
+                             val resource =
+                                 if (savedCopy != null) {
+                                     usedSaved = true
+@@ -3638,8 +3640,8 @@ internal class IosPlaybackController(
+         refresh: Boolean = false,
+     ): PlaybackResource {
+         val excludedProfiles = audioRecovery.excludedProfiles(song.id)
+-        // JTube: the saved video's own sound (no data used, works without internet)
+-        if (!refresh && excludedProfiles.isEmpty()) {
++        // JTube: the saved video's own sound (no data used, works without internet), unless user chose Online quality
++        if (!refresh && excludedProfiles.isEmpty() && com.metrolist.shared.ytsite.ytOnlineHeight(song.id) == null) {
+             com.metrolist.shared.ytsite.ytSavedResource(song.id, picture = false)?.let { return it }
+         }
+         if (!skipCachedAudio && !refresh && excludedProfiles.isEmpty()) {
