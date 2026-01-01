@@ -1,0 +1,163 @@
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+index d05ede32b..684e8c4b4 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+@@ -46,6 +46,9 @@ internal class IosMusicVideoSurfacePlayer(
+         private set
+     private var latestTargetPositionMs = 0L
+     private var latestTargetUpdatedAt: TimeMark? = null
++    private var latestSpeed = 1f
++    // JTube: how late a jump lands (learned), so that the next one aims ahead of the sound by that much
++    private var seekLeadMs = SEEK_LEAD_START_MS
+     private var userSeekPending = false
+     val positionSynchronized: Boolean
+         get() = seekLifecycle.positionSynchronized
+@@ -131,14 +134,49 @@ internal class IosMusicVideoSurfacePlayer(
+         }
+         latestTargetPositionMs = targetPositionMs
+         latestTargetUpdatedAt = TimeSource.Monotonic.markNow()
++        latestSpeed = playbackSpeed
+         applyPendingSeek()
+-        if (playing && player.rate != playbackSpeed) {
++        // JTube: a picture that is already running keeps the small speed nudge that follow() gave it
++        if (playing && (player.rate == 0f || abs(player.rate - playbackSpeed) > playbackSpeed * RATE_RESET_SHARE)) {
+             player.rate = playbackSpeed
+         } else if (!playing && player.rate != 0f) {
+             player.pause()
+         }
+     }
+ 
++    /**
++     * JTube: called a few times a second with the sound's exact position. The picture is muted, so a small difference is
++     * closed by playing it a little faster or slower; a big one by a jump. Returns how far the picture was ahead of the
++     * sound (ms), or null when it cannot be measured.
++     */
++    fun follow(
++        soundMs: Long,
++        playing: Boolean,
++        playbackSpeed: Float,
++    ): Long? {
++        synchronize(soundMs, playing, playbackSpeed)
++        if (closed || !foreground || !playing || !positionSynchronized || seekLifecycle.seekInFlight) return null
++        if (player.currentItem?.status != AVPlayerItemStatusReadyToPlay) return null
++        val videoMs = (CMTimeGetSeconds(player.currentTime()) * 1000.0).toLong()
++        val ahead = videoMs - soundMs
++        if (abs(ahead) > SEEK_POST_SEEK_DRIFT_TOLERANCE_MS) return ahead
++        val nudge =
++            if (abs(ahead) <= RATE_DEAD_ZONE_MS) {
++                0f
++            } else {
++                (-ahead / 1000f * RATE_GAIN).coerceIn(-RATE_LIMIT, RATE_LIMIT)
++            }
++        val wanted = playbackSpeed * (1f + nudge)
++        if (abs(player.rate - wanted) > 0.005f) player.rate = wanted
++        return ahead
++    }
++
++    /** Where the sound is now, from the last position given and the time since. */
++    private fun soundNowMs(): Long {
++        val elapsed = latestTargetUpdatedAt?.elapsedNow()?.inWholeMilliseconds ?: 0L
++        return latestTargetPositionMs + if (expectingProgress) (elapsed * latestSpeed).toLong() else 0L
++    }
++
+     fun setForeground(isForeground: Boolean) {
+         if (closed || foreground == isForeground) return
+         val wasForeground = foreground
+@@ -167,7 +205,7 @@ internal class IosMusicVideoSurfacePlayer(
+         val sinceLastSeekMs = seekCooldownStartedAt?.elapsedNow()?.inWholeMilliseconds
+         if (sinceLastSeekMs != null && sinceLastSeekMs < SEEK_RETRY_COOLDOWN_MS && !userSeekPending) return
+         val currentMs = (CMTimeGetSeconds(player.currentTime()) * 1000.0).toLong()
+-        val targetPositionMs = latestTargetPositionMs
++        val targetPositionMs = soundNowMs()
+         val driftToleranceMs = if (sinceLastSeekMs == null) SEEK_DRIFT_TOLERANCE_MS else SEEK_POST_SEEK_DRIFT_TOLERANCE_MS
+         if (abs(currentMs - targetPositionMs) <= driftToleranceMs) {
+             userSeekPending = false
+@@ -180,14 +218,20 @@ internal class IosMusicVideoSurfacePlayer(
+         }
+         userSeekPending = false
+         val currentSeekGeneration = seekLifecycle.beginSeek() ?: return
+-        val target = CMTimeMakeWithSeconds(targetPositionMs / 1000.0, 600)
++        val lead = if (expectingProgress) (seekLeadMs * latestSpeed).toLong() else 0L
++        val target = CMTimeMakeWithSeconds((targetPositionMs + lead) / 1000.0, 600)
+         val zero = CMTimeMakeWithSeconds(0.0, 600)
+         val seekStartedAt = TimeSource.Monotonic.markNow()
+         player.seekToTime(target, toleranceBefore = zero, toleranceAfter = zero) { finished ->
+             if (!seekLifecycle.isCurrentSeek(currentSeekGeneration)) return@seekToTime
+             val seekDurationMs = seekStartedAt.elapsedNow().inWholeMilliseconds
+             val currentPositionMs = (CMTimeGetSeconds(player.currentTime()) * 1000.0).toLong()
+-            val stillAligned = abs(currentPositionMs - latestTargetPositionMs) <= SEEK_POST_SEEK_DRIFT_TOLERANCE_MS
++            val soundMs = soundNowMs()
++            val stillAligned = abs(currentPositionMs - soundMs) <= SEEK_POST_SEEK_DRIFT_TOLERANCE_MS
++            if (finished && expectingProgress) {
++                // aim the next jump further ahead if the sound had already moved past where this one landed
++                seekLeadMs = (seekLeadMs + (soundMs - currentPositionMs) / 2).coerceIn(0L, SEEK_LEAD_LIMIT_MS)
++            }
+             if (!seekLifecycle.completeSeek(currentSeekGeneration, finished, synchronized = stillAligned)) {
+                 driftRetryPolicy.recordSeek(seekDurationMs, succeeded = false)
+                 if (driftRetryPolicy.exhausted) {
+@@ -270,7 +314,13 @@ internal class IosMusicVideoSurfacePlayer(
+ 
+     private companion object {
+         const val MAX_NATURAL_PROGRESS_STEP_MS = 2_000L
+-        const val SEEK_DRIFT_TOLERANCE_MS = 750L
++        const val SEEK_DRIFT_TOLERANCE_MS = 500L
++        const val SEEK_LEAD_START_MS = 250L
++        const val SEEK_LEAD_LIMIT_MS = 1_200L
++        const val RATE_DEAD_ZONE_MS = 20L
++        const val RATE_GAIN = 0.8f
++        const val RATE_LIMIT = 0.2f
++        const val RATE_RESET_SHARE = 0.22f
+         const val SEEK_POST_SEEK_DRIFT_TOLERANCE_MS = 1_500L
+         const val SEEK_USER_TARGET_CHANGE_TOLERANCE_MS = 1_500L
+         const val SEEK_RETRY_COOLDOWN_MS = 2_000L
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+index 0c284ae6e..2798e9da4 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+@@ -115,7 +115,9 @@ internal actual fun MobileMusicVideoSurface(
+             return@LaunchedEffect
+         }
+         val positionFlow = controller.positionFlow ?: controller.state.map { it.positionMs }.distinctUntilChanged()
+-        positionFlow.collect { rawPositionMs ->
++        positionFlow.collect { sampledPositionMs ->
++            // JTube: the sound's position right now (the flow's sample can be a moment old)
++            val rawPositionMs = if (state.isPlaying) controller.currentPositionMs() else sampledPositionMs
+             val positionMap = state.videoPositionMap
+             val targetPosition = positionMap?.mapPosition(rawPositionMs) ?: rawPositionMs
+             val positionMapped = positionMap?.containsSourcePosition(rawPositionMs) ?: true
+@@ -127,11 +129,12 @@ internal actual fun MobileMusicVideoSurface(
+             )
+         }
+     }
+-    LaunchedEffect(video, foreground, surfaceVisible) {
++    LaunchedEffect(video, foreground, surfaceVisible, state.isPlaying, state.playbackSpeed, state.videoPositionMap) {
+         if (!foreground || !surfaceVisible) {
+             firstFrameRendered = false
+             return@LaunchedEffect
+         }
++        var looks = 0
+         while (isActive) {
+             if (video.hasFailed()) {
+                 controller.reportVideoPlaybackFailure()
+@@ -141,9 +144,20 @@ internal actual fun MobileMusicVideoSurface(
+                 controller.reportVideoPlaybackFailure()
+                 break
+             }
++            // JTube: keep the picture on the sound (speed nudges); every 2 s note how far off it was
++            val sound = controller.currentPositionMs()
++            val target = state.videoPositionMap?.mapPosition(sound) ?: sound
++            val mapped = state.videoPositionMap?.containsSourcePosition(sound) ?: true
++            val playing = state.isPlaying && !state.isLoading && state.isVideoModeActive && mapped
++            // our colour copy trails the sound a hair, so a box never lights before its word
++            val trail = com.metrolist.shared.ytsite.YtColourVideo.trailMs(url)
++            val ahead = video.follow((target - trail).coerceAtLeast(0L), playing, state.playbackSpeed)
++            if (ahead != null && ++looks % 10 == 0) {
++                com.metrolist.shared.ytsite.YtColourVideo.drift(url, resource.videoId, (ahead - trail).toInt())
++            }
+             video.applyPendingSeek()
+             firstFrameRendered = video.ready && video.positionSynchronized
+-            delay(250)
++            delay(200)
+         }
+     }
+ 
