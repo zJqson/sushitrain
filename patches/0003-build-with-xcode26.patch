@@ -1,0 +1,32 @@
+diff --git a/iosApp/iosApp.swift b/iosApp/iosApp.swift
+index 5ee9f35e2..638dbe5ad 100644
+--- a/iosApp/iosApp.swift
++++ b/iosApp/iosApp.swift
+@@ -280,6 +280,8 @@ struct ComposeView: UIViewControllerRepresentable {
+ /// Reads the iPhone Duo fold and bar placement for the shared layout, which is built against an older iOS SDK.
+ private final class IosDisplayRegionHost: NSObject, IosDisplayRegionProvider {
+     func activeFoldFrames(view: UIView) -> [IosDisplayRect] {
++        // fork: the iOS 27.1 calls only compile with Xcode 27 (the iPhone Duo fold; no other iPhone has it)
++        #if compiler(>=6.4)
+         guard #available(iOS 27.1, *) else { return [] }
+         return MainActor.assumeIsolated {
+             view.reservedRegions(kind: .division).map { region in
+@@ -291,11 +293,18 @@ private final class IosDisplayRegionHost: NSObject, IosDisplayRegionProvider {
+                 )
+             }
+         }
++        #else
++        return []
++        #endif
+     }
+ 
+     func usesVerticalBars(view: UIView) -> Bool {
++        #if compiler(>=6.4)
+         guard #available(iOS 27.1, *) else { return false }
+         return MainActor.assumeIsolated { view.traitCollection.verticalBarEdge != .unspecified }
++        #else
++        return false
++        #endif
+     }
+ }
+ 
