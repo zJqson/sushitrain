@@ -1,0 +1,402 @@
+diff --git a/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt b/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+index 8418e9f..eeafcd6 100644
+--- a/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
++++ b/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+@@ -248,6 +248,7 @@ import com.metrolist.shared.ui.navigation.AdaptiveFormFactor
+ import com.metrolist.shared.ui.navigation.AdaptiveNavigationItem
+ import com.metrolist.shared.ui.navigation.AdaptiveNavigationScaffold
+ import com.metrolist.shared.ui.navigation.LocalContentObscured
++import com.metrolist.shared.ui.navigation.LocalRootContentActive
+ import com.metrolist.shared.ui.navigation.LocalNavigationContainerState
+ import com.metrolist.shared.ui.navigation.NavSharedTransitionLayout
+ import com.metrolist.shared.ui.navigation.NavigationBackHandler
+@@ -454,7 +455,16 @@ fun MobileApp(
+             systemLanguage = systemLanguage,
+         )
+     }
+-    val homeViewModel = remember(database, scope) { HomeViewModel(database, scope, likedSongsName = likedSongsName) }
++    var ytVisible by remember { mutableStateOf(true) }
++    val ytCoversScreen = Settings.shared.iosOnboardingComplete && ytVisible
++    // Defer HomeViewModel creation and its eager DB collectors until the Music UI is actually shown.
++    val musicHomeHolder = remember(database, scope) { arrayOfNulls<HomeViewModel>(1) }
++    val homeViewModelOrNull: HomeViewModel? =
++        if (!ytCoversScreen || musicHomeHolder[0] != null) {
++            musicHomeHolder[0] ?: HomeViewModel(database, scope, likedSongsName = likedSongsName).also { musicHomeHolder[0] = it }
++        } else {
++            null
++        }
+     val searchViewModel = remember(scope) { SearchViewModel(scope) }
+     val libraryViewModel = remember(database, scope) { LibraryViewModel(scope, database) }
+     val lyricsRepository = remember { KoinPlatform.getKoin().get<LyricsRepository>() }
+@@ -474,7 +484,7 @@ fun MobileApp(
+                 viewModelScope = scope,
+             )
+         }
+-    val homeState by homeViewModel.uiState.collectAsState()
++    val homeStateOrNull = if (!ytCoversScreen && homeViewModelOrNull != null) homeViewModelOrNull.uiState.collectAsState().value else null
+     LyricsTranslationSnackbar(snackbarHostState, playerViewModel.lyricsTranslationFailures)
+     val searchState by searchViewModel.uiState.collectAsState()
+     val historyRemovalFailed = stringResource(Res.string.search_history_removal_failed)
+@@ -531,7 +541,7 @@ fun MobileApp(
+     val libraryNeeded =
+         currentRoute == MobileRoute.Library ||
+             (currentRoute is MobileRoute.SongCollection && currentRoute.localPlaylistId?.let(::isHistoryPlaylistId) == true)
+-    val libraryActive = libraryNeeded && !(showPlayer && playerState.currentSong != null)
++    val libraryActive = !ytCoversScreen && libraryNeeded && !(showPlayer && playerState.currentSong != null)
+     LifecycleStartEffect(libraryViewModel, libraryActive) {
+         libraryViewModel.setActive(libraryActive)
+         onStopOrDispose { libraryViewModel.setActive(false) }
+@@ -823,8 +833,8 @@ fun MobileApp(
+         val _ = runCatching { UploadNotificationState.refreshOnAppOpen(GlobalYouTubeRepository.instance) }
+     }
+ 
+-    LaunchedEffect(homeState.isLoading, homeState.sections.isEmpty()) {
+-        if (!homeState.isLoading && homeState.sections.isNotEmpty()) {
++    LaunchedEffect(homeStateOrNull?.isLoading, homeStateOrNull?.sections?.isEmpty()) {
++        if (!ytCoversScreen && homeStateOrNull != null && !homeStateOrNull.isLoading && homeStateOrNull.sections.isNotEmpty()) {
+             libraryViewModel.refreshAfterHomeLoaded()
+         }
+     }
+@@ -886,7 +896,7 @@ fun MobileApp(
+         rememberArtworkSeedColor(
+             playbackState.currentSong
+                 ?.thumbnail
+-                ?.takeIf { Settings.shared.materialYouEnabled && Settings.shared.dynamicTheme },
++                ?.takeIf { !ytCoversScreen && Settings.shared.materialYouEnabled && Settings.shared.dynamicTheme },
+         )
+     MetrolistTheme(
+         seedColor =
+@@ -907,7 +917,10 @@ fun MobileApp(
+             onSignIn = { open(MobileRoute.Login(isSwitchingChannel = false)) },
+             onShare = playerServices::shareText,
+             downloads = YtDownloads(savedSounds, onDownloadSongs),
++            onVisibleChange = { ytVisible = it },
+         ) {
++        val homeViewModel = homeViewModelOrNull ?: return@YtOverlayHost
++        val homeState = homeStateOrNull ?: return@YtOverlayHost
+         deviceConnectManager?.let { manager ->
+             val deviceState by manager.state.collectAsState()
+             DeviceConnectPairingHost(deviceState, manager::approvePairing, manager::rejectPairing)
+@@ -916,7 +929,8 @@ fun MobileApp(
+             LocalNavigationContainerState provides containers,
+             LocalPlaybackController provides playbackController,
+             LocalContentObscured provides
+-                (playerState.currentSong != null && playerSheetSettled),
++                (ytCoversScreen || (playerState.currentSong != null && playerSheetSettled)),
++            LocalRootContentActive provides !ytCoversScreen,
+         ) {
+             val isTopLevelRoute =
+                 routeStack.isEmpty() &&
+diff --git a/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt b/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
+index b5af426..3edd2cd 100644
+--- a/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
++++ b/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
+@@ -262,7 +262,7 @@ class ArtworkSizingInterceptor(
+         if (sizedArtworkUrl(url, 1) == sizedArtworkUrl(url, 2)) return
+         val source = url.encodeUtf8().sha256().hex()
+         rememberVerifiedSourceInMemory(result, source)
+-        if (!writeDisk) return
++        if (!writeDisk || isYouTubeArtworkUrl(url)) return
+         val key = result.diskCacheKey ?: return
+         withContext(Dispatchers.IO) {
+             val cache = imageLoader().diskCache ?: return@withContext
+diff --git a/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt b/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt
+index 80a0d76..e5b9681 100644
+--- a/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt
++++ b/shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt
+@@ -27,6 +27,8 @@ private fun artworkHost(url: String): String =
+ 
+ private fun isYouTubeArtworkHost(host: String): Boolean = host.endsWith(".ytimg.com")
+ 
++internal fun isYouTubeArtworkUrl(url: String): Boolean = isYouTubeArtworkHost(artworkHost(url))
++
+ private fun isGoogleArtworkHost(host: String): Boolean = host.endsWith(".googleusercontent.com") || host.endsWith(".ggpht.com")
+ 
+ /**
+@@ -205,7 +207,7 @@ private fun sizedArtworkUrlUncached(
+     if (videoPath != null) {
+         val fragment = url.substringAfter('#', missingDelimiterValue = "")
+         val source = sourcePath + fragment.takeIf { it.isNotEmpty() }?.let { "#$it" }.orEmpty()
+-        return if (promoteVideoArtwork && videoPath.groupValues[2] == "mqdefault" && (requestedSizePx ?: DEFAULT_ARTWORK_SIZE_PX) > 320) {
++        return if (promoteVideoArtwork && videoPath.groupValues[2] == "mqdefault" && (requestedSizePx ?: DEFAULT_ARTWORK_SIZE_PX) > 640) {
+             source.replaceRange(videoPath.range, "${videoPath.groupValues[1]}maxresdefault${videoPath.groupValues[3]}")
+         } else {
+             source
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+index 510ccd2..69461ad 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+@@ -788,6 +788,9 @@ internal class IosPlaybackController(
+     private val failedVideoResourceIds = mutableSetOf<String>()
+     private var deferredVideoModeSongId: String? = null
+     private var videoSurfacePlayer: IosMusicVideoSurfacePlayer? = null
++    private var earlyPcVideoJob: Job? = null
++    private var earlyPcVideoSongId: String? = null
++    private var earlyPcVideoUrl: String? = null
+     private var videoSurfaceUrl: String? = null
+     private var videoSurfaceHeaders: Map<String, String>? = null
+ 
+@@ -2107,9 +2110,9 @@ internal class IosPlaybackController(
+         videoModeJob?.cancel()
+         val pendingSong = pendingPlayback.value?.song
+         if (pendingSong != null) {
+-            deferredVideoModeSongId =
+-                pendingSong.id.takeIf { wantVideo && Settings.shared.musicVideoPlaybackEnabled && !guestLocked }
+-            clearVideoMode()
++            val keepPrewarmed = wantVideo && Settings.shared.musicVideoPlaybackEnabled && !guestLocked
++            deferredVideoModeSongId = pendingSong.id.takeIf { keepPrewarmed }
++            clearVideoMode(keepPrewarmedFor = pendingSong.id.takeIf { keepPrewarmed })
+             return
+         }
+         if (!wantVideo || !Settings.shared.musicVideoPlaybackEnabled || guestLocked) {
+@@ -2157,7 +2160,9 @@ internal class IosPlaybackController(
+                     val refreshFailedResource = videoSong.id in failedVideoResourceIds
+                     // JTube: when the PC already has a colour/custom video.mp4, jump straight to it and skip YouTube video extraction.
+                     val pcCopyUrl = com.metrolist.shared.ytsite.YtColourVideo.awaitPcCopy(videoSong.id)
++                    com.metrolist.shared.ytsite.YtColourVideo.markPcWaitDone(videoSong.id, pcCopyUrl != null)
+                     if (requestId != videoModeRequestId || player.currentSong.value?.id != song.id) return@launch
++                    var videoPath = "pc"
+                     val shown =
+                         if (pcCopyUrl != null) {
+                             PlaybackResource(
+@@ -2182,7 +2187,9 @@ internal class IosPlaybackController(
+                                 }
+                             if (requestId != videoModeRequestId || player.currentSong.value?.id != song.id) return@launch
+                             // JTube: the PC's copy with colour subtitles burned in takes the place of YouTube's picture
+-                            com.metrolist.shared.ytsite.YtColourVideo.apply(videoSong.id, resource)
++                            val applied = com.metrolist.shared.ytsite.YtColourVideo.apply(videoSong.id, resource)
++                            videoPath = if (applied.videoUrl != resource.videoUrl) "pc" else "yt"
++                            applied
+                         }
+                     if (!shown.hasDirectVideo || shown.musicVideoId != null) {
+                         failedVideoResourceIds += videoSong.id
+@@ -2191,6 +2198,7 @@ internal class IosPlaybackController(
+                     videoPositionMap.value = resolvedVideo.positionMap
+                     videoPlaybackResource.value = shown
+                     failedVideoResourceIds -= videoSong.id
++                    com.metrolist.shared.ytsite.YtColourVideo.markVideoReady(videoSong.id, videoPath)
+                     isVideoModeActive.value = true
+                 } catch (error: CancellationException) {
+                     throw error
+@@ -2202,13 +2210,19 @@ internal class IosPlaybackController(
+             }
+     }
+ 
+-    private fun clearVideoMode() {
++    private fun clearVideoMode(keepPrewarmedFor: String? = null) {
+         isVideoResolving.value = false
+         isVideoModeActive.value = false
+         videoPlaybackResource.value = null
+         videoPositionMap.value = null
+         videoModeSongId = null
+-        releaseMusicVideoSurfacePlayer()
++        if (keepPrewarmedFor == null || earlyPcVideoSongId != keepPrewarmedFor) {
++            earlyPcVideoJob?.cancel()
++            earlyPcVideoJob = null
++            earlyPcVideoSongId = null
++            earlyPcVideoUrl = null
++            releaseMusicVideoSurfacePlayer()
++        }
+     }
+ 
+     internal fun releaseMusicVideoSurfacePlayer() {
+@@ -3125,12 +3139,6 @@ internal class IosPlaybackController(
+         }
+ 
+         audioRecovery.select(song.id)
+-        if (Settings.shared.musicVideoPlaybackEnabled && !guestLocked &&
+-            (song.isVideoSong || song.isPodcast || song.canSwitchToMusicVideo)
+-        ) {
+-            // JTube: prefetch PC colour states.json in parallel with audio resolve so setVideoMode can skip YouTube video extraction.
+-            com.metrolist.shared.ytsite.YtColourVideo.prefetch(song.id)
+-        }
+         if (song.id != player.currentSong.value?.id && deferredVideoModeSongId != song.id) {
+             deferredVideoModeSongId = null
+             videoModeRequestId++
+@@ -3145,6 +3153,34 @@ internal class IosPlaybackController(
+         preResolveJob?.cancel()
+         preResolveKey = null
+         val generation = ++requestGeneration
++        earlyPcVideoJob?.cancel()
++        earlyPcVideoJob = null
++        earlyPcVideoSongId = null
++        earlyPcVideoUrl = null
++        if (Settings.shared.musicVideoPlaybackEnabled && !guestLocked &&
++            !com.metrolist.shared.ytsite.YtColourVideo.isAudioOnly() &&
++            (song.isVideoSong || song.isPodcast || song.canSwitchToMusicVideo)
++        ) {
++            // JTube: fetch states.json and start buffering PC video.mp4 immediately in parallel with resolveAudioResource().
++            com.metrolist.shared.ytsite.YtColourVideo.markOpen(song.id)
++            com.metrolist.shared.ytsite.YtColourVideo.prefetch(song.id)
++            earlyPcVideoSongId = song.id
++            earlyPcVideoJob =
++                scope.launch {
++                    val pcUrl = com.metrolist.shared.ytsite.YtColourVideo.awaitPcCopy(song.id)
++                    com.metrolist.shared.ytsite.YtColourVideo.markPcWaitDone(song.id, pcUrl != null)
++                    if (generation == requestGeneration && pcUrl != null && !castOwnsPlayback) {
++                        earlyPcVideoUrl = pcUrl
++                        if (videoSurfaceUrl != pcUrl) {
++                            releaseMusicVideoSurfacePlayer()
++                            videoSurfaceUrl = pcUrl
++                            videoSurfaceHeaders = emptyMap()
++                            videoSurfacePlayer = IosMusicVideoSurfacePlayer(pcUrl, emptyMap())
++                        }
++                        com.metrolist.shared.ytsite.YtColourVideo.markVideoReady(song.id, "pc")
++                    }
++                }
++        }
+         val initialPosition = startPositionMs ?: 0L
+         val podcastWrite = flushPodcastProgress()
+         val previousSong = player.currentSong.value
+@@ -3220,6 +3256,7 @@ internal class IosPlaybackController(
+                             }
+                     }
+                     var resource = resolveAudioResource(song, skipCachedAudio = failedCachedVideoId == song.id, refresh = refreshFailedUrl)
++                    com.metrolist.shared.ytsite.YtColourVideo.markAudioReady(song.id)
+                     currentCoroutineContext().ensureActive()
+                     if (generation != requestGeneration || !shouldCommit() || !deviceAudioOutputEnabled) return@launch
+                     if (song.isPodcast && song.duration == null && pendingPlayback.value?.startPositionMs == resumePosition &&
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
+index fc40dd4..05dd3a0 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
+@@ -143,6 +143,7 @@ import platform.AVFoundation.error
+ import platform.AVFoundation.forwardPlaybackEndTime
+ import platform.AVFoundation.loadedTimeRanges
+ import platform.AVFoundation.pause
++import platform.AVFoundation.preferredForwardBufferDuration
+ import platform.AVFoundation.play
+ import platform.AVFoundation.prerollAtRate
+ import platform.AVFoundation.preventsDisplaySleepDuringVideoPlayback
+@@ -855,7 +856,7 @@ class MusicPlayer internal constructor(
+     private fun newPlayer(): AVPlayer =
+         AVQueuePlayer().apply {
+             actionAtItemEnd = AVPlayerActionAtItemEndPause
+-            automaticallyWaitsToMinimizeStalling = true
++            automaticallyWaitsToMinimizeStalling = false
+             preventsDisplaySleepDuringVideoPlayback = false
+             // External playback hands the stream to the AirPlay receiver, which plays it silently. The phone must render it.
+             allowsExternalPlayback = false
+@@ -1253,6 +1254,7 @@ class MusicPlayer internal constructor(
+                 options = headers.takeIf { it.isNotEmpty() }?.let { mapOf("AVURLAssetHTTPHeaderFieldsKey" to it) },
+             )
+         val playerItem = reusablePrepared?.item ?: AVPlayerItem(asset = asset)
++        playerItem.preferredForwardBufferDuration = 2.0
+         playerItem.audioTimePitchAlgorithm = audioTimePitchAlgorithm(_playbackSpeed.value)
+         retireBridgeFile()
+         if (reusablePrepared != null) {
+@@ -1332,8 +1334,8 @@ class MusicPlayer internal constructor(
+                 isResourceReloadSeekPending = true
+                 player.pause()
+                 val targetTime = CMTimeMakeWithSeconds(positionMs.toDouble() / 1000.0, 600)
+-                val zeroCMTime = CMTimeMakeWithSeconds(0.0, 600)
+-                player.seekToTime(targetTime, toleranceBefore = zeroCMTime, toleranceAfter = zeroCMTime) {
++                val seekTolerance = CMTimeMakeWithSeconds(0.25, 600)
++                player.seekToTime(targetTime, toleranceBefore = seekTolerance, toleranceAfter = seekTolerance) {
+                     if (generation == resourceReloadGeneration) {
+                         isResourceReloadSeekPending = false
+                         sampleChanges.trySend(Unit)
+@@ -1834,6 +1836,7 @@ class MusicPlayer internal constructor(
+                     },
+             )
+         val item = AVPlayerItem(asset = asset)
++        item.preferredForwardBufferDuration = 2.0
+         item.audioTimePitchAlgorithm = audioTimePitchAlgorithm(_playbackSpeed.value)
+         val nextPlayer =
+             newPlayer().apply {
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+index c255af2..e49a6c9 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+@@ -156,7 +156,11 @@ internal actual fun MobileMusicVideoSurface(
+                 com.metrolist.shared.ytsite.YtColourVideo.drift(url, resource.videoId, (ahead - trail).toInt())
+             }
+             video.applyPendingSeek()
++            val wasRendered = firstFrameRendered
+             firstFrameRendered = video.ready && (firstFrameRendered || video.positionSynchronized)
++            if (!wasRendered && firstFrameRendered) {
++                com.metrolist.shared.ytsite.YtColourVideo.markFirstFrame(resource.videoId)
++            }
+             delay(if (firstFrameRendered) 200 else 50)
+         }
+     }
+diff --git a/shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt b/shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt
+index 69370aa..faef245 100644
+--- a/shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt
++++ b/shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt
+@@ -1,5 +1,7 @@
+ package com.metrolist.shared.ui.utils
+ 
++import coil3.Canvas as CoilCanvas
++import coil3.Image as CoilImage
+ import coil3.ImageLoader
+ import coil3.annotation.ExperimentalCoilApi
+ import coil3.asImage
+@@ -32,17 +34,26 @@ class FilteredSkiaImageDecoder(
+ ) : Decoder {
+     override suspend fun decode(): DecodeResult {
+         val bytes = source.source().use { it.readByteArray() }
+-        return Image.makeFromEncoded(bytes).use { image ->
+-            val bitmap = image.resized()
++        val image = Image.makeFromEncoded(bytes)
++        val (outputWidth, outputHeight) = image.outputSize()
++        // Keep BitmapImage path for 128x128 palette extraction (CommonTheme.rememberArtworkSeedColor).
++        if (outputWidth == image.width && outputHeight == image.height && !(image.width == 128 && image.height == 128)) {
++            return DecodeResult(
++                image = SkiaImmutableImage(image),
++                isSampled = false,
++            )
++        }
++        return image.use { decoded ->
++            val bitmap = decoded.resized(outputWidth, outputHeight)
+             DecodeResult(
+                 image = bitmap.asImage(),
+-                isSampled = bitmap.width < image.width || bitmap.height < image.height,
++                isSampled = bitmap.width < decoded.width || bitmap.height < decoded.height,
+             )
+         }
+     }
+ 
+     @OptIn(ExperimentalCoilApi::class)
+-    private fun Image.resized(): Bitmap {
++    private fun Image.outputSize(): Pair<Int, Int> {
+         val (targetWidth, targetHeight) =
+             DecodeUtils.computeDstSize(
+                 srcWidth = width,
+@@ -61,9 +72,13 @@ class FilteredSkiaImageDecoder(
+                     scale = options.scale,
+                     maxSize = options.maxBitmapSize,
+                 ).let { if (options.precision == Precision.INEXACT) it.coerceAtMost(1.0) else it }
+-        val outputWidth = (width * multiplier).roundToInt().coerceAtLeast(1)
+-        val outputHeight = (height * multiplier).roundToInt().coerceAtLeast(1)
++        return (width * multiplier).roundToInt().coerceAtLeast(1) to (height * multiplier).roundToInt().coerceAtLeast(1)
++    }
+ 
++    private fun Image.resized(
++        outputWidth: Int,
++        outputHeight: Int,
++    ): Bitmap {
+         val bitmap = Bitmap()
+         check(bitmap.allocN32Pixels(outputWidth, outputHeight)) { "Cannot allocate a ${outputWidth}x$outputHeight bitmap" }
+         val samplingMode =
+@@ -85,6 +100,20 @@ class FilteredSkiaImageDecoder(
+         return bitmap.setImmutable()
+     }
+ 
++    /** Zero-copy wrapper around an immutable Skia Image (avoids allocating and redrawing an N32 Bitmap). */
++    private class SkiaImmutableImage(
++        private val image: Image,
++    ) : CoilImage {
++        override val size: Long = image.width.toLong() * image.height.toLong() * 4L
++        override val width: Int = image.width
++        override val height: Int = image.height
++        override val shareable: Boolean = true
++
++        override fun draw(canvas: CoilCanvas) {
++            canvas.drawImage(image, 0f, 0f)
++        }
++    }
++
+     class Factory : Decoder.Factory {
+         override fun create(
+             result: SourceFetchResult,
