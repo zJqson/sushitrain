@@ -1,0 +1,14 @@
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+@@ -3270,7 +3270,9 @@
+                 scope.launch {
+                     val pcUrl = com.metrolist.shared.ytsite.YtColourVideo.awaitPcCopy(song.id)
+                     com.metrolist.shared.ytsite.YtColourVideo.markPcWaitDone(song.id, pcUrl != null)
+-                    if (generation == requestGeneration && pcUrl != null && !castOwnsPlayback) {
++                    if (generation == requestGeneration && pcUrl != null && !castOwnsPlayback &&
++                        com.metrolist.shared.ytsite.YtColourVideo.pcCopy(song.id) == pcUrl
++                    ) {
+                         earlyPcVideoUrl = pcUrl
+                         if (videoSurfaceUrl != pcUrl || !videoSurfaceIsPcOrLocal) {
+                             releaseMusicVideoSurfacePlayer()
