@@ -1,0 +1,113 @@
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+index 4abbecb..9438066 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+@@ -11,11 +11,13 @@ import platform.AVFoundation.AVPlayerItemStatusFailed
+ import platform.AVFoundation.AVPlayerItemStatusReadyToPlay
+ import platform.AVFoundation.AVPlayerLayer
+ import platform.AVFoundation.AVURLAsset
++import platform.AVFoundation.automaticallyWaitsToMinimizeStalling
+ import platform.AVFoundation.cancelPendingSeeks
+ import platform.AVFoundation.currentItem
+ import platform.AVFoundation.currentTime
+ import platform.AVFoundation.muted
+ import platform.AVFoundation.pause
++import platform.AVFoundation.preferredForwardBufferDuration
+ import platform.AVFoundation.preventsDisplaySleepDuringVideoPlayback
+ import platform.AVFoundation.rate
+ import platform.AVFoundation.replaceCurrentItemWithPlayerItem
+@@ -67,6 +69,7 @@ internal class IosMusicVideoSurfacePlayer(
+ 
+     init {
+         player.muted = true
++        player.automaticallyWaitsToMinimizeStalling = false
+         player.preventsDisplaySleepDuringVideoPlayback = false
+         setFillContainer(false)
+         val nativeUrl = NSURL.URLWithString(url)
+@@ -77,6 +80,7 @@ internal class IosMusicVideoSurfacePlayer(
+                     options = headers.takeIf { it.isNotEmpty() }?.let { mapOf("AVURLAssetHTTPHeaderFieldsKey" to it) },
+                 )
+             val item = AVPlayerItem(asset = asset)
++            item.preferredForwardBufferDuration = 1.5
+             player.replaceCurrentItemWithPlayerItem(item)
+             failureObserver =
+                 NSNotificationCenter.defaultCenter.addObserverForName(
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+index e24f45f..510ccd2 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+@@ -2155,20 +2155,35 @@ internal class IosPlaybackController(
+                             allowBoundedRange = false,
+                         )
+                     val refreshFailedResource = videoSong.id in failedVideoResourceIds
+-                    // JTube: a saved video plays from its file (also without internet)
+-                    val savedCopy =
+-                        com.metrolist.shared.ytsite.ytSavedResource(videoSong.id, picture = true).takeUnless { refreshFailedResource }
+-                    val resource =
+-                        savedCopy ?: withContext(videoPlaybackDispatcher) {
+-                            if (refreshFailedResource) {
+-                                resolver.refresh(videoSong.id, hints, playbackAudioQuality(), videoSong)
+-                            } else {
+-                                resolver.resolve(videoSong.id, hints, playbackAudioQuality(), videoSong)
+-                            }
+-                        }
++                    // JTube: when the PC already has a colour/custom video.mp4, jump straight to it and skip YouTube video extraction.
++                    val pcCopyUrl = com.metrolist.shared.ytsite.YtColourVideo.awaitPcCopy(videoSong.id)
+                     if (requestId != videoModeRequestId || player.currentSong.value?.id != song.id) return@launch
+-                    // JTube: the PC's copy with colour subtitles burned in takes the place of YouTube's picture
+-                    val shown = com.metrolist.shared.ytsite.YtColourVideo.apply(videoSong.id, resource)
++                    val shown =
++                        if (pcCopyUrl != null) {
++                            PlaybackResource(
++                                videoId = videoSong.id,
++                                url = "",
++                                headers = emptyMap(),
++                                loudnessDb = null,
++                                expiresAt = null,
++                                videoUrl = pcCopyUrl,
++                            )
++                        } else {
++                            // JTube: a saved video plays from its file (also without internet)
++                            val savedCopy =
++                                com.metrolist.shared.ytsite.ytSavedResource(videoSong.id, picture = true).takeUnless { refreshFailedResource }
++                            val resource =
++                                savedCopy ?: withContext(videoPlaybackDispatcher) {
++                                    if (refreshFailedResource) {
++                                        resolver.refresh(videoSong.id, hints, playbackAudioQuality(), videoSong)
++                                    } else {
++                                        resolver.resolve(videoSong.id, hints, playbackAudioQuality(), videoSong)
++                                    }
++                                }
++                            if (requestId != videoModeRequestId || player.currentSong.value?.id != song.id) return@launch
++                            // JTube: the PC's copy with colour subtitles burned in takes the place of YouTube's picture
++                            com.metrolist.shared.ytsite.YtColourVideo.apply(videoSong.id, resource)
++                        }
+                     if (!shown.hasDirectVideo || shown.musicVideoId != null) {
+                         failedVideoResourceIds += videoSong.id
+                         return@launch
+@@ -3110,6 +3125,12 @@ internal class IosPlaybackController(
+         }
+ 
+         audioRecovery.select(song.id)
++        if (Settings.shared.musicVideoPlaybackEnabled && !guestLocked &&
++            (song.isVideoSong || song.isPodcast || song.canSwitchToMusicVideo)
++        ) {
++            // JTube: prefetch PC colour states.json in parallel with audio resolve so setVideoMode can skip YouTube video extraction.
++            com.metrolist.shared.ytsite.YtColourVideo.prefetch(song.id)
++        }
+         if (song.id != player.currentSong.value?.id && deferredVideoModeSongId != song.id) {
+             deferredVideoModeSongId = null
+             videoModeRequestId++
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+index aaba3d1..c255af2 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+@@ -157,7 +157,7 @@ internal actual fun MobileMusicVideoSurface(
+             }
+             video.applyPendingSeek()
+             firstFrameRendered = video.ready && (firstFrameRendered || video.positionSynchronized)
+-            delay(200)
++            delay(if (firstFrameRendered) 200 else 50)
+         }
+     }
+ 
