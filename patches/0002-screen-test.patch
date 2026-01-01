@@ -1,0 +1,14 @@
+diff --git a/shared/build.gradle.kts b/shared/build.gradle.kts
+index 85696e384..7ae986d1b 100644
+--- a/shared/build.gradle.kts
++++ b/shared/build.gradle.kts
+@@ -519,6 +519,9 @@ kotlin {
+                 implementation(libs.coil.network.okhttp)
+                 implementation(libs.junit4)
+                 implementation(libs.ktor.client.cio)
++                // fork: YtShellUiTest draws the YouTube screens
++                implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
++                implementation(compose.desktop.currentOs)
+             }
+         }
+         getByName("iosMain") {
