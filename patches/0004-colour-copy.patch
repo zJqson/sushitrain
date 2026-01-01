@@ -1,0 +1,29 @@
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+index 97c509109..d4bc6fedb 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+@@ -2164,12 +2164,14 @@ internal class IosPlaybackController(
+                             }
+                         }
+                     if (requestId != videoModeRequestId || player.currentSong.value?.id != song.id) return@launch
+-                    if (!resource.hasDirectVideo || resource.musicVideoId != null) {
++                    // JTube: the PC's copy with colour subtitles burned in takes the place of YouTube's picture
++                    val shown = com.metrolist.shared.ytsite.YtColourVideo.apply(videoSong.id, resource)
++                    if (!shown.hasDirectVideo || shown.musicVideoId != null) {
+                         failedVideoResourceIds += videoSong.id
+                         return@launch
+                     }
+                     videoPositionMap.value = resolvedVideo.positionMap
+-                    videoPlaybackResource.value = resource
++                    videoPlaybackResource.value = shown
+                     failedVideoResourceIds -= videoSong.id
+                     isVideoModeActive.value = true
+                 } catch (error: CancellationException) {
+@@ -2200,6 +2202,7 @@ internal class IosPlaybackController(
+ 
+     override fun reportVideoPlaybackFailure() {
+         videoPlaybackResource.value?.videoId?.let(failedVideoResourceIds::add)
++        videoPlaybackResource.value?.videoId?.let(com.metrolist.shared.ytsite.YtColourVideo.broken)
+         videoModeRequestId++
+         videoModeJob?.cancel()
+         clearVideoMode()
