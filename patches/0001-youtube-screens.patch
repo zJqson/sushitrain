@@ -1,0 +1,37 @@
+diff --git a/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt b/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+index 857a44ce4..8418e9fee 100644
+--- a/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
++++ b/shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+@@ -308,6 +308,9 @@ import com.metrolist.shared.utils.BlockScreenshots
+ import com.metrolist.shared.utils.openUrl
+ import com.metrolist.shared.utils.parseYouTubeUrl
+ import com.metrolist.shared.utils.tryOpenUrl
++import com.metrolist.shared.ytsite.YtDownloads
++import com.metrolist.shared.ytsite.YtOverlayHost
++import com.metrolist.shared.ytsite.asSavedVideos
+ import com.metrolist.shared.viewmodels.HomeViewModel
+ import com.metrolist.shared.viewmodels.LibraryViewModel
+ import com.metrolist.shared.viewmodels.PlayerPlatformServices
+@@ -897,6 +900,14 @@ fun MobileApp(
+         pureBlack = pureBlack,
+         seedFromArtwork = artworkSeedColor != null,
+     ) {
++        // The fork's YouTube screens are drawn over the app's own screens; "Music" brings those back.
++        val savedSounds = remember(database) { database.dao().downloadedSongsByCreateDateAsc().asSavedVideos() }
++        YtOverlayHost(
++            playbackController = playbackController,
++            onSignIn = { open(MobileRoute.Login(isSwitchingChannel = false)) },
++            onShare = playerServices::shareText,
++            downloads = YtDownloads(savedSounds, onDownloadSongs),
++        ) {
+         deviceConnectManager?.let { manager ->
+             val deviceState by manager.state.collectAsState()
+             DeviceConnectPairingHost(deviceState, manager::approvePairing, manager::rejectPairing)
+@@ -2403,6 +2414,7 @@ fun MobileApp(
+                 }
+             }
+         }
++        }
+     }
+ }
+ 

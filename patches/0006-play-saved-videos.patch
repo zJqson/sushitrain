@@ -1,0 +1,28 @@
+diff --git a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+index d4bc6fe..e24f45f 100644
+--- a/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
++++ b/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+@@ -2155,8 +2155,11 @@ internal class IosPlaybackController(
+                             allowBoundedRange = false,
+                         )
+                     val refreshFailedResource = videoSong.id in failedVideoResourceIds
++                    // JTube: a saved video plays from its file (also without internet)
++                    val savedCopy =
++                        com.metrolist.shared.ytsite.ytSavedResource(videoSong.id, picture = true).takeUnless { refreshFailedResource }
+                     val resource =
+-                        withContext(videoPlaybackDispatcher) {
++                        savedCopy ?: withContext(videoPlaybackDispatcher) {
+                             if (refreshFailedResource) {
+                                 resolver.refresh(videoSong.id, hints, playbackAudioQuality(), videoSong)
+                             } else {
+@@ -3477,6 +3480,10 @@ internal class IosPlaybackController(
+         refresh: Boolean = false,
+     ): PlaybackResource {
+         val excludedProfiles = audioRecovery.excludedProfiles(song.id)
++        // JTube: the saved video's own sound (no data used, works without internet)
++        if (!refresh && excludedProfiles.isEmpty()) {
++            com.metrolist.shared.ytsite.ytSavedResource(song.id, picture = false)?.let { return it }
++        }
+         if (!skipCachedAudio && !refresh && excludedProfiles.isEmpty()) {
+             try {
+                 audioStorage?.getCachedPlaybackResource(song, allowOpusRemux = iosOpusRemuxSupported)?.let { return it }
