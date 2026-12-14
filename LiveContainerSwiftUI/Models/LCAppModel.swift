@@ -67,6 +67,11 @@ class LCAppModel: ObservableObject, Hashable {
             appInfo.fixLocalNotification = uiFixLocalNotification
         }
     }
+    @Published var uiKeepRunningInBackground : Bool {
+        didSet {
+            appInfo.keepRunningInBackground = uiKeepRunningInBackground
+        }
+    }
     @Published var uiFixBackgroundTaskIdentifiers : Bool {
         didSet {
             appInfo.fixBackgroundTaskIdentifiers = uiFixBackgroundTaskIdentifiers
@@ -194,6 +199,7 @@ class LCAppModel: ObservableObject, Hashable {
         self.uiFixFilePickerNew = appInfo.fixFilePickerNew
         self.uiFixLocalNotification = appInfo.fixLocalNotification
         self.uiFixBackgroundTaskIdentifiers = appInfo.fixBackgroundTaskIdentifiers
+        self.uiKeepRunningInBackground = appInfo.keepRunningInBackground
         self.uiHideLiveContainer = appInfo.hideLiveContainer
         self.uiDontInjectTweakLoader = appInfo.dontInjectTweakLoader
         self.uiTweakLoaderInjectFailed = appInfo.info()["LCTweakLoaderCantInject"] as? Bool ?? false
@@ -572,6 +578,7 @@ class LCAppModel: ObservableObject, Hashable {
         toAppInfo.doUseLCBundleId = fromApp.appInfo.doUseLCBundleId
         toAppInfo.fixFilePickerNew = fromApp.appInfo.fixFilePickerNew
         toAppInfo.fixLocalNotification = fromApp.appInfo.fixLocalNotification
+        toAppInfo.keepRunningInBackground = fromApp.appInfo.keepRunningInBackground
         toAppInfo.fixBackgroundTaskIdentifiers = fromApp.appInfo.fixBackgroundTaskIdentifiers
         
         toAppInfo.isJITNeeded = fromApp.appInfo.isJITNeeded

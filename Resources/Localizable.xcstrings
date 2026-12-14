@@ -7031,6 +7031,28 @@
         }
       }
     },
+    "lc.appSettings.keepRunningInBackground" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep running in background"
+          }
+        }
+      }
+    },
+    "lc.appSettings.keepRunningInBackgroundDesc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plays silent sound while this app is in the background so iOS does not pause it. Stops when LiveContainer is swiped away, another app is opened in it or the phone restarts. Uses some battery."
+          }
+        }
+      }
+    },
     "lc.appSettings.fixLocalNotification" : {
       "extractionState" : "stale",
       "localizations" : {

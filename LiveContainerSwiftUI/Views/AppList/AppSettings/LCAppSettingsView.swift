@@ -321,6 +321,14 @@ struct LCAppSettingsView: View {
             } footer: {
                 Text("lc.appSettings.useLCBundleIdDesc".loc)
             }
+
+            Section {
+                Toggle(isOn: $model.uiKeepRunningInBackground) {
+                    Text("lc.appSettings.keepRunningInBackground".loc)
+                }
+            } footer: {
+                Text("lc.appSettings.keepRunningInBackgroundDesc".loc)
+            }
             
             if SharedModel.isPhone {
                 Section {

@@ -634,12 +634,21 @@
     if(_info[@"fixLocalNotification"] != nil) {
         return [_info[@"fixLocalNotification"] boolValue];
     } else {
-        return NO;
+        return YES;
     }
 }
 
 - (void)setFixLocalNotification:(bool)fixLocalNotification {
     _info[@"fixLocalNotification"] = @(fixLocalNotification);
+    [self save];
+}
+
+- (bool)keepRunningInBackground {
+    return [_info[@"keepRunningInBackground"] boolValue];
+}
+
+- (void)setKeepRunningInBackground:(bool)keepRunningInBackground {
+    _info[@"keepRunningInBackground"] = @(keepRunningInBackground);
     [self save];
 }
 
