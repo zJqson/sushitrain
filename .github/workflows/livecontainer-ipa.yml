@@ -6,23 +6,33 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: xcode-27          # what upstream uses (Xcode 27.2); this label has been short of machines
+            xcode: '27.2'
+            tag: x27
+          - runner: macos-26-intel    # fallback when no Xcode 27 machine picks the job up
+            xcode: '26.6'
+            tag: x26
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '27.2'
+          xcode-version: ${{ matrix.xcode }}
       - name: Archive LiveContainer
         run: |
           xcodebuild -version
           xcodebuild archive -archivePath archive -scheme LiveContainer -project LiveContainer.xcodeproj \
-            -sdk iphoneos -arch arm64 -configuration Release > build.log 2>&1 || { grep -E "error:|BUILD FAILED|warning: .*KeepRunning" build.log | head -60; tail -40 build.log; exit 1; }
+            -sdk iphoneos -arch arm64 -configuration Release > build.log 2>&1 || { grep -E "error:|BUILD FAILED" build.log | head -60; tail -40 build.log; exit 1; }
       - name: Package LiveContainer (without the SideStore part)
         run: |
           mv archive.xcarchive/Products/Applications Payload
           mkdir -p aside && mv Payload/LiveContainer.app/Frameworks/SideStoreSupport.framework aside/
-          /usr/libexec/PlistBuddy -c "Add :JasonBuild string ${{ github.run_number }}" Payload/LiveContainer.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :JasonBuild string ${{ matrix.tag }}-${{ github.run_number }}" Payload/LiveContainer.app/Info.plist
           zip -qry LiveContainer-jason.ipa Payload -x "._*" -x "*.DS_Store"
       - name: Build the two test apps
         run: |
@@ -43,8 +53,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create livecontainer-build-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
-            --title "LiveContainer (Jason's build) ${{ github.run_number }}" \
+          gh release create livecontainer-${{ matrix.tag }}-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
+            --title "LiveContainer, Jason's build ${{ matrix.tag }}-${{ github.run_number }}" \
             --notes "LiveContainer 5c4900e1 (AGPL-3.0) plus app-name labels on guest notifications and a per-app Keep running switch. Source: this branch." \
             LiveContainer-jason.ipa KeepTest-a.ipa KeepTest-b.ipa build.log
       - name: Publish the log when the build failed
@@ -52,5 +62,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          [ -f build.log ] && gh release create livecontainer-fail-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
-            --title "failed build ${{ github.run_number }}" --notes "build log only" build.log || true
+          [ -f build.log ] && gh release create livecontainer-fail-${{ matrix.tag }}-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
+            --title "failed build ${{ matrix.tag }}-${{ github.run_number }}" --notes "build log only" build.log || true
