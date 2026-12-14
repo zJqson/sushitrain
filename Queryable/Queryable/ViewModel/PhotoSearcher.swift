@@ -75,8 +75,7 @@ class PhotoSearcher: ObservableObject {
     init() {
         let defaultTOPK_SIM = UserDefaults.standard.object(forKey: "TOPK_SIM") as? Int ?? 120
         self.TOPK_SIM = defaultTOPK_SIM
-        // LiveContainer / iOS 27 (2026-12-14): the graphics-chip ranking is off; the CPU cosine path below is used.
-        self.gpuSearch = nil
+        self.gpuSearch = GPUSimilaritySearch()
     }
 
     func changeState(from statusCode1: BUILD_INDEX_CODE, to statusCode2: BUILD_INDEX_CODE) {
