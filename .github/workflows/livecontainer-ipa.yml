@@ -40,8 +40,9 @@ jobs:
             d=kt_$v/Payload/KeepTest.app
             mkdir -p $d
             xcrun -sdk iphoneos clang -target arm64-apple-ios15.0 -fobjc-arc -O -Wall \
-              -framework UIKit -framework UserNotifications -framework Foundation \
-              JasonTests/KeepTest/main.m -o $d/KeepTest
+              -framework UIKit -framework UserNotifications -framework Foundation -framework CoreGraphics \
+              JasonTests/KeepTest/main.m -o $d/KeepTest > clang.log 2>&1 \
+              || { cat clang.log >> build.log; grep -E "error|Undefined|ld:" clang.log | head -8 | sed 's/^/::error::/'; exit 1; }
             cp JasonTests/KeepTest/Info.plist $d/Info.plist
             if [ $v = b ]; then
               /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.jason.keeptest.b" \
