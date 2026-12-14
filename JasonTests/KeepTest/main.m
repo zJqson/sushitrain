@@ -7,6 +7,9 @@
 //
 #import <UIKit/UIKit.h>
 #import <UserNotifications/UserNotifications.h>
+#import <objc/message.h>
+#import <dlfcn.h>
+#import <signal.h>
 
 static NSString *KTInfo(NSString *key) {
     id v = [NSBundle.mainBundle objectForInfoDictionaryKey:key];
@@ -130,6 +133,15 @@ static UILabel *ktLabel;
     KTNote(@"left the screen");
     [self after:90 visit:visit run:^{ [self post:@"Still running" body:@"90 s after you left the app" after:0]; }];
     [self after:95 visit:visit run:^{ [self logDelivered]; }];
+    // Documents/probe.txt = "visible 20" or "silent 20": start the other test app from the background
+    NSString *dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
+    NSString *plan = [NSString stringWithContentsOfFile:[dir stringByAppendingPathComponent:@"probe.txt"] encoding:NSUTF8StringEncoding error:nil];
+    NSArray<NSString *> *words = [[plan stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] componentsSeparatedByString:@" "];
+    if (words.count == 2 && ([words[0] isEqualToString:@"visible"] || [words[0] isEqualToString:@"silent"])) {
+        BOOL silent = [words[0] isEqualToString:@"silent"];
+        [self after:words[1].doubleValue visit:visit run:^{ [self switchToOtherApp:silent]; }];
+        return;
+    }
     if (![KTInfo(@"KTProbe") isEqualToString:@"yes"]) return;
     [self after:100 visit:visit run:^{ [self startOtherAppFromBackground]; }];
     [self after:160 visit:visit run:^{ [self openHostFromBackground]; }];
@@ -164,6 +176,34 @@ static UILabel *ktLabel;
     }];
     static id keep;
     keep = ext;
+}
+
+// start the other test app from the background: LiveContainer's own way (visible), or the same request
+// with iOS's "activate suspended" option, which would start it without taking the screen (silent)
+- (void)switchToOtherApp:(BOOL)silent {
+    NSString *other = [KTInfo(@"KTOtherApp") stringByAppendingString:@".app"];
+    if (!silent) {
+        KTNote(@"probe switch: asking LiveContainer to start the other app");
+        NSURL *url = [NSURL URLWithString:[@"livecontainer://livecontainer-launch?bundle-name=" stringByAppendingString:other]];
+        BOOL asked = ((BOOL (*)(id, SEL, NSURL *))objc_msgSend)(NSClassFromString(@"LCSharedUtils"), NSSelectorFromString(@"launchToGuestAppWithURL:"), url);
+        KTNote([NSString stringWithFormat:@"probe switch: asked=%d", asked]);
+        return;
+    }
+    KTNote(@"probe switch: asking iOS to start LiveContainer with the other app, staying in the background");
+    NSUserDefaults *lc = ((id (*)(id, SEL))objc_msgSend)(NSUserDefaults.class, NSSelectorFromString(@"lcUserDefaults"));
+    [lc setObject:other forKey:@"selected"];
+    [lc synchronize];
+    NSString *__unsafe_unretained *symbol = (NSString *__unsafe_unretained *)dlsym(RTLD_DEFAULT, "FBSOpenApplicationOptionKeyActivateSuspended");
+    id config = [NSClassFromString(@"_LSOpenConfiguration") new];
+    [config setValue:@{(symbol ? *symbol : @"__ActivateSuspended"): @YES} forKey:@"frontBoardOptions"];
+    id workspace = [NSClassFromString(@"LSApplicationWorkspace") defaultWorkspace];
+    [workspace openApplicationWithBundleIdentifier:KTInfo(@"KTHost") configuration:config completionHandler:^(BOOL ok, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            KTNote([NSString stringWithFormat:@"probe switch: silent start %@ %@", ok ? @"allowed, ending this process" : @"refused", error.localizedDescription ?: @""]);
+            if (ok) raise(SIGKILL); // as LiveContainer does, so iOS starts it fresh with the chosen app
+            [lc removeObjectForKey:@"selected"];
+        });
+    }];
 }
 
 // the way LiveContainer switches apps: ask iOS to open itself (it then restarts into the new app)
