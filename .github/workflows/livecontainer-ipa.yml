@@ -54,10 +54,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create livecontainer-${{ matrix.tag }}-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
-            --title "LiveContainer, Jason's build ${{ matrix.tag }}-${{ github.run_number }}" \
-            --notes "LiveContainer 5c4900e1 (AGPL-3.0) plus app-name labels on guest notifications and a per-app Keep running switch. Source: this branch." \
-            LiveContainer-jason.ipa KeepTest-a.ipa KeepTest-b.ipa build.log
+          ls -l *.ipa build.log
+          publish() {
+            gh release create livecontainer-${{ matrix.tag }}-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
+              --title "LiveContainer test build ${{ matrix.tag }}-${{ github.run_number }}" \
+              --notes "LiveContainer 5c4900e1 (AGPL-3.0) with app-name labels on guest notifications and a keep-running switch. Source is this branch." \
+              LiveContainer-jason.ipa KeepTest-a.ipa KeepTest-b.ipa build.log > publish.log 2>&1
+          }
+          publish || { sleep 20; publish; } || { sed 's/^/::error::/' publish.log | head -8; exit 1; }
       - name: Publish the log when the build failed
         if: failure()
         env:
