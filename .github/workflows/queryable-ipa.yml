@@ -1,0 +1,75 @@
+# Builds Queryable (github.com/mazzzystar/Queryable, MIT) for a real iPhone WITHOUT signing, on GitHub's free macOS runner.
+# This lives on the separate branch "queryable" of zJqson/sushitrain (the PhotoTrain fork), so the PhotoTrain build is not touched.
+# The result is a pre-release queryable-build-<run> with Queryable-nomodels.ipa (+ build.log). The MobileCLIP Core ML models are NOT
+# published here: the PC adds them into the .ipa before Sideloadly signs it (build_ipa.py in the helper's work folder).
+name: queryable-ipa
+
+on:
+  push:
+    branches: [queryable]
+  workflow_dispatch:
+
+concurrency:
+  group: queryable-ipa
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  XCODE_APP: /Applications/Xcode_27.0.app
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: write        # only to create the pre-release with the .ipa and the log
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          {
+            date -u
+            if [ -d "$XCODE_APP" ]; then sudo /usr/bin/xcode-select -switch "$XCODE_APP"; else ls -d /Applications/Xcode*; fi
+            /usr/bin/xcodebuild -version
+            /usr/bin/xcrun --sdk iphoneos --show-sdk-version || true
+          } 2>&1 | tee -a build.log
+
+      - name: Make sure the iOS platform is there
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            if xcodebuild -downloadPlatform iOS >> build.log 2>&1; then break; fi
+            sleep 30
+          done
+
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          cd Queryable
+          xcodebuild -project Queryable.xcodeproj -target Queryable -configuration Release -sdk iphoneos \
+            SYMROOT="$GITHUB_WORKSPACE/out" OBJROOT="$GITHUB_WORKSPACE/obj" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
+            build 2>&1 | tee -a ../build.log
+
+      - name: Package the .ipa
+        run: |
+          mkdir -p dist/Payload
+          cp -R out/Release-iphoneos/Queryable.app dist/Payload/
+          (cd dist && zip -qry ../Queryable-nomodels.ipa Payload)
+          ls -l Queryable-nomodels.ipa | tee -a build.log
+          /usr/libexec/PlistBuddy -c Print dist/Payload/Queryable.app/Info.plist | tee -a build.log
+
+      - name: Publish the pre-release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="queryable-build-${GITHUB_RUN_NUMBER}"
+          FILES=()
+          [ -f build.log ] && FILES+=(build.log)
+          [ -f Queryable-nomodels.ipa ] && FILES+=(Queryable-nomodels.ipa)
+          gh release create "$TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            --title "$TAG" --notes "Queryable (MIT, (c) 2023 Ke Fang) from mazzzystar/Queryable. Unsigned; the CoreML models are added on the PC."

@@ -1,0 +1,118 @@
+//
+//  ConfigPage.swift
+//  Queryable
+//
+//  Created by Ke Fang on 2023/02/01.
+//
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct ConfigView: View {
+    @State var showAboutText: Bool = false
+    @State var showAlbumPrivacyText: Bool = false
+    @State var showCrashReportText: Bool = false
+    @State var showCleanCache: Bool = false
+    @State var showTOPK_SIMSlider: Bool = false
+    @EnvironmentObject var photoSearcher: PhotoSearcher
+    @State private var sliderValue: Double = 120
+
+    var body: some View {
+        NavigationView {
+            Form {
+                Section(header: Text("User Guide and Feedback")) {
+                    Label("About Queryable", systemImage: "book")
+                        .accessibilityAddTraits(.isButton)
+                        .onTapGesture {
+                            withAnimation {
+                                showAboutText.toggle()
+                            }
+                        }
+
+                    if showAboutText {
+                        Text("Queryable is a large language model (**LLMs**) that runs entirely locally. Thanks to its powerful understanding of images and text, you can easily find a particular photo from albums using any textual description related to the content of the photo, just like finding a needle in a haystack.\n\nUnlike other apps, Queryable supports complex, long descriptions: more precise descriptions yield more reliable results.\n\nQueryable supports English, French, German, Spanish and Italian input, but English works best.")
+                            .foregroundColor(.gray)
+                    }
+
+
+                    Label("Album Privacy Concerns", systemImage: "photo")
+                        .accessibilityAddTraits(.isButton)
+                        .onTapGesture {
+                            withAnimation {
+                                showAlbumPrivacyText.toggle()
+                            }
+                        }
+                    
+                    if showAlbumPrivacyText {
+                        Text("Queryable cares about your album privacy. \n\nThis is not just a promise: Queryable avoids all situations that require network connection and you can even run it smoothly under **flight mode**.\n\nYou will find that it **does not request your network permission**, and thus it is impossible to upload your album data to anywhere outside your phone.\n\nIn the latest version of Queryable, users are allowed to download iCloud photos. When the photo stored in iCloud and you click the download button, will the network request pop up. You can still refuse and run smoothly.\n\nSome specific compromises made because of offline:\n- Models are built into the app rather than downloaded online.\n- Paid instead of free + in-app purchase, the latter requires network.\n- Photos do not show location information, as this requires network.\n- The design of \"Review the App\" below.\n- ...\n\nThe creator of Queryable values privacy as much as you do.")
+                            .foregroundColor(.gray)
+                    }
+                    
+
+                    Label("Number of Results", systemImage: "circle.grid.2x1.right.filled")
+                        .onTapGesture {
+                            withAnimation {
+                                showTOPK_SIMSlider.toggle()
+                            }
+                        }
+                    
+                    if showTOPK_SIMSlider {
+                        Slider(value: $sliderValue, in: 10...1000, step: 10)
+                            .padding(.horizontal)
+                            .accentColor(.primary)
+                            .labelsHidden()
+                            .onChange(of: sliderValue) { newValue in
+                                photoSearcher.TOPK_SIM = Int(newValue)
+                            }
+                        Text("Display number of results: \(photoSearcher.TOPK_SIM)")
+                            .foregroundColor(.gray)
+                    }
+
+                    Label("Crashes & Feedback", systemImage: "ant")
+                        .onTapGesture {
+                            withAnimation {
+                                showCrashReportText.toggle()
+                            }
+                        }
+
+                    if showCrashReportText {
+                        Text("Queryable runs on the latest Core ML framework, some devices may experience crashes or abnormal search results.\n\nIf your device meets the requirements but still crashes, try the following:\n- Kill apps with high memory usage.\n- Turn off low power mode and try again.\n\nIf crashes still occur or if you have any suggestions, please contact me via:")
+                            .foregroundColor(.gray)
+                    }
+
+
+                }
+
+                Section(header: Text("Feedback")) {
+                    FeedbackItemView(title: "Discord", subtitle:NSLocalizedString("discord/R3wNsqq3v5", comment: "Discord") , logoIcon: Image("DiscordIcon"), destination: URL(string: NSLocalizedString("https://discord.com/invite/R3wNsqq3v5", comment: "Discord URL"))!)
+                    
+                    FeedbackItemView(title: "Twitter", subtitle:NSLocalizedString("twitter.com/immazzystar", comment: "Twitter") , logoIcon: Image("TwitterAvatar"), destination: URL(string: NSLocalizedString("https://twitter.com/immazzystar", comment: "Twitter URL"))!)
+
+                    FeedbackItemView(title: "Github", subtitle:NSLocalizedString("github/Queryable", comment: "Github"), logoIcon: Image("GitHub"), destination: URL(string: NSLocalizedString("https://github.com/mazzzystar/Queryable/issues", comment: "Twitter URL"))!)
+                }
+                
+                Section(header: Text("More App by This Developer")) {
+                    Link(destination: URL(string: NSLocalizedString("https://apps.apple.com/us/app/whisper-notes/id6447090616?platform=iphone", comment: "Whisper Notes app URL"))!, label: {
+                        HStack {
+                            Image("WhisperNotes")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 40, height: 40)
+                                .clipShape(RoundedRectangle(cornerRadius: 9))
+                            Text(NSLocalizedString("Whisper Notes: Text to Speech", comment: "Whisper Notes app name"))
+                        }
+                    })
+                    .foregroundColor(Color.primary)
+                }
+            }
+        }.onAppear {
+            sliderValue = Double(photoSearcher.TOPK_SIM)
+        }
+        .navigationBarTitle("", displayMode: .inline)
+    }
+}
+
+struct ConfigView_Previews: PreviewProvider {
+    static var previews: some View {
+        ConfigView()
+    }
+}
