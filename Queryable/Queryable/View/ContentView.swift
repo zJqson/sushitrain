@@ -61,6 +61,14 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar() {
                 ToolbarItemGroup {
+                    // The green "Update index for new photos" text cannot be tapped on iOS 27 (it lies under the search form).
+                    Button {
+                        goToIndexView = true
+                    } label: {
+                        Label("Update index", systemImage: "arrow.clockwise")
+                            .labelStyle(.iconOnly)
+                            .font(.title3)
+                    }
                     NavigationLink(destination: ConfigView().environmentObject(photoSearcher)) {
                         Label("Config", systemImage: "gearshape")
                             .labelStyle(.iconOnly)

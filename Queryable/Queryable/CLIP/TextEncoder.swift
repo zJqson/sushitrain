@@ -24,12 +24,9 @@ public struct TextEncoder {
         let vocabURL = baseURL.appending(path: "vocab.json")
         let mergesURL = baseURL.appending(path: "merges.txt")
         
-#if os(iOS)
-        // Fallback to CPU only to avoid NN compute error on iPhone < 11 and iPad < 9th gen
-        if !UIDevice.chipIsA13OrLater() {
-            config.computeUnits = .cpuOnly
-        }
-#endif
+        // LiveContainer / iOS 27 (2026-12-14): the search ranked photos at random with the default compute units.
+        // Text encoding is tiny, so it always runs on the CPU.
+        config.computeUnits = .cpuOnly
 
         // Text tokenizer and encoder
         let tokenizer = try BPETokenizer(mergesAt: mergesURL, vocabularyAt: vocabURL)
@@ -88,8 +85,9 @@ public struct TextEncoder {
         let inputName = inputDescription.name
         let inputShape = inputShape
 
-        let floatIds = ids.map { Float32($0) }
-        let inputArray = MLShapedArray<Float32>(scalars: floatIds, shape: inputShape)
+        // The compiled model declares Int32 input tokens.
+        let intIds = ids.map { Int32($0) }
+        let inputArray = MLShapedArray<Int32>(scalars: intIds, shape: inputShape)
         let inputFeatures = try! MLDictionaryFeatureProvider(
             dictionary: [inputName: MLMultiArray(inputArray)])
 
