@@ -1,0 +1,56 @@
+name: livecontainer-ipa
+on:
+  push:
+    branches: [livecontainer]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - name: Archive LiveContainer
+        run: |
+          xcodebuild -version
+          xcodebuild archive -archivePath archive -scheme LiveContainer -project LiveContainer.xcodeproj \
+            -sdk iphoneos -arch arm64 -configuration Release > build.log 2>&1 || { grep -E "error:|BUILD FAILED|warning: .*KeepRunning" build.log | head -60; tail -40 build.log; exit 1; }
+      - name: Package LiveContainer (without the SideStore part)
+        run: |
+          mv archive.xcarchive/Products/Applications Payload
+          mkdir -p aside && mv Payload/LiveContainer.app/Frameworks/SideStoreSupport.framework aside/
+          /usr/libexec/PlistBuddy -c "Add :JasonBuild string ${{ github.run_number }}" Payload/LiveContainer.app/Info.plist
+          zip -qry LiveContainer-jason.ipa Payload -x "._*" -x "*.DS_Store"
+      - name: Build the two test apps
+        run: |
+          for v in a b; do
+            d=kt_$v/Payload/KeepTest.app
+            mkdir -p $d
+            xcrun -sdk iphoneos clang -target arm64-apple-ios15.0 -fobjc-arc -O -Wall \
+              -framework UIKit -framework UserNotifications -framework Foundation \
+              JasonTests/KeepTest/main.m -o $d/KeepTest
+            cp JasonTests/KeepTest/Info.plist $d/Info.plist
+            if [ $v = b ]; then
+              /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.jason.keeptest.b" \
+                -c "Set :CFBundleDisplayName Keep Test B" -c "Set :CFBundleName Keep Test B" -c "Set :KTProbe no" $d/Info.plist
+            fi
+            (cd kt_$v && zip -qry ../KeepTest-$v.ipa Payload)
+          done
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create livecontainer-build-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
+            --title "LiveContainer (Jason's build) ${{ github.run_number }}" \
+            --notes "LiveContainer 5c4900e1 (AGPL-3.0) plus app-name labels on guest notifications and a per-app Keep running switch. Source: this branch." \
+            LiveContainer-jason.ipa KeepTest-a.ipa KeepTest-b.ipa build.log
+      - name: Publish the log when the build failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f build.log ] && gh release create livecontainer-fail-${{ github.run_number }} --prerelease --target ${{ github.sha }} \
+            --title "failed build ${{ github.run_number }}" --notes "build log only" build.log || true
