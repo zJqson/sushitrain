@@ -71,6 +71,7 @@ int LiveProcessMain(int argc, char *argv[]) {
     if (appInfo[@"certificatePassword"]) {
         [lcUserDefaults setObject:appInfo[@"certificatePassword"] forKey:@"LCCertificatePassword"];
     }
+    NSLog(@"[LC] helper: jit-less setting handed over=%d", appInfo[@"certificatePassword"] != nil);
     
     bool access = false;
     NSArray* bookmarks = appInfo[@"bookmarks"];

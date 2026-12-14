@@ -120,7 +120,8 @@ NSString* FBSOpenApplicationOptionKeyPayloadURL = @"__PayloadURL";
 
 + (NSString *)certificatePassword {
     NSUserDefaults* nud = NSUserDefaults.lcSharedDefaults ?: NSUserDefaults.standardUserDefaults;
-    return [nud objectForKey:@"LCCertificatePassword"];
+    // without an app group the helper process only has it in its own settings (handed over with the request)
+    return [nud objectForKey:@"LCCertificatePassword"] ?: [NSUserDefaults.standardUserDefaults objectForKey:@"LCCertificatePassword"];
 }
 
 + (BOOL)launchToGuestAppWithClassicMode:(NSUInteger)classicMode {
