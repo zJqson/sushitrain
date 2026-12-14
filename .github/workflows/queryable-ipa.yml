@@ -17,11 +17,11 @@ permissions:
   contents: read
 
 env:
-  XCODE_APP: /Applications/Xcode_27.0.app
+  XCODE_APP: none          # keep the runner default Xcode
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26        # xcode-27 sat queued for 13 minutes on 2026-12-14; macos-26 (Xcode 26) is enough for this app
     timeout-minutes: 45
     permissions:
       contents: write        # only to create the pre-release with the .ipa and the log
