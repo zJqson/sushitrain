@@ -21,7 +21,7 @@ env:
 
 jobs:
   build:
-    runs-on: macos-26        # xcode-27 sat queued for 13 minutes on 2026-12-14; macos-26 (Xcode 26) is enough for this app
+    runs-on: macos-26-intel  # arm64 runners sat queued / not acquired on 2026-12-14 (capacity); the Intel image builds arm64 iOS apps too
     timeout-minutes: 45
     permissions:
       contents: write        # only to create the pre-release with the .ipa and the log
