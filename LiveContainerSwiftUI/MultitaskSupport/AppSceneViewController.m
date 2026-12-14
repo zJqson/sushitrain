@@ -65,6 +65,12 @@
         @"lcHomePath": NSHomeDirectory(),
     }.mutableCopy;
     
+    // Signed without a shared app group (Sideloadly), the helper process cannot read the JIT-less
+    // setting of the app, and refuses to run anything: hand it over with the request.
+    if (LCSharedUtils.certificatePassword) {
+        userInfo[@"certificatePassword"] = LCSharedUtils.certificatePassword;
+    }
+
     NSString* launchAppUrlScheme = [NSUserDefaults.standardUserDefaults stringForKey:@"launchAppUrlScheme"];
     [NSUserDefaults.lcUserDefaults removeObjectForKey:@"launchAppUrlScheme"];
     if(launchAppUrlScheme) {

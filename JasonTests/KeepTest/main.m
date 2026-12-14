@@ -165,9 +165,13 @@ static UILabel *ktLabel;
     NSError *error = nil;
     id ext = [NSClassFromString(@"NSExtension") extensionWithIdentifier:[host stringByAppendingString:@".LiveProcess"] error:&error];
     if (!ext) { KTNote([NSString stringWithFormat:@"probe start-other: no helper process: %@", error.localizedDescription]); return; }
+    NSMutableDictionary *request = [@{@"hostUrlScheme": @"livecontainer", @"selected": [other stringByAppendingString:@".app"],
+                                      @"selectedContainer": container, @"bookmarks": bookmarks, @"lcHomePath": home} mutableCopy];
+    Class shared = NSClassFromString(@"LCSharedUtils");
+    id password = shared ? ((id (*)(id, SEL))objc_msgSend)(shared, NSSelectorFromString(@"certificatePassword")) : nil;
+    if (password) request[@"certificatePassword"] = password; // what LiveContainer's own multitask sends
     NSExtensionItem *item = [NSExtensionItem new];
-    item.userInfo = @{@"hostUrlScheme": @"livecontainer", @"selected": [other stringByAppendingString:@".app"],
-                      @"selectedContainer": container, @"bookmarks": bookmarks, @"lcHomePath": home};
+    item.userInfo = request;
     [ext setRequestCancellationBlock:^(NSUUID *u, NSError *e) {
         dispatch_async(dispatch_get_main_queue(), ^{ KTNote([NSString stringWithFormat:@"probe start-other: cancelled: %@", e.localizedDescription]); });
     }];

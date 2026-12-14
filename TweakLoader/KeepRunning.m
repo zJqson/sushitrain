@@ -89,6 +89,15 @@ static void LCKeepRunningInit(void) {
             [app endBackgroundTask:task];
         });
     }];
+    // started in the background (nobody opened it): there is no "left the screen" event then
+    [center addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:main usingBlock:^(NSNotification *note) {
+        UIApplication *app = note.object;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+            if (app.applicationState != UIApplicationStateBackground) return;
+            lcBackgrounded = YES;
+            LCPlaySilence();
+        });
+    }];
     [center addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:main usingBlock:^(NSNotification *note) {
         lcBackgrounded = NO;
         LCStopSilence();
