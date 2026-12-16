@@ -93,7 +93,8 @@ and, if you like, a path inside it. Then:
 What counts as an album: the albums you made (also the ones that came from a computer or a camera import). **Not** albums
 that iOS makes by itself (Favorites, Screenshots, Videos, Recents, People, Hidden, ...) and not iCloud Shared Albums: a photo
 that is only in those goes to `No album`. Albums that sit inside a folder of the Photos app are expected to be treated like any other
-album (the folder hierarchy is not copied; same names get ` (2)`); this was not tested.
+album (the folder hierarchy is not copied; same names get ` (2)`); this was not tested. The folders themselves are never albums:
+when Photos reports one as changed it is skipped (until build 18 that killed the app at every start: a folder has no album type).
 
 - **Windows-safe names.** `\ / : * ? " < > |` and control characters become `_`; names are made Unicode NFC; no space at the start,
   no space or dot at the end; `CON PRN AUX NUL COM0-9 LPT0-9` (also with an extension) get a `_` (`CON` becomes `CON_`,

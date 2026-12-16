@@ -41,6 +41,17 @@ struct PhotoChangeInput: Equatable, Sendable {
 	}
 }
 
+/// What one collection that Photos reported as changed, and could find again, turned out to be (the glue in PhotoBackup.swift asks
+/// Photos; this file knows no Photos types).
+enum ChangedCollectionKind: Equatable, Sendable {
+	/// An album that gets a folder of its own
+	case backedUpAlbum
+	/// Exists, but the back-up never looks at it: a smart album, an iCloud Shared Album, ...
+	case otherCollection
+	/// A folder of the Photos app (PHCollectionList). Its albums are reported on their own.
+	case folder
+}
+
 /// What the back-up has to look at.
 enum PhotoChangePlan: Equatable, Sendable {
 	/// Nothing: the changes do not need any work.
@@ -82,6 +93,20 @@ enum PhotoChangePlanner {
 	/// The saved "most photos in the fast path" setting, brought into 0...5000.
 	static func clampFastPathMaxAssets(_ count: Int) -> Int {
 		return min(max(count, 0), largestFastPathMaxAssets)
+	}
+
+	/// Which of the changed collections matter to the back-up? `identifiers` are the ones Photos reported as changed, `found` says
+	/// what the ones it could find again are. An identifier that cannot be found (a deleted album, or one that came and went) matters;
+	/// a backed-up album matters; a smart album, a shared album or a folder of the Photos app does not.
+	static func albumsThatMatter(changed identifiers: Set<String>, found: [String: ChangedCollectionKind]) -> Set<String> {
+		return identifiers.filter { identifier in
+			switch found[identifier] {
+			case .none, .some(.backedUpAlbum):
+				return true
+			case .some(.otherCollection), .some(.folder):
+				return false
+			}
+		}
 	}
 
 	/// The photos and videos that may need work: added or changed, and not deleted again. Empty identifiers are ignored.

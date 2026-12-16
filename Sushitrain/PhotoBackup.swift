@@ -1777,6 +1777,12 @@ private func userAlbumCollections() -> [PHAssetCollection] {
 /// find the albums a changed photo is in (the fast path): an album the user made, or one that came from a computer or an import. Not a
 /// smart album, not an iCloud Shared Album and not My Photo Stream.
 private func isBackedUpAlbum(_ collection: PHAssetCollection) -> Bool {
+	// Photos can hand back a FOLDER of the Photos app (PHCollectionList) where an album is expected (see changedAlbumsThatMatter);
+	// Swift does not check the class there. A folder has no assetCollectionType ("unrecognized selector": the app died), so the
+	// class is checked first. `as?` would not check anything here (the static type already says PHAssetCollection).
+	if !collection.isKind(of: PHAssetCollection.self) {
+		return false
+	}
 	if collection.assetCollectionType != .album {
 		return false
 	}
@@ -1790,24 +1796,29 @@ private func isBackedUpAlbum(_ collection: PHAssetCollection) -> Bool {
 
 /// Album mode (fast path): of the collections the library reported as changed, the ones that matter to the back-up: the albums that get
 /// a folder (see isBackedUpAlbum) and identifiers that cannot be found any more (a deleted album, or one that came and went again).
-/// A collection that exists and is not such an album (Recents and the other smart albums, an iCloud Shared Album, ...) does not matter.
+/// A collection that exists and is not such an album (Recents and the other smart albums, an iCloud Shared Album, a FOLDER of the
+/// Photos app, ...) does not matter. The rule itself is PhotoChangePlanner.albumsThatMatter (PhotoChangePlan.swift, self-tested).
 private func changedAlbumsThatMatter(among identifiers: Set<String>) -> Set<String> {
 	if identifiers.isEmpty {
 		return []
 	}
-	var found = Set<String>()
-	var matter = Set<String>()
+	var found = [String: ChangedCollectionKind]()
+	var folders = 0
+	// The result is typed as albums, but a folder of the Photos app can be in it: see isBackedUpAlbum
 	let collections = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: Array(identifiers), options: nil)
 	collections.enumerateObjects { collection, _, _ in
-		found.insert(collection.localIdentifier)
-		if isBackedUpAlbum(collection) {
-			matter.insert(collection.localIdentifier)
+		if !collection.isKind(of: PHAssetCollection.self) {
+			folders += 1
+			found[collection.localIdentifier] = .folder
+		}
+		else {
+			found[collection.localIdentifier] = isBackedUpAlbum(collection) ? .backedUpAlbum : .otherCollection
 		}
 	}
-	for identifier in identifiers where !found.contains(identifier) {
-		matter.insert(identifier)
+	if folders > 0 {
+		Log.note("Album back-up: \(folders) changed collection(s) are folders of the Photos app, not albums: skipped")
 	}
-	return matter
+	return PhotoChangePlanner.albumsThatMatter(changed: identifiers, found: found)
 }
 
 /// Album mode: where the ledger of one destination lives: the app's Application Support folder

@@ -366,6 +366,28 @@ struct PhotoChangeSelfTest {
 		expectPlan(run(cloudEnd), .only(["OLD-CLOUD"]), "story: the old photo was looked at")
 		expectInt(library.saved, 14, "story: and the state moved on")
 
+		// ---- which of the changed collections matter (a FOLDER of the Photos app once killed the app) -------------------------
+
+		func matter(_ changed: [String], _ found: [String: ChangedCollectionKind]) -> [String] {
+			return PhotoChangePlanner.albumsThatMatter(changed: Set(changed), found: found).sorted()
+		}
+		expectTrue(matter(["A"], ["A": .backedUpAlbum]) == ["A"], "albums: a changed album matters")
+		expectTrue(matter(["F"], ["F": .folder]) == [], "albums: a changed folder does not matter")
+		expectTrue(matter(["S"], ["S": .otherCollection]) == [], "albums: a smart or shared album does not matter")
+		expectTrue(matter(["GONE"], [:]) == ["GONE"], "albums: an album that cannot be found (deleted) matters")
+		expectTrue(
+			matter(["A", "F", "S", "GONE"], ["A": .backedUpAlbum, "F": .folder, "S": .otherCollection]) == ["A", "GONE"],
+			"albums: a folder among albums is skipped, the rest is kept")
+		expectTrue(matter([], ["A": .backedUpAlbum]) == [], "albums: nothing changed")
+		// a change list that only holds a folder, with no photo change: nothing to do, and the state is remembered (not read again)
+		var folderOnly = input(records: 1)
+		folderOnly.changedAlbums = PhotoChangePlanner.albumsThatMatter(changed: ["F"], found: ["F": .folder])
+		let folderPlan = PhotoChangePlanner.plan(folderOnly, maxAssets: 200)
+		expectPlan(folderPlan, .nothing, "albums: a folder change alone needs no work")
+		expectTrue(
+			PhotoChangePlanner.mayRememberLibraryState(plan: folderPlan, hadChanges: folderOnly.hasAnyChange, outcome: .completed),
+			"albums: a folder change alone is remembered")
+
 		print("photo change self-test: \(checks) checks, \(failures) failed")
 		exit(failures == 0 ? 0 : 1)
 	}
