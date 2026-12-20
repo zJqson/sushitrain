@@ -1,0 +1,20 @@
+run 1: FAILURE at step 'b1' - ca13444 - 2026-12-20T11:29:14Z
+
+Run:      https://github.com/zJqson/sushitrain/actions/runs/50616204402 (attempt 1)
+Commit:   ca134449943d0473cedfe51367715d5265e0737a
+App:      metrolist
+Source:   MetrolistGroup/Metrolist@95af416d62e0f18aabd6e86e9b0fef1451027c98
+Status:   FAILURE
+Steps:    host=success src=success log_init=success xcode=success platform=success java=success cache_restore=success b1=failure b2=skipped collect=skipped
+Release:  (none)
+IPA:      (none)
+Log:      metrolist-run-1.log (168 lines)
+
+First 7 error lines of the build output (number = line in metrolist-run-1.log):
+   116: e: java.lang.OutOfMemoryError: Java heap space
+   151: > Task :shared:linkReleaseFrameworkIosArm64 FAILED
+   153: FAILURE: Build failed with an exception.
+   155: * What went wrong:
+   156: Execution failed for task ':shared:linkReleaseFrameworkIosArm64' (registered in build file 'shared/build.gradle.kts').
+    99: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:129:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
+   107: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:239:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
