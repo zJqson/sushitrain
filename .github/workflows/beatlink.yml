@@ -1,0 +1,28 @@
+# Builds the BeatLink add-on library for our from-source iPhone app and tests it in the iOS simulator.
+name: beatlink
+run-name: beatlink ${{ github.sha }}
+on:
+  push:
+    branches:
+      - src-build/beatlink-c
+permissions:
+  contents: write
+concurrency:
+  group: src-build-beatlink-c
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Build
+        run: bash ci/build.sh
+      - name: Test in the iOS simulator
+        if: always()
+        run: bash ci/test_sim.sh
+      - name: Publish results
+        if: always()
+        env:
+          GH_PUSH_TOKEN: ${{ github.token }}
+        run: bash ci/publish.sh
