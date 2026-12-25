@@ -1,0 +1,31 @@
+check log of run 63, request commit 6b12894f02b3ff1a34629fd9fa195769b632695a
+source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
+=== check (22:47:34Z) ===
++ xcodebuild -version
+Xcode 27.1
+Build version 27A9275
++ sw_vers -productVersion
+27.0.1
++ xcrun simctl list runtimes
+== Runtimes ==
+iOS 27.0 (27.0 - 24A434) - com.apple.CoreSimulator.SimRuntime.iOS-27-0
+iOS 27.1 (27.1 - 24A94425) - com.apple.CoreSimulator.SimRuntime.iOS-27-1
+iOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+tvOS 27.0 (27.0 - 24J360) - com.apple.CoreSimulator.SimRuntime.tvOS-27-0
+tvOS 27.2 (27.2 - 24K150) - com.apple.CoreSimulator.SimRuntime.tvOS-27-2
+watchOS 27.0 (27.0 - 24R362) - com.apple.CoreSimulator.SimRuntime.watchOS-27-0
+watchOS 27.2 (27.2 - 24S118) - com.apple.CoreSimulator.SimRuntime.watchOS-27-2
+visionOS 27.0 (27.0 - 24M362) - com.apple.CoreSimulator.SimRuntime.xrOS-27-0
+visionOS 27.2 (27.2 - 24N120) - com.apple.CoreSimulator.SimRuntime.xrOS-27-2
+++ xcrun simctl list runtimes -j
+++ python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["name"].startswith("iOS 27")]; print(r[-1]["identifier"] if r else "")'
++ RT=com.apple.CoreSimulator.SimRuntime.iOS-27-2
+++ xcrun simctl list devicetypes -j
+++ python3 -c 'import json,sys; d=[x for x in json.load(sys.stdin)["devicetypes"] if x["name"].startswith("iPhone")]; print(d[-1]["identifier"])'
++ DT=com.apple.CoreSimulator.SimDeviceType.iPhone-6s-Plus
++ '[' -n com.apple.CoreSimulator.SimRuntime.iOS-27-2 ']'
+++ xcrun simctl create probe27 com.apple.CoreSimulator.SimDeviceType.iPhone-6s-Plus com.apple.CoreSimulator.SimRuntime.iOS-27-2
+An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=403):
+Incompatible device
++ D='Unable to create a device for device type: iPhone 6s Plus (com.apple.CoreSimulator.SimDeviceType.iPhone-6s-Plus), runtime: iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2'
