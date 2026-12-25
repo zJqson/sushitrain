@@ -1,13 +1,18 @@
-run 23: SUCCESS - e69b1e4 - 2026-12-25T17:34:36Z
+run 26: FAILURE - 7ebb609 - 2026-12-25T18:19:43Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51821906573 (attempt 1)
-Commit:   e69b1e4b20941b29b1d2941aeaa06402afa20758
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51827521944 (attempt 1)
+Commit:   7ebb609ca8b3caa165c211e99be94745e7a3b43f
 App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-23.log (343 lines)
+Log:      ytfork-ui-check-run-26.log (298 lines)
 
-No error lines found in the build output.
+First 5 error lines of the build output (number = line in ytfork-ui-check-run-26.log):
+   280: > Task :shared:testServerWithoutReflection FAILED
+   284: FAILURE: Build failed with an exception.
+   286: * What went wrong:
+   287: Execution failed for task ':shared:testServerWithoutReflection'.
+   298: base64: 'shared/build/ytshots/*.jpg': No such file or directory
