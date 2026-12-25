@@ -1,13 +1,13 @@
-run 14: FAILURE - 5c232db - 2026-12-25T16:36:34Z
+run 15: FAILURE - 292b17a - 2026-12-25T16:37:08Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51813719917 (attempt 1)
-Commit:   5c232dbe85f4ef1c3504bfc537e97821019fc052
-App:      ytfork
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51813791060 (attempt 1)
+Commit:   292b17a50c5cc0dccd6b60af85531d8c111eda8a
+App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-run-14.log (1 lines)
+Log:      ytfork-m26-run-15.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
