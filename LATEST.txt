@@ -1,17 +1,14 @@
-run 29: FAILURE - dcaf3e3 - 2026-12-25T18:36:29Z
+run 30: SUCCESS - 5138bb4 - 2026-12-25T18:42:10Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51829425037 (attempt 1)
-Commit:   dcaf3e379d1e55300ffbf08d843b563c68165fb6
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51829948616 (attempt 1)
+Commit:   5138bb48d8d82bca5e3f574b31365c3dba0d1823
+App:      ytfork-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   FAILURE
+Status:   SUCCESS
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-29.log (398 lines)
+Log:      ytfork-check-run-30.log (269 lines)
 
-First 4 error lines of the build output (number = line in ytfork-ui-check-run-29.log):
-   281: > Task :shared:desktopTest FAILED
-   285: FAILURE: Build failed with an exception.
-   287: * What went wrong:
-   288: Execution failed for task ':shared:desktopTest'.
+First 1 error lines of the build output (number = line in ytfork-check-run-30.log):
+    79: w: file:///home/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
