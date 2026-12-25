@@ -1,13 +1,17 @@
-run 34: SUCCESS - b5fb4b8 - 2026-12-25T19:05:40Z
+run 35: FAILURE at step 'b1' - e566a84 - 2026-12-25T19:09:10Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51833047834 (attempt 1)
-Commit:   b5fb4b87323ba8a5426c97c430d8142e3a9db1ba
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51833868216 (attempt 1)
+Commit:   e566a84f35f39a2d71d95889da990c0e7044146d
+App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
-Steps:    (none)
+Status:   FAILURE
+Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success b1=failure b2=skipped collect=skipped
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-34.log (398 lines)
+Log:      ytfork-m26-run-35.log (213 lines)
 
-No error lines found in the build output.
+First 4 error lines of the build output (number = line in ytfork-m26-run-35.log):
+   146: Problem found: The host platform is not supported by Kotlin/Native (id: native-host-not-supported-error, in kotlin > kgp:misconfiguration)
+   163: FAILURE: Build failed with an exception.
+   165: * What went wrong:
+   125: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:

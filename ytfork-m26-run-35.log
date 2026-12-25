@@ -1,0 +1,213 @@
+build log of run 35 (attempt 1), request commit e566a84f35f39a2d71d95889da990c0e7044146d
+started 2026-12-25T19:06:46Z
+source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
+source HEAD: f9a1cfe53090a4d98e08f925bf8142891193966d
+ c65557e90e90c23e62101e69bbdc98af9f6c7ce5 metroproto (heads/master)
+ a8b2545eec71e0f53ecead2d583e7b6baa42684d opusDecoder/src/main/jni/libopus (a8b2545)
+=== fork changes (19:06:46Z) ===
+patch host/patches/0001-youtube-screens.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
+patch host/patches/0002-screen-test.patch
+Checking patch shared/build.gradle.kts...
+Applied patch shared/build.gradle.kts cleanly.
+patch host/patches/0003-build-with-xcode26.patch
+Checking patch iosApp/iosApp.swift...
+Applied patch iosApp/iosApp.swift cleanly.
+patch host/patches/0004-colour-copy.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+./shared/src/commonMain/composeResources/drawable/jtube_icon.png
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtColour.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtDownloads.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtModels.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtState.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtColourTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtLocalFilesTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtParserTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt
+./shared/src/desktopTest/resources/ytsite/channel_videos.json
+./shared/src/desktopTest/resources/ytsite/comments.json
+./shared/src/desktopTest/resources/ytsite/home_signedout.json
+./shared/src/desktopTest/resources/ytsite/next.json
+./shared/src/desktopTest/resources/ytsite/search.json
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtColour.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.ios.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtColour.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.jvm.kt
+ M iosApp/iosApp.swift
+ M shared/build.gradle.kts
+ M shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+?? shared/src/commonMain/composeResources/drawable/jtube_icon.png
+?? shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/resources/ytsite/
+?? shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/
+=== toolchain (19:06:47Z) ===
+Xcode 26.6
+Build version 17F113
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+cpus: 4, memory bytes: 15032385536
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   132Gi     9%    459k  1.4G    0%   /
+Python 3.14.7
+git version 2.55.0
+/Applications/Xcode_26.0.1.app
+/Applications/Xcode_26.0.app
+/Applications/Xcode_26.1.1.app
+/Applications/Xcode_26.1.app
+/Applications/Xcode_26.2.0.app
+/Applications/Xcode_26.2.app
+/Applications/Xcode_26.3.0.app
+/Applications/Xcode_26.3.app
+/Applications/Xcode_26.4.1.app
+/Applications/Xcode_26.4.app
+/Applications/Xcode_26.5.0.app
+/Applications/Xcode_26.5.app
+/Applications/Xcode_26.6.0.app
+/Applications/Xcode_26.6.app
+/Applications/Xcode.app
+=== iOS device SDK (19:06:47Z) ===
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+device SDK present
+=== build step 1 of 2 (19:07:00Z) ===
++ CONFIGURATION=Release
++ ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache --no-scan --console=plain
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :desktopApp
+w: ⚠️ Usage of Internal Kotlin Gradle Plugin Properties Detected
+ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+kotlin.internal.native.enableReleaseBinaryCache
+
+Internal properties are not recommended for production use.
+Stability and future compatibility of the build is not guaranteed.
+Solution: Please consider using the public API instead of internal properties.
+
+Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: internal-kotlin-gradle-plugin-properties-used, in kotlin > kgp:misconfiguration)
+  Usage of Internal Kotlin Gradle Plugin Properties Detected
+    ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+    kotlin.internal.native.enableReleaseBinaryCache
+
+    Internal properties are not recommended for production use.
+    Stability and future compatibility of the build is not guaranteed.
+    Possible solution: Please consider using the public API instead of internal properties.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
+implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
+implementation("org.jetbrains.compose.material:material:<composeVersion>")
+Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
+
+> Configure project :shared
+w: ⚠️ The host platform is not supported by Kotlin/Native
+The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
+
+Compilation of Kotlin/Native targets is only possible on the following host platforms:
+* Linux (x86_64)
+* Windows (x86_64)
+* macOS (arm64)
+
+Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
+Solutions:
+ * Run your build on one of the supported host platforms (listed above).
+ * If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
+See https://kotlinlang.org/docs/native-target-support.html for more details.
+
+Problem found: The host platform is not supported by Kotlin/Native (id: native-host-not-supported-error, in kotlin > kgp:misconfiguration)
+  The host platform is not supported by Kotlin/Native
+    The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
+
+    Compilation of Kotlin/Native targets is only possible on the following host platforms:
+    * Linux (x86_64)
+    * Windows (x86_64)
+    * macOS (arm64)
+
+    Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
+    For more information, please refer to https://kotlinlang.org/docs/native-target-support.html.
+    Possible solutions:
+      1. Run your build on one of the supported host platforms (listed above).
+      2. If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
+
+[Incubating] Problems report is available at: file:///Users/runner/work/sushitrain/sushitrain/src/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Could not determine the dependencies of task ':shared:compileKotlinIosArm64'.
+> Could not create task ':shared:kspKotlinIosArm64'.
+   > Unknown host target: osx x86_64
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 42s
+=== memory samples (last 120 lines of mem.log) ===
+19:07:00Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   850347.
+Pages active:                                 718736.
+Pages inactive:                               793429.
+
+19:07:30Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   368667.
+Pages active:                                1098559.
+Pages inactive:                               855345.
+ 2136 1207092 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2091 138268 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+19:08:00Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                     6713.
+Pages active:                                1448483.
+Pages inactive:                               989244.
+ 2136 2488580 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2091 138852 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+19:08:30Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                    23622.
+Pages active:                                1635041.
+Pages inactive:                              1070914.
+ 2136 3482900 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2091 138004 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+=== job end (19:08:44Z), status failure ===
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   131Gi     9%    459k  1.4G    0%   /
