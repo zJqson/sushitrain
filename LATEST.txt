@@ -1,13 +1,13 @@
-run 13: SUCCESS - 5ff5f08 - 2026-12-25T16:08:35Z
+run 11: FAILURE - 1eeb2d3 - 2026-12-25T16:14:50Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51811527375 (attempt 1)
-Commit:   5ff5f0863f412e0ecf9e1793a5bfb91fa5dc5ab4
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51810982690 (attempt 1)
+Commit:   1eeb2d3d037ea5fe5f87fc79d1fb946f3a5da706
+App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-13.log (321 lines)
+Log:      ytfork-m26-run-11.log (1 lines)
 
-No error lines found in the build output.
+No error lines found in the build output. (Look at the end of the log.)
