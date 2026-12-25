@@ -1,0 +1,142 @@
+check log of run 28, request commit ad7db850e83b8b1609fa036a8f3ab4151d1017fc
+source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
+=== fork changes (18:27:37Z) ===
+patch host/patches/0001-youtube-screens.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
+patch host/patches/0002-screen-test.patch
+Checking patch shared/build.gradle.kts...
+Applied patch shared/build.gradle.kts cleanly.
+patch host/patches/0003-build-with-xcode26.patch
+Checking patch iosApp/iosApp.swift...
+Applied patch iosApp/iosApp.swift cleanly.
+patch host/patches/0004-colour-copy.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtColour.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtDownloads.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtModels.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtState.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtColourTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtLocalFilesTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtParserTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt
+./shared/src/desktopTest/resources/ytsite/channel_videos.json
+./shared/src/desktopTest/resources/ytsite/comments.json
+./shared/src/desktopTest/resources/ytsite/home_signedout.json
+./shared/src/desktopTest/resources/ytsite/next.json
+./shared/src/desktopTest/resources/ytsite/search.json
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtColour.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.ios.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtColour.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.jvm.kt
+ M iosApp/iosApp.swift
+ M shared/build.gradle.kts
+ M shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+?? shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/resources/ytsite/
+?? shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/
+=== check (18:27:44Z) ===
++ CI=false
++ ./gradlew :shared:desktopTest --tests 'com.metrolist.shared.ytsite.*' -x :shared:testServerWithoutReflection --no-configuration-cache --no-scan --console=plain
+Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :desktopApp
+w: ⚠️ Usage of Internal Kotlin Gradle Plugin Properties Detected
+ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+kotlin.internal.native.enableReleaseBinaryCache
+
+Internal properties are not recommended for production use.
+Stability and future compatibility of the build is not guaranteed.
+Solution: Please consider using the public API instead of internal properties.
+
+Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: internal-kotlin-gradle-plugin-properties-used, in kotlin > kgp:misconfiguration)
+  Usage of Internal Kotlin Gradle Plugin Properties Detected
+    ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+    kotlin.internal.native.enableReleaseBinaryCache
+
+    Internal properties are not recommended for production use.
+    Stability and future compatibility of the build is not guaranteed.
+    Possible solution: Please consider using the public API instead of internal properties.
+
+> Task :listenTogetherProto:protobufDummy UP-TO-DATE
+> Task :shared:checkDesktopMainComposeLibrariesCompatibility
+> Task :listenTogetherProto:extractIncludeProto
+> Task :listenTogetherProto:extractProto
+> Task :listenTogetherProto:generateProto FROM-CACHE
+> Task :listenTogetherProto:compileJava FROM-CACHE
+> Task :listenTogetherProto:processProtoResources
+> Task :listenTogetherProto:processResources
+> Task :listenTogetherProto:classes
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :listenTogetherProto:jar
+> Task :shared:desktopFfmpegNatives
+> Task :shared:desktopIcu4j
+> Task :shared:convertXmlValueResourcesForCommonMain
+> Task :shared:copyNonXmlValueResourcesForCommonMain
+> Task :shared:prepareComposeResourcesTaskForCommonMain
+> Task :shared:generateResourceAccessorsForCommonMain FROM-CACHE
+> Task :shared:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmSharedMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForSkikoMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForSkikoMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForSkikoMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForSkikoMain NO-SOURCE
+> Task :shared:generateActualResourceCollectorsForDesktopMain
+> Task :shared:generateBuildConfig
+> Task :shared:generateComposeResClass
+> Task :shared:generateExpectResourceCollectorsForCommonMain
+> Task :shared:checkDesktopTestComposeLibrariesCompatibility
+> Task :shared:assembleDesktopMainResources
+> Task :shared:generateOpusTestFixture
+> Task :shared:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForCommonTest NO-SOURCE
+> Task :shared:convertXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForDesktopTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForDesktopTest NO-SOURCE
+> Task :shared:convertXmlValueResourcesForJvmSharedTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmSharedTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmSharedTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmSharedTest NO-SOURCE
+> Task :shared:generateRoomMigrationTestSchemas
+> Task :shared:assembleDesktopTestResources
+> Task :shared:kspKotlinDesktop
+> Task :shared:desktopProcessResources
+> Task :shared:processDesktopMainResources SKIPPED
+> Task :shared:compileKotlinDesktop
