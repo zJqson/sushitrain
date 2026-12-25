@@ -1,13 +1,13 @@
-run 73: CANCELLED - cbca0a6 - 2026-12-25T23:21:38Z
+run 69: FAILURE - 468a8e8 - 2026-12-25T23:24:32Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51863212633 (attempt 1)
-Commit:   cbca0a61cdb316687c8b75a9bcc4deddf9fe6b22
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51862096072 (attempt 1)
+Commit:   468a8e8d196111d488d4e1555b9e0b67e733e2bd
+App:      ytfork
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   CANCELLED
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-73.log (155 lines)
+Log:      ytfork-run-69.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
