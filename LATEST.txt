@@ -1,13 +1,13 @@
-run 50: FAILURE - 9ea3ab9 - 2026-12-25T20:53:23Z
+run 51: FAILURE - ecdbfc5 - 2026-12-25T21:14:36Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51844713637 (attempt 1)
-Commit:   9ea3ab95a5f2ad8b0ab520ef38f8c94f84e47365
-App:      ytfork-m26
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51847169980 (attempt 1)
+Commit:   ecdbfc5e2836e0ddadadf76bb1010ea953581181
+App:      ytfork-m15
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m26-run-50.log (1 lines)
+Log:      ytfork-m15-run-51.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
