@@ -1,13 +1,13 @@
-run 57: FAILURE - e79df15 - 2026-12-25T22:18:23Z
+run 58: FAILURE - a035c38 - 2026-12-25T22:36:54Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51854599950 (attempt 1)
-Commit:   e79df1504a7292dfb177acf08f2b0b6957453248
-App:      ytfork-m26
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51856762529 (attempt 1)
+Commit:   a035c38abf8b316ff0e2c17b02f8d80e53ef4a63
+App:      simprobe-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m26-run-57.log (1 lines)
+Log:      simprobe-check-run-58.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
