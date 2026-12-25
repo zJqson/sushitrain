@@ -1,15 +1,17 @@
-run 2: SUCCESS - 503b992 - 2026-12-20T13:18:45Z
+run 5: FAILURE - 5268ac5 - 2026-12-25T15:24:02Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/50619864527 (attempt 1)
-Commit:   503b992bbf0600b5111921dff869de81a7e6e5e8
-App:      metrolist-x11
-Source:   MetrolistGroup/Metrolist@95af416d62e0f18aabd6e86e9b0fef1451027c98
-Status:   SUCCESS
-Steps:    host=success src=success log_init=success xcode=success platform=success java=success cache_restore=success b1=success b2=success collect=success
-Release:  https://github.com/zJqson/sushitrain/releases/download/metrolist-x11-2/Metrolist.ipa
-IPA:      690639643afd77488bde5516d24c97ef3798d7930a9bccf3cc5771b57e10ffd7  Metrolist.ipa
-Log:      metrolist-x11-run-2.log (2932 lines)
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51805872478 (attempt 1)
+Commit:   5268ac5f8678eafdb4ac7fef40d3d48cbf53c62a
+App:      ytfork-check
+Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
+Status:   FAILURE
+Steps:    (none)
+Release:  (none)
+IPA:      (none)
+Log:      ytfork-check-run-5.log (239 lines)
 
-First 2 error lines of the build output (number = line in metrolist-x11-run-2.log):
-    99: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:129:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
-   107: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:239:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
+First 4 error lines of the build output (number = line in ytfork-check-run-5.log):
+   219: > Task :shared:desktopTest FAILED
+   232: FAILURE: Build failed with an exception.
+   234: * What went wrong:
+   235: Execution failed for task ':shared:desktopTest'.

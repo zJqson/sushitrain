@@ -1,0 +1,17 @@
+run 5: FAILURE - 5268ac5 - 2026-12-25T15:24:02Z
+
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51805872478 (attempt 1)
+Commit:   5268ac5f8678eafdb4ac7fef40d3d48cbf53c62a
+App:      ytfork-check
+Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
+Status:   FAILURE
+Steps:    (none)
+Release:  (none)
+IPA:      (none)
+Log:      ytfork-check-run-5.log (239 lines)
+
+First 4 error lines of the build output (number = line in ytfork-check-run-5.log):
+   219: > Task :shared:desktopTest FAILED
+   232: FAILURE: Build failed with an exception.
+   234: * What went wrong:
+   235: Execution failed for task ':shared:desktopTest'.
