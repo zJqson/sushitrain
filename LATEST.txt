@@ -1,13 +1,13 @@
-run 66: FAILURE - b609355 - 2026-12-25T23:02:54Z
+run 67: FAILURE - 5f46046 - 2026-12-25T23:03:59Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51859700190 (attempt 1)
-Commit:   b609355c5cab41fd1a0dc06b097bc289fe50a638
-App:      ytfork
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51859804022 (attempt 1)
+Commit:   5f46046ad83c37a2b4a48bddb12ce53ee922890c
+App:      simprobe-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-run-66.log (1 lines)
+Log:      simprobe-check-run-67.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
