@@ -1,13 +1,13 @@
-run 75: SUCCESS - 57d87b0 - 2026-12-25T23:28:23Z
+run 74: FAILURE - 6fff9df - 2026-12-25T23:36:28Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51863478809 (attempt 1)
-Commit:   57d87b0fda7e604a424a48fb0b2b28957eb8cb27
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51863465627 (attempt 1)
+Commit:   6fff9dfb3e17013c26ff262bad330a4cf1729f2b
+App:      ytfork-m15
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-75.log (464 lines)
+Log:      ytfork-m15-run-74.log (1 lines)
 
-No error lines found in the build output.
+No error lines found in the build output. (Look at the end of the log.)
