@@ -1,13 +1,17 @@
-run 60: FAILURE - 3cc9ba2 - 2026-12-25T22:44:47Z
+run 62: FAILURE - 5d9e40f - 2026-12-25T22:45:04Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51857632436 (attempt 1)
-Commit:   3cc9ba24dd9d36e4162ecdc06e37afcb01a9d9a2
-App:      ytfork-m26
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51858542406 (attempt 1)
+Commit:   5d9e40fa0673261111beb1fd71f7099bab71239c
+App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m26-run-60.log (1 lines)
+Log:      ytfork-ui-check-run-62.log (494 lines)
 
-No error lines found in the build output. (Look at the end of the log.)
+First 4 error lines of the build output (number = line in ytfork-ui-check-run-62.log):
+   313: > Task :shared:desktopTest FAILED
+   317: FAILURE: Build failed with an exception.
+   319: * What went wrong:
+   320: Execution failed for task ':shared:desktopTest'.
