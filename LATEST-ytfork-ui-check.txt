@@ -1,13 +1,13 @@
-run 48: SUCCESS - 436f99b - 2026-12-25T20:45:09Z
+run 61: CANCELLED - c00dc96 - 2026-12-25T22:37:49Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51844688716 (attempt 1)
-Commit:   436f99bdeca6ee0eb72b37db2b96d5c1ef195aff
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51858426153 (attempt 1)
+Commit:   c00dc96afa1a7f0904656a8b4d74480d66cd19dd
 App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   CANCELLED
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-48.log (405 lines)
+Log:      ytfork-ui-check-run-61.log (154 lines)
 
-No error lines found in the build output.
+No error lines found in the build output. (Look at the end of the log.)

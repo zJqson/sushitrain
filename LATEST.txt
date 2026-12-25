@@ -1,13 +1,13 @@
-run 58: FAILURE - a035c38 - 2026-12-25T22:36:54Z
+run 61: CANCELLED - c00dc96 - 2026-12-25T22:37:49Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51856762529 (attempt 1)
-Commit:   a035c38abf8b316ff0e2c17b02f8d80e53ef4a63
-App:      simprobe-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51858426153 (attempt 1)
+Commit:   c00dc96afa1a7f0904656a8b4d74480d66cd19dd
+App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   FAILURE
+Status:   CANCELLED
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      simprobe-check-run-58.log (1 lines)
+Log:      ytfork-ui-check-run-61.log (154 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
