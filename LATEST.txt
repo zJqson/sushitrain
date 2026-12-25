@@ -1,17 +1,13 @@
-run 31: FAILURE - e87aed3 - 2026-12-25T18:45:51Z
+run 30: FAILURE - 5138bb4 - 2026-12-25T18:49:10Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51830484432 (attempt 1)
-Commit:   e87aed3a71d2937638e0af5ebbeb2ee48a4cebc1
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51829948616 (attempt 1)
+Commit:   5138bb48d8d82bca5e3f574b31365c3dba0d1823
+App:      ytfork
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-31.log (418 lines)
+Log:      ytfork-run-30.log (1 lines)
 
-First 4 error lines of the build output (number = line in ytfork-ui-check-run-31.log):
-   280: > Task :shared:desktopTest FAILED
-   284: FAILURE: Build failed with an exception.
-   286: * What went wrong:
-   287: Execution failed for task ':shared:desktopTest'.
+No error lines found in the build output. (Look at the end of the log.)
