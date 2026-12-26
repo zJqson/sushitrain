@@ -1,16 +1,16 @@
-run 101: FAILURE - 0a9c5bc - 2026-12-26T14:36:18Z
+run 102: FAILURE - 36ec06b - 2026-12-26T14:48:42Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51960959358 (attempt 1)
-Commit:   0a9c5bc6e3b6ff39696cd4fe14781751ec5ebab6
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51962541827 (attempt 1)
+Commit:   36ec06b8759d7053f80d28b6c39d1f9c33bae062
 App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-101.log (624 lines)
+Log:      ytfork-ui-check-run-102.log (638 lines)
 
-First 4 error lines of the build output (number = line in ytfork-ui-check-run-101.log):
+First 4 error lines of the build output (number = line in ytfork-ui-check-run-102.log):
    356: > Task :shared:desktopTest FAILED
    360: FAILURE: Build failed with an exception.
    362: * What went wrong:
