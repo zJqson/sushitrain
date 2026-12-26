@@ -1,13 +1,17 @@
-run 135: CANCELLED - 33f071c - 2026-12-26T17:44:54Z
+run 136: FAILURE - 02db6d2 - 2026-12-26T17:56:12Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51984402687 (attempt 1)
-Commit:   33f071c8c94f8fb6bc1c78bd365fb1dbc8b1120a
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51984532126 (attempt 1)
+Commit:   02db6d2c3605a5e06299134798bf31d6e12d32ed
 App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   CANCELLED
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-135.log (176 lines)
+Log:      ytfork-ui-check-run-136.log (776 lines, start and end only: it was too long)
 
-No error lines found in the build output. (Look at the end of the log.)
+First 4 error lines of the build output (number = line in ytfork-ui-check-run-136.log):
+   372: > Task :shared:desktopTest FAILED
+   376: FAILURE: Build failed with an exception.
+   378: * What went wrong:
+   379: Execution failed for task ':shared:desktopTest'.
