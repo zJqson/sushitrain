@@ -1,17 +1,13 @@
-run 109: SUCCESS - d5106c8 - 2026-12-26T15:49:51Z
+run 119: CANCELLED - 7f9e70e - 2026-12-26T16:10:42Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51966067410 (attempt 1)
-Commit:   d5106c8e47386668d2c9a7f90b576b57bb5f4010
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51972435515 (attempt 1)
+Commit:   7f9e70eb6e410fdcfd5687e76640d7d580a1e544
 App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
-Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success xcode_cache_restore=success b1=success b2=success collect=success
-Release:  https://github.com/zJqson/sushitrain/releases/download/ytfork-m26-109/Metrolist.ipa
-IPA:      62663a24c98e447af9fa66f7f0d67c5d7989ab8f41bce8542158d4916f92456f  Metrolist.ipa
-Log:      ytfork-m26-run-109.log (2606 lines)
+Status:   CANCELLED
+Steps:    (none)
+Release:  (none)
+IPA:      (none)
+Log:      ytfork-m26-run-119.log (1 lines)
 
-First 4 error lines of the build output (number = line in ytfork-m26-run-109.log):
-   179: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/settings/SeasonalAppIcon.kt:23:35 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
-   180: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:131:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
-   201: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1009:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
-   208: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:237:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
+No error lines found in the build output. (Look at the end of the log.)
