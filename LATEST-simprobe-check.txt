@@ -1,13 +1,13 @@
-run 88: FAILURE - d82eedf - 2026-12-26T00:58:04Z
+run 91: FAILURE - 1db7d82 - 2026-12-26T01:18:20Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51872521070 (attempt 1)
-Commit:   d82eedfae3c1bfe1744cfba1cebdfedf7123e901
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51874779063 (attempt 1)
+Commit:   1db7d8232a3359de6fc64034025dcecbee324c4d
 App:      simprobe-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      simprobe-check-run-88.log (1 lines)
+Log:      simprobe-check-run-91.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
