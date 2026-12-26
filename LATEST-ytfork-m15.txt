@@ -1,13 +1,13 @@
-run 104: CANCELLED - 33488e8 - 2026-12-26T14:52:27Z
+run 106: FAILURE - 07094bd - 2026-12-26T15:07:43Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51963893717 (attempt 1)
-Commit:   33488e8dda672ee57806a3a37f0a5aeaa5e518d3
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51963970899 (attempt 1)
+Commit:   07094bd3a4a467eecf4136c9fcb4d2cb0d09c0d6
 App:      ytfork-m15
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   CANCELLED
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m15-run-104.log (1 lines)
+Log:      ytfork-m15-run-106.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
