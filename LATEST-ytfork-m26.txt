@@ -1,13 +1,18 @@
-run 129: FAILURE - 3dee3db - 2026-12-26T16:44:55Z
+run 132: SUCCESS - 4ab8920 - 2026-12-26T17:18:28Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51975532996 (attempt 1)
-Commit:   3dee3db83991708d3e994a4d7c3d461e2c3df4c4
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51978187315 (attempt 1)
+Commit:   4ab8920ed185e8faf18e96f85420189a8a8a01a3
 App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   FAILURE
-Steps:    (none)
-Release:  (none)
-IPA:      (none)
-Log:      ytfork-m26-run-129.log (1 lines)
+Status:   SUCCESS
+Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success xcode_cache_restore=success b1=success b2=success collect=success
+Release:  https://github.com/zJqson/sushitrain/releases/download/ytfork-m26-132/Metrolist.ipa
+IPA:      3c6b48630c81bba6a5c4455e2a83f87958021ce1fc24e25a34711493ec0c911b  Metrolist.ipa
+Log:      ytfork-m26-run-132.log (2607 lines)
 
-No error lines found in the build output. (Look at the end of the log.)
+First 5 error lines of the build output (number = line in ytfork-m26-run-132.log):
+   179: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/settings/SeasonalAppIcon.kt:23:35 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+   180: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:131:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
+   202: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1172:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
+   204: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1530:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
+   210: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:237:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
