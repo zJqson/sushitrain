@@ -1,13 +1,13 @@
-run 97: FAILURE - a779433 - 2026-12-26T01:58:57Z
+run 98: FAILURE - ca589ce - 2026-12-26T02:15:24Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51879232755 (attempt 1)
-Commit:   a7794339fbe766896ea26276c867e0aeb5de2681
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51880953224 (attempt 1)
+Commit:   ca589ce4399e39fbf35b2219f706b23605ceadc9
 App:      simprobe-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      simprobe-check-run-97.log (1 lines)
+Log:      simprobe-check-run-98.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
