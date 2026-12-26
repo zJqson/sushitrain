@@ -1,13 +1,14 @@
-run 82: FAILURE - 021a44b - 2026-12-26T00:18:55Z
+run 83: SUCCESS - d0cf658 - 2026-12-26T00:24:47Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51868186668 (attempt 1)
-Commit:   021a44b8c1f3849b6e4f1f461ce3d85fdb48dbf0
-App:      ytfork-m15
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51869631014 (attempt 1)
+Commit:   d0cf658289f3cd1b6ed8a91a50539a186050eb9c
+App:      ytfork-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   FAILURE
+Status:   SUCCESS
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m15-run-82.log (1 lines)
+Log:      ytfork-check-run-83.log (318 lines)
 
-No error lines found in the build output. (Look at the end of the log.)
+First 1 error lines of the build output (number = line in ytfork-check-run-83.log):
+   100: w: file:///home/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:

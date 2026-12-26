@@ -1,0 +1,318 @@
+check log of run 83, request commit d0cf658289f3cd1b6ed8a91a50539a186050eb9c
+source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
+=== fork changes (00:17:09Z) ===
+patch host/patches/0001-youtube-screens.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
+patch host/patches/0002-screen-test.patch
+Checking patch shared/build.gradle.kts...
+Applied patch shared/build.gradle.kts cleanly.
+patch host/patches/0003-build-with-xcode26.patch
+Checking patch iosApp/iosApp.swift...
+Applied patch iosApp/iosApp.swift cleanly.
+patch host/patches/0004-colour-copy.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+patch host/patches/0005-video-rotation-and-joiner.patch
+Checking patch iosApp/iosApp.swift...
+Applied patch iosApp/iosApp.swift cleanly.
+patch host/patches/0006-play-saved-videos.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+./shared/src/commonMain/composeResources/drawable/jtube_icon.png
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtColour.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtDownloads.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtModels.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaves.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtState.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtColourTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtLocalFilesTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtParserTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtSavesTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt
+./shared/src/desktopTest/resources/ytsite/channel_videos.json
+./shared/src/desktopTest/resources/ytsite/comments.json
+./shared/src/desktopTest/resources/ytsite/home_signedout.json
+./shared/src/desktopTest/resources/ytsite/next.json
+./shared/src/desktopTest/resources/ytsite/search.json
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtColour.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtSaves.ios.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtColour.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtSaves.jvm.kt
+ M iosApp/iosApp.swift
+ M shared/build.gradle.kts
+ M shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+?? shared/src/commonMain/composeResources/drawable/jtube_icon.png
+?? shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/resources/ytsite/
+?? shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/
+=== check (00:17:16Z) ===
++ CI=false
++ ./gradlew :shared:desktopTest --tests 'com.metrolist.shared.ytsite.*' -x :shared:testServerWithoutReflection --no-configuration-cache --no-scan --console=plain
+Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :desktopApp
+w: ⚠️ Usage of Internal Kotlin Gradle Plugin Properties Detected
+ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+kotlin.internal.native.enableReleaseBinaryCache
+
+Internal properties are not recommended for production use.
+Stability and future compatibility of the build is not guaranteed.
+Solution: Please consider using the public API instead of internal properties.
+
+Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: internal-kotlin-gradle-plugin-properties-used, in kotlin > kgp:misconfiguration)
+  Usage of Internal Kotlin Gradle Plugin Properties Detected
+    ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+    kotlin.internal.native.enableReleaseBinaryCache
+
+    Internal properties are not recommended for production use.
+    Stability and future compatibility of the build is not guaranteed.
+    Possible solution: Please consider using the public API instead of internal properties.
+w: file:///home/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
+implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
+implementation("org.jetbrains.compose.material:material:<composeVersion>")
+Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
+
+> Task :listenTogetherProto:protobufDummy UP-TO-DATE
+> Task :listenTogetherProto:extractIncludeProto
+> Task :listenTogetherProto:extractProto
+> Task :listenTogetherProto:generateProto FROM-CACHE
+> Task :shared:checkDesktopMainComposeLibrariesCompatibility
+> Task :listenTogetherProto:compileJava FROM-CACHE
+> Task :listenTogetherProto:processProtoResources
+> Task :listenTogetherProto:processResources
+> Task :listenTogetherProto:classes
+> Task :listenTogetherProto:jar
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:desktopFfmpegNatives
+> Task :shared:desktopIcu4j
+> Task :shared:convertXmlValueResourcesForCommonMain
+> Task :shared:copyNonXmlValueResourcesForCommonMain
+> Task :shared:prepareComposeResourcesTaskForCommonMain
+> Task :shared:generateResourceAccessorsForCommonMain
+> Task :shared:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmSharedMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForSkikoMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForSkikoMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForSkikoMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForSkikoMain NO-SOURCE
+> Task :shared:generateActualResourceCollectorsForDesktopMain
+> Task :shared:generateBuildConfig
+> Task :shared:generateComposeResClass
+> Task :shared:generateExpectResourceCollectorsForCommonMain
+> Task :shared:checkDesktopTestComposeLibrariesCompatibility
+> Task :shared:assembleDesktopMainResources
+> Task :shared:generateOpusTestFixture
+> Task :shared:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForCommonTest NO-SOURCE
+> Task :shared:convertXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForDesktopTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForDesktopTest NO-SOURCE
+> Task :shared:convertXmlValueResourcesForJvmSharedTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmSharedTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmSharedTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmSharedTest NO-SOURCE
+> Task :shared:generateRoomMigrationTestSchemas
+> Task :shared:assembleDesktopTestResources
+> Task :shared:kspKotlinDesktop
+> Task :shared:desktopProcessResources
+> Task :shared:processDesktopMainResources SKIPPED
+> Task :shared:compileKotlinDesktop
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/deviceconnect/DeviceConnectRemote.kt:577
+Problem found: Kotlin compiler: UNUSED_EXPRESSION (id: UNUSED_EXPRESSION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Expression is unused.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/playlist/PlaylistSave.kt:174
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/settings/SeasonalAppIcon.kt:23
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:131
+Problem found: Kotlin compiler: ERROR_SUPPRESSION (id: ERROR_SUPPRESSION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Suppression of error 'INVISIBLE_REFERENCE' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/DesktopHorizontalScrollControls.kt:88
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/lyrics/IntervalIndicator.kt:167
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/crash/CrashScreen.kt:146
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/crash/CrashScreen.kt:154
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type '() -> Unit'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/player/PlayerLayout.kt:1391
+Problem found: Kotlin compiler: SENSELESS_COMPARISON (id: SENSELESS_COMPARISON, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Condition is always 'true'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/utils/FadingEdge.kt:51
+Problem found: Kotlin compiler: SENSELESS_COMPARISON (id: SENSELESS_COMPARISON, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Condition is always 'true'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/utils/FadingEdge.kt:59
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'MusicDatabase'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/viewmodels/LibraryViewModel.kt:887
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'value'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/PlaybackEventBuffer.kt:35
+Problem found: Kotlin compiler: UNUSED_EXPRESSION (id: UNUSED_EXPRESSION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Expression is unused.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/PlaybackEventBuffer.kt:66
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'getOrPut'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:23
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'getOrPut'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:28
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'YtSaving'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:119
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'YtSaving'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:122
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'YtSaving'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:281
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a receiver of non-null type 'YtSaving'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:281
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:435
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:607
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt:523
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED_COERCION (id: RETURN_VALUE_NOT_USED_COERCION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopMain/kotlin/com/metrolist/shared/youtube/playback/DesktopTokenProvider.kt:898
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/jvmSharedMain/kotlin/com/metrolist/shared/cast/DlnaSession.kt:882
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'runCatching'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/jvmSharedMain/kotlin/com/metrolist/shared/remoteapi/RemoteApiServer.jvm.kt:120
+
+> Task :shared:compileDesktopMainJava NO-SOURCE
+> Task :shared:desktopMainClasses
+> Task :shared:desktopJar
+> Task :shared:kspTestKotlinDesktop
+> Task :shared:desktopTestProcessResources
+> Task :shared:processDesktopTestResources SKIPPED
+
+> Task :shared:compileTestKotlinDesktop
+Problem found: Kotlin compiler: RETURN_VALUE_NOT_USED (id: RETURN_VALUE_NOT_USED, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unused return value of 'getOrThrow'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/api/PlaylistCopyImportTest.kt:96
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:259
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:347
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:388
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:432
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:497
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:518
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun runDesktopComposeUiTest(width: Int = ..., height: Int = ..., effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend DesktopComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runDesktopComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt:543
+
+> Task :shared:compileDesktopTestJava NO-SOURCE
+> Task :shared:desktopTestClasses
+
+> Task :shared:desktopTest
+Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+
+[Incubating] Problems report is available at: file:///home/runner/work/sushitrain/sushitrain/src/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 7m 15s
+32 actionable tasks: 30 executed, 2 from cache
++ set +x
+=== check finished (00:24:34Z) ===
