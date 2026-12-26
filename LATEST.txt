@@ -1,13 +1,13 @@
-run 87: SUCCESS - cbc980f - 2026-12-26T00:45:06Z
+run 86: FAILURE - 6f11b25 - 2026-12-26T00:54:43Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/51872157703 (attempt 1)
-Commit:   cbc980f157c580c951c4c5add4d73b159562aaad
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/51872145749 (attempt 1)
+Commit:   6f11b2596d86002f577f664877b773e78afa85d1
+App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-87.log (464 lines)
+Log:      ytfork-m26-run-86.log (1 lines)
 
-No error lines found in the build output.
+No error lines found in the build output. (Look at the end of the log.)
