@@ -1,13 +1,13 @@
-run 165: FAILURE - fd62ec0 - 2026-12-28T19:34:23Z
+run 167: FAILURE - 44b7cd1 - 2026-12-28T19:51:09Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52367130787 (attempt 1)
-Commit:   fd62ec058893db29a4f25b341555850bd7da8b78
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52370046263 (attempt 1)
+Commit:   44b7cd1e55e971811809494abf93d76d2ad73863
 App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m26-run-165.log (1 lines)
+Log:      ytfork-m26-run-167.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
