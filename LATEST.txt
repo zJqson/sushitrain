@@ -1,13 +1,13 @@
-run 154: SUCCESS - 2260de0 - 2026-12-28T17:13:54Z
+run 155: FAILURE - 214e7cd - 2026-12-28T17:31:22Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52343224036 (attempt 1)
-Commit:   2260de0a3ec1ebc2493770f2526f0cb9071e2396
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52345533037 (attempt 1)
+Commit:   214e7cd94b56da3e6092e39d11a0e5b890c0e9f8
+App:      ytfork-m15
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-154.log (745 lines, start and end only: it was too long)
+Log:      ytfork-m15-run-155.log (1 lines)
 
-No error lines found in the build output.
+No error lines found in the build output. (Look at the end of the log.)
