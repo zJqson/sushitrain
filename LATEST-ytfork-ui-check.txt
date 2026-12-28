@@ -1,17 +1,17 @@
-run 151: FAILURE - 9f52ebf - 2026-12-28T16:43:27Z
+run 152: FAILURE - a3f50bf - 2026-12-28T16:56:33Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52337528852 (attempt 1)
-Commit:   9f52ebfb4576e5f968ae2a8864757571a582879a
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52339872706 (attempt 1)
+Commit:   a3f50bfdf3b3dc6e2d2243c96c9fa071696e0b54
 App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-151.log (783 lines, start and end only: it was too long)
+Log:      ytfork-ui-check-run-152.log (782 lines, start and end only: it was too long)
 
-First 4 error lines of the build output (number = line in ytfork-ui-check-run-151.log):
-   380: > Task :shared:desktopTest FAILED
-   384: FAILURE: Build failed with an exception.
-   386: * What went wrong:
-   387: Execution failed for task ':shared:desktopTest'.
+First 4 error lines of the build output (number = line in ytfork-ui-check-run-152.log):
+   379: > Task :shared:desktopTest FAILED
+   383: FAILURE: Build failed with an exception.
+   385: * What went wrong:
+   386: Execution failed for task ':shared:desktopTest'.
