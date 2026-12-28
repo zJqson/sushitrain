@@ -1,17 +1,19 @@
-run 152: FAILURE - a3f50bf - 2026-12-28T16:56:33Z
+run 153: FAILURE - cf521a8 - 2026-12-28T17:02:24Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52339872706 (attempt 1)
-Commit:   a3f50bfdf3b3dc6e2d2243c96c9fa071696e0b54
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52342411084 (attempt 1)
+Commit:   cf521a8548d7bdb3e3fb57e6d52c4ca554fbc1eb
 App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-152.log (782 lines, start and end only: it was too long)
+Log:      ytfork-ui-check-run-153.log (227 lines)
 
-First 4 error lines of the build output (number = line in ytfork-ui-check-run-152.log):
-   379: > Task :shared:desktopTest FAILED
-   383: FAILURE: Build failed with an exception.
-   385: * What went wrong:
-   386: Execution failed for task ':shared:desktopTest'.
+First 6 error lines of the build output (number = line in ytfork-ui-check-run-153.log):
+   192: > Task :shared:compileKotlinDesktop FAILED
+   196: FAILURE: Build failed with an exception.
+   198: * What went wrong:
+   199: Execution failed for task ':shared:compileKotlinDesktop' (registered in build file 'shared/build.gradle.kts').
+   217: grep: shared/build/test-results/desktopTest/*ytsite*.xml: No such file or directory
+   227: base64: 'shared/build/ytshots/*.jpg': No such file or directory
