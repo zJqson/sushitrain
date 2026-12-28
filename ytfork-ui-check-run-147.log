@@ -1,6 +1,6 @@
-check log of run 99, request commit 8838f9088a1ee49e853fcf4c9b5f3425bae1cebb
+check log of run 147, request commit 8526526c3c244f19b099c6fc0dbf70ae2ae6549e
 source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
-=== fork changes (14:09:19Z) ===
+=== fork changes (15:21:46Z) ===
 patch host/patches/0001-youtube-screens.patch
 Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
 Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
@@ -19,6 +19,11 @@ Applied patch iosApp/iosApp.swift cleanly.
 patch host/patches/0006-play-saved-videos.patch
 Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
 Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+patch host/patches/0007-picture-follows-sound.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
 ./shared/src/commonMain/composeResources/drawable/jtube_icon.png
 ./shared/src/commonMain/composeResources/files/Roboto-OFL.txt
 ./shared/src/commonMain/composeResources/font/roboto_bold.ttf
@@ -33,10 +38,13 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybac
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLook.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtModels.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtPages.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtPcDownload.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaves.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSheets.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtState.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtUi.kt
@@ -45,6 +53,7 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybac
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtExtraTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtLocalFilesTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtParserTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtPcDownloadTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtSavesTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt
 ./shared/src/desktopTest/resources/ytsite/channel_videos.json
@@ -63,7 +72,9 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybac
  M iosApp/iosApp.swift
  M shared/build.gradle.kts
  M shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
  M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
 ?? shared/src/commonMain/composeResources/drawable/jtube_icon.png
 ?? shared/src/commonMain/composeResources/files/Roboto-OFL.txt
 ?? shared/src/commonMain/composeResources/font/
@@ -72,7 +83,7 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybac
 ?? shared/src/desktopTest/resources/ytsite/
 ?? shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/
 ?? shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/
-=== check (14:09:26Z) ===
+=== check (15:21:57Z) ===
 + CI=false
 + ./gradlew :shared:desktopTest --tests 'com.metrolist.shared.ytsite.*' -x :shared:testServerWithoutReflection --no-configuration-cache --no-scan --console=plain
 Picked up JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
@@ -110,17 +121,17 @@ Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: i
     Possible solution: Please consider using the public API instead of internal properties.
 
 > Task :listenTogetherProto:protobufDummy UP-TO-DATE
+> Task :shared:checkDesktopMainComposeLibrariesCompatibility
 > Task :listenTogetherProto:extractIncludeProto
 > Task :listenTogetherProto:extractProto
-> Task :shared:checkDesktopMainComposeLibrariesCompatibility
 > Task :listenTogetherProto:generateProto FROM-CACHE
 > Task :listenTogetherProto:compileJava FROM-CACHE
 > Task :listenTogetherProto:processProtoResources
 > Task :listenTogetherProto:processResources
 > Task :listenTogetherProto:classes
-> Task :listenTogetherProto:jar
 > Task :shared:kmpPartiallyResolvedDependenciesChecker
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :listenTogetherProto:jar
 > Task :shared:desktopFfmpegNatives
 > Task :shared:desktopIcu4j
 > Task :shared:convertXmlValueResourcesForCommonMain
@@ -164,10 +175,10 @@ Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: i
 > Task :shared:desktopProcessResources
 > Task :shared:processDesktopMainResources SKIPPED
 > Task :shared:compileKotlinDesktop
-Problem found: Kotlin compiler: EXPOSED_PARAMETER_TYPE (id: EXPOSED_PARAMETER_TYPE, in kotlin > compiler:error)
+Problem found: Kotlin compiler: UNRESOLVED_REFERENCE (id: UNRESOLVED_REFERENCE, in kotlin > compiler:error)
   Kotlin compiler error
-    'public' function exposes its 'internal' parameter type 'YtInbox'.
-    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt:23
+    Unresolved reference 'busy'.
+    Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt:1016
 
 > Task :shared:compileKotlinDesktop FAILED
 
@@ -178,22 +189,22 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':shared:compileKotlinDesktop' (registered in build file 'shared/build.gradle.kts').
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: EXPOSED_PARAMETER_TYPE
+   > Kotlin compiler: UNRESOLVED_REFERENCE
        Kotlin compiler error
-         'public' function exposes its 'internal' parameter type 'YtInbox'.
-         Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt:23
+         Unresolved reference 'busy'.
+         Location: /home/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt:1016
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m 28s
+BUILD FAILED in 1m 39s
 27 actionable tasks: 25 executed, 2 from cache
 + rc=1
 + for f in shared/build/test-results/desktopTest/*ytsite*.xml
-+ head -60
 + grep -A25 '<failure' 'shared/build/test-results/desktopTest/*ytsite*.xml'
++ head -60
 grep: shared/build/test-results/desktopTest/*ytsite*.xml: No such file or directory
 + true
 + grep -a 'random use seed' 'shared/build/test-results/desktopTest/*ytsite*.xml'
