@@ -1,10 +1,10 @@
-build log of run 109 (attempt 1), request commit d5106c8e47386668d2c9a7f90b576b57bb5f4010
-started 2026-12-26T15:10:33Z
+build log of run 183 (attempt 1), request commit a719e5f3696e998e90b9f2616c6fafbe06d45f3d
+started 2026-12-29T20:08:49Z
 source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
 source HEAD: f9a1cfe53090a4d98e08f925bf8142891193966d
  c65557e90e90c23e62101e69bbdc98af9f6c7ce5 metroproto (heads/master)
  a8b2545eec71e0f53ecead2d583e7b6baa42684d opusDecoder/src/main/jni/libopus (a8b2545)
-=== fork changes (15:10:34Z) ===
+=== fork changes (20:08:49Z) ===
 patch host/patches/0001-youtube-screens.patch
 Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
 Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
@@ -28,6 +28,36 @@ Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicV
 Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
 Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
 Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+patch host/patches/0008-faster-seek.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Hunk #1 succeeded at 131 (offset 1 line).
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+patch host/patches/0009-faster-startup-video.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+patch host/patches/0010-perf-fixes.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt...
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Checking patch shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt cleanly.
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+Applied patch shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt cleanly.
 ./shared/src/commonMain/composeResources/drawable/jtube_icon.png
 ./shared/src/commonMain/composeResources/files/Roboto-OFL.txt
 ./shared/src/commonMain/composeResources/font/roboto_bold.ttf
@@ -42,10 +72,13 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMus
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLook.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtModels.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtPages.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtPcDownload.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaves.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSheets.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtState.kt
 ./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtUi.kt
@@ -54,6 +87,7 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMus
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtExtraTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtLocalFilesTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtParserTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtPcDownloadTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtSavesTest.kt
 ./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt
 ./shared/src/desktopTest/resources/ytsite/channel_videos.json
@@ -72,9 +106,13 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMus
  M iosApp/iosApp.swift
  M shared/build.gradle.kts
  M shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+ M shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
+ M shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt
  M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
  M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
  M shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+ M shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt
 ?? shared/src/commonMain/composeResources/drawable/jtube_icon.png
 ?? shared/src/commonMain/composeResources/files/Roboto-OFL.txt
 ?? shared/src/commonMain/composeResources/font/
@@ -83,7 +121,7 @@ Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMus
 ?? shared/src/desktopTest/resources/ytsite/
 ?? shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/
 ?? shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/
-=== toolchain (15:10:34Z) ===
+=== toolchain (20:08:50Z) ===
 Xcode 26.6
 Build version 17F113
 ProductName:		macOS
@@ -110,10 +148,10 @@ git version 2.56.1
 /Applications/Xcode_26.6.0.app
 /Applications/Xcode_26.6.app
 /Applications/Xcode.app
-=== iOS device SDK (15:10:35Z) ===
+=== iOS device SDK (20:08:50Z) ===
 /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
 device SDK present
-=== build step 1 of 2 (15:12:46Z) ===
+=== build step 1 of 2 (20:10:48Z) ===
 + CONFIGURATION=Release
 + ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache --no-scan --console=plain
 Starting a Gradle Daemon (subsequent builds will be faster)
@@ -188,19 +226,23 @@ w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kot
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/viewmodels/LibraryViewModel.kt:887:37 Unnecessary safe call on a receiver of non-null type 'MusicDatabase'.
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/PlaybackEventBuffer.kt:35:42 Unused return value of 'value'.
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/PlaybackEventBuffer.kt:66:52 Expression is unused.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:23:42 Unused return value of 'getOrPut'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:28:40 Unused return value of 'getOrPut'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:82:46 Unused return value of 'getOrPut'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:114:35 Unused return value of 'getOrPut'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:130:35 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtColour.kt:715:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:24:39 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:29:42 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:34:47 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:39:40 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:167:34 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:204:35 Unused return value of 'getOrPut'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt:220:35 Unused return value of 'getOrPut'.
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:118:77 Unnecessary safe call on a receiver of non-null type 'YtSaving'.
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:121:35 Unnecessary safe call on a receiver of non-null type 'YtSaving'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:280:31 Unnecessary safe call on a receiver of non-null type 'YtSaving'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:280:48 Unnecessary safe call on a receiver of non-null type 'YtSaving'.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:754:75 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1009:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1194:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
-w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt:548:40 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:283:31 Unnecessary safe call on a receiver of non-null type 'YtSaving'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt:283:48 Unnecessary safe call on a receiver of non-null type 'YtSaving'.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1334:113 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1699:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:2016:29 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:2344:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt:876:40 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/cast/IosCastManager.kt:81:71 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/deviceconnect/DeviceDiscoveryController.ios.kt:101:40 This declaration needs opt-in. Its usage should be marked with '@kotlinx.cinterop.BetaInteropApi' or '@OptIn(kotlinx.cinterop.BetaInteropApi::class)'
 w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt:511:59 Unnecessary safe call on a receiver of non-null type 'DcLocalPlaybackState'.
@@ -213,19 +255,19 @@ w: The number of threads 4 is more than the number of processors 3
 
 [Incubating] Problems report is available at: file:///Users/runner/work/sushitrain/sushitrain/src/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 33m 23s
+BUILD SUCCESSFUL in 19m 9s
 16 actionable tasks: 16 executed
 + set +x
-=== build step 1 finished (15:46:12Z) ===
-/dev/disk2s1s1   320Gi    12Gi    85Gi    13%    459k  892M    0%   /
-=== build step 2 of 2 (15:46:13Z) ===
+=== build step 1 finished (20:29:59Z) ===
+/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  879M    0%   /
+=== build step 2 of 2 (20:30:00Z) ===
 + ./scripts/build_ios.sh --ipa
 ==================================================
  Building Metrolist iOS (Release - Mode: ipa)
 ==================================================
 Step 1: Preparing app bundle for IPA packaging...
 Command line invocation:
-    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild archive -project /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -destination generic/platform=iOS -archivePath /Users/runner/work/sushitrain/sushitrain/src/iosApp/build/Metrolist.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= AD_HOC_CODE_SIGNING_ALLOWED=YES ENABLE_DEBUG_DYLIB=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO MARKETING_VERSION=14.2.11 CURRENT_PROJECT_VERSION=14.2.11
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild archive -project /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release -destination generic/platform=iOS -archivePath /Users/runner/work/sushitrain/sushitrain/src/iosApp/build/Metrolist.xcarchive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= AD_HOC_CODE_SIGNING_ALLOWED=YES ENABLE_DEBUG_DYLIB=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO MARKETING_VERSION=14.2.24 CURRENT_PROJECT_VERSION=14.2.24
 
 Build settings from command line:
     AD_HOC_CODE_SIGNING_ALLOWED = YES
@@ -234,9 +276,9 @@ Build settings from command line:
     CODE_SIGNING_ALLOWED = NO
     CODE_SIGNING_REQUIRED = NO
     COMPILER_INDEX_STORE_ENABLE = NO
-    CURRENT_PROJECT_VERSION = 14.2.11
+    CURRENT_PROJECT_VERSION = 14.2.24
     ENABLE_DEBUG_DYLIB = NO
-    MARKETING_VERSION = 14.2.11
+    MARKETING_VERSION = 14.2.24
 
 Resolve Package Graph
 
@@ -280,17 +322,8 @@ ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
 
-Build description signature: 54ac5a3f9949467830b68d915f9e8243
-Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/XCBuildData/54ac5a3f9949467830b68d915f9e8243.xcbuilddata
-CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
-    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation
-
-ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
-Base directory status changed. Regenerating...
-
+Build description signature: c7d7b4fa7b8cd2f49b6390f2729c8eaf
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/XCBuildData/c7d7b4fa7b8cd2f49b6390f2729c8eaf.xcbuilddata
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath
@@ -299,9 +332,18 @@ SignatureCollection /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgx
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
     builtin-collectSignature --input /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/artifacts/sentry-cocoa/Sentry/Sentry.xcframework --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/Sentry.xcframework-ios.signature --info platform ios --info library Sentry.framework
 
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation
+
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+Base directory status changed. Regenerating...
 
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp-7b79493a8b7fc1f2fff3c51cd12ba024-VFS-iphoneos/all-product-headers.yaml
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
@@ -528,7 +570,7 @@ PhaseScriptExecution Generate\ version\ header /Users/runner/Library/Developer/X
     export CP\=/bin/cp
     export CREATE_INFOPLIST_SECTION_IN_BINARY\=NO
     export CURRENT_ARCH\=undefined_arch
-    export CURRENT_PROJECT_VERSION\=14.2.11
+    export CURRENT_PROJECT_VERSION\=14.2.24
     export CURRENT_VARIANT\=normal
     export DEAD_CODE_STRIPPING\=YES
     export DEBUGGING_SYMBOLS\=YES
@@ -743,7 +785,7 @@ PhaseScriptExecution Generate\ version\ header /Users/runner/Library/Developer/X
     export MAC_OS_X_VERSION_MAJOR\=260000
     export MAC_OS_X_VERSION_MINOR\=260700
     export MAKE_MERGEABLE\=NO
-    export MARKETING_VERSION\=14.2.11
+    export MARKETING_VERSION\=14.2.24
     export MERGEABLE_LIBRARY\=NO
     export MERGED_BINARY_TYPE\=none
     export MERGE_LINKED_LIBRARIES\=NO
@@ -768,7 +810,7 @@ PhaseScriptExecution Generate\ version\ header /Users/runner/Library/Developer/X
     export OSAC\=/usr/bin/osacompile
     export PACKAGE_TYPE\=com.apple.package-type.app-extension
     export PASCAL_STRINGS\=YES
-    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
     export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Headers\ /Applications/Xcode_26.6.app/Contents/Developer/SDKs\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms
     export PBDEVELOPMENTPLIST_PATH\=MetrolistWidget.appex/pbdevelopment.plist
     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/undefined_arch
@@ -944,7 +986,7 @@ PhaseScriptExecution Generate\ version\ header /Users/runner/Library/Developer/X
     export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks
     export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
     export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.883\ com.apple.dt.toolchain.XcodeDefault
-    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain
+    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain
     export TOOLCHAIN_VERSION\=32023.883
     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
@@ -967,7 +1009,7 @@ PhaseScriptExecution Generate\ version\ header /Users/runner/Library/Developer/X
     export VERSIONPLIST_PATH\=MetrolistWidget.appex/version.plist
     export VERSION_INFO_BUILDER\=runner
     export VERSION_INFO_FILE\=MetrolistWidget_vers.c
-    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:MetrolistWidget\ \ PROJECT:iosApp-14.2.11\"
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:MetrolistWidget\ \ PROJECT:iosApp-14.2.24\"
     export WATCHKIT_2_SUPPORT_FOLDER_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/WatchKitSupport2
     export WORKSPACE_DIR\=/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
     export WRAPPER_EXTENSION\=appex
@@ -1079,15 +1121,15 @@ MkDir /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfaks
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app
 
-SwiftDriver SentryCppHelper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SentryCppHelper' from project 'Sentry')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
-    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SentryCppHelper -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -suppress-warnings -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.swiftmodule -user-module-version 9.33.0 -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -package-name sentry_cocoa -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper_const_extract_protocols.json -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj -no-emit-module-separately-wmo
-
 SwiftDriver MetrolistWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MetrolistWidget' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MetrolistWidget -O @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget.SwiftFileList -enable-upcoming-feature StrictConcurrency -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp-7b79493a8b7fc1f2fff3c51cd12ba024-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp -experimental-emit-module-separately -disable-cmo
 
-SwiftCompile normal arm64 Compiling\ SentryCppHelper.swift /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/checkouts/sentry-cocoa/Sources/SentryCppHelper/SentryCppHelper.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-72MI7WHN08305D73FERVYXX8Q.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftShims-726JJO2L9PNSQ7U4XETGG7EE9.pcm /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper-dependencies-1.json (in target 'SentryCppHelper' from project 'Sentry')
+SwiftDriver SentryCppHelper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SentryCppHelper' from project 'Sentry')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SentryCppHelper -O -whole-module-optimization @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -suppress-warnings -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.swiftmodule -user-module-version 9.33.0 -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -package-name sentry_cocoa -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper_const_extract_protocols.json -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ SentryCppHelper.swift /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/checkouts/sentry-cocoa/Sources/SentryCppHelper/SentryCppHelper.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-72MI7WHN08305D73FERVYXX8Q.pcm /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftShims-726JJO2L9PNSQ7U4XETGG7EE9.pcm /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper-dependencies-1.json (in target 'SentryCppHelper' from project 'Sentry')
 
 SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/checkouts/sentry-cocoa/Sources/SentryCppHelper/SentryCppHelper.swift (in target 'SentryCppHelper' from project 'Sentry')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
@@ -1125,9 +1167,9 @@ Ld /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzk
 
 ExtractAppIntentsMetadata (in target 'SentryCppHelper' from project 'Sentry')
     cd /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/checkouts/sentry-cocoa
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain --module-name SentryCppHelper --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier sentry-cocoa.SentryCppHelper --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/SentryCppHelper.appintents --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/SentryCppHelper.o --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/SentryCppHelper.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/SentryCppHelper.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-26 15:46:57.504 appintentsmetadataprocessor[60655:147279] Starting appintentsmetadataprocessor export
-2026-12-26 15:46:57.662 appintentsmetadataprocessor[60655:147279] Extracted no relevant App Intents symbols, skipping writing output
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain --module-name SentryCppHelper --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier sentry-cocoa.SentryCppHelper --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/SentryCppHelper.appintents --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/SentryCppHelper.o --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/SentryCppHelper.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/SentryCppHelper.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/Sentry.build/Release-iphoneos/SentryCppHelper.build/Objects-normal/arm64/SentryCppHelper.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-29 20:30:31.101 appintentsmetadataprocessor[37355:94987] Starting appintentsmetadataprocessor export
+2026-12-29 20:30:31.238 appintentsmetadataprocessor[37355:94987] Extracted no relevant App Intents symbols, skipping writing output
 
 SetOwnerAndGroup runner:staff /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/SentryCppHelper.o (in target 'SentryCppHelper' from project 'Sentry')
     cd /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/checkouts/sentry-cocoa
@@ -1211,10 +1253,10 @@ Ld /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzk
 
 ExtractAppIntentsMetadata (in target 'MetrolistWidget' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain --module-name MetrolistWidget --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.metrolist.MetrolistApp.widget --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/MetrolistWidget --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-26 15:47:04.556 appintentsmetadataprocessor[61035:148073] Starting appintentsmetadataprocessor export
-2026-12-26 15:47:04.597 appintentsmetadataprocessor[61035:148073] Writing Metadata.appintents
-2026-12-26 15:47:04.597 appintentsmetadataprocessor[61035:148073] Metadata root: /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/Metadata.appintents
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain --module-name MetrolistWidget --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.metrolist.MetrolistApp.widget --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/MetrolistWidget --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/Objects-normal/arm64/MetrolistWidget.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-29 20:30:40.380 appintentsmetadataprocessor[38145:96769] Starting appintentsmetadataprocessor export
+2026-12-29 20:30:40.410 appintentsmetadataprocessor[38145:96769] Writing Metadata.appintents
+2026-12-29 20:30:40.410 appintentsmetadataprocessor[38145:96769] Metadata root: /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/Metadata.appintents
 
 GenerateDSYMFile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/MetrolistWidget.appex.dSYM /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/MetrolistWidget (in target 'MetrolistWidget' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
@@ -1223,9 +1265,9 @@ GenerateDSYMFile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwn
 AppIntentsSSUTraining (in target 'MetrolistWidget' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/ssu --bundle-id com.metrolist.MetrolistApp.widget --product-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/Metadata.appintents --deployment-postprocessing --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/MetrolistWidget.build/MetrolistWidget.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/Info.plist --archive-ssu-assets
-2026-12-26 15:47:04.672 appintentsnltrainingprocessor[61036:148080] Parsing options for appintentsnltrainingprocessor
-2026-12-26 15:47:04.673 appintentsnltrainingprocessor[61036:148080] Starting AppIntents SSU YAML Generation
-2026-12-26 15:47:04.705 appintentsnltrainingprocessor[61036:148080] No AppShortcuts found - Skipping.
+2026-12-29 20:30:40.464 appintentsnltrainingprocessor[38147:96773] Parsing options for appintentsnltrainingprocessor
+2026-12-29 20:30:40.465 appintentsnltrainingprocessor[38147:96773] Starting AppIntents SSU YAML Generation
+2026-12-29 20:30:40.496 appintentsnltrainingprocessor[38147:96773] No AppShortcuts found - Skipping.
 
 Strip /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/MetrolistWidget.appex/MetrolistWidget (in target 'MetrolistWidget' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
@@ -1341,7 +1383,7 @@ PhaseScriptExecution Compile\ Kotlin\ Multiplatform\ Framework /Users/runner/Lib
     export CP\=/bin/cp
     export CREATE_INFOPLIST_SECTION_IN_BINARY\=NO
     export CURRENT_ARCH\=undefined_arch
-    export CURRENT_PROJECT_VERSION\=14.2.11
+    export CURRENT_PROJECT_VERSION\=14.2.24
     export CURRENT_VARIANT\=normal
     export DEAD_CODE_STRIPPING\=YES
     export DEBUGGING_SYMBOLS\=YES
@@ -1559,7 +1601,7 @@ PhaseScriptExecution Compile\ Kotlin\ Multiplatform\ Framework /Users/runner/Lib
     export MAC_OS_X_VERSION_MAJOR\=260000
     export MAC_OS_X_VERSION_MINOR\=260700
     export MAKE_MERGEABLE\=NO
-    export MARKETING_VERSION\=14.2.11
+    export MARKETING_VERSION\=14.2.24
     export MERGEABLE_LIBRARY\=NO
     export MERGED_BINARY_TYPE\=none
     export MERGE_LINKED_LIBRARIES\=NO
@@ -1587,7 +1629,7 @@ PhaseScriptExecution Compile\ Kotlin\ Multiplatform\ Framework /Users/runner/Lib
     export OTHER_LDFLAGS\=-Wl,-no_warn_duplicate_libraries\ \ -lc++
     export PACKAGE_TYPE\=com.apple.package-type.wrapper.application
     export PASCAL_STRINGS\=YES
-    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+    export PATH\=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/PlugIns/SWBUniversalPlatformPlugin.bundle/Contents/Frameworks/SWBUniversalPlatform.framework/Resources:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain/usr/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain/usr/local/bin:/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/bin:/Applications/Xcode_26.6.app/Contents/Developer/usr/local/bin:/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
     export PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES\=/usr/include\ /usr/local/include\ /System/Library/Frameworks\ /System/Library/PrivateFrameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Headers\ /Applications/Xcode_26.6.app/Contents/Developer/SDKs\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms
     export PBDEVELOPMENTPLIST_PATH\=Metrolist.app/pbdevelopment.plist
     export PER_ARCH_MODULE_FILE_DIR\=/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/undefined_arch
@@ -1765,7 +1807,7 @@ PhaseScriptExecution Compile\ Kotlin\ Multiplatform\ Framework /Users/runner/Lib
     export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks
     export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
     export TOOLCHAINS\=com.apple.dt.toolchain.Metal.32023.883\ com.apple.dt.toolchain.XcodeDefault
-    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain
+    export TOOLCHAIN_DIR\=/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain
     export TOOLCHAIN_VERSION\=32023.883
     export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
     export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
@@ -1788,7 +1830,7 @@ PhaseScriptExecution Compile\ Kotlin\ Multiplatform\ Framework /Users/runner/Lib
     export VERSIONPLIST_PATH\=Metrolist.app/version.plist
     export VERSION_INFO_BUILDER\=runner
     export VERSION_INFO_FILE\=Metrolist_vers.c
-    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:Metrolist\ \ PROJECT:iosApp-14.2.11\"
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:Metrolist\ \ PROJECT:iosApp-14.2.24\"
     export WATCHKIT_2_SUPPORT_FOLDER_PATH\=/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/WatchKitSupport2
     export WORKSPACE_DIR\=/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.xcodeproj
     export WRAPPER_EXTENSION\=app
@@ -1842,12 +1884,12 @@ Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: i
 
 > Task :shared:checkSyntheticImportProjectIsCorrectlyIntegratedForEmbedAndSign SKIPPED
 > Task :shared:checkSyntheticImportProjectIsCorrectlyIntegratedForEmbedSwiftExport SKIPPED
-> Task :shared:generateSyntheticLinkageSwiftPMImportProjectForEmbedAndSignLinkage SKIPPED
 > Task :shared:kmpPartiallyResolvedDependenciesChecker
-> Task :shared:checkSandboxAndWriteProtection
 > Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :shared:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :shared:checkSandboxAndWriteProtection
+> Task :shared:generateSyntheticLinkageSwiftPMImportProjectForEmbedAndSignLinkage SKIPPED
 > Task :shared:checkIosArm64MainComposeLibrariesCompatibility
+> Task :shared:convertXmlValueResourcesForAppleMain NO-SOURCE
 > Task :shared:copyNonXmlValueResourcesForAppleMain NO-SOURCE
 > Task :shared:prepareComposeResourcesTaskForAppleMain NO-SOURCE
 > Task :shared:generateResourceAccessorsForAppleMain NO-SOURCE
@@ -1859,23 +1901,23 @@ Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: i
 > Task :shared:copyNonXmlValueResourcesForIosMain NO-SOURCE
 > Task :shared:prepareComposeResourcesTaskForIosMain NO-SOURCE
 > Task :shared:generateResourceAccessorsForIosMain NO-SOURCE
+> Task :shared:downloadKotlinNativeDistribution UP-TO-DATE
 > Task :shared:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :shared:cinteropDeviceCryptoIosArm64 UP-TO-DATE
+> Task :shared:convertXmlValueResourcesForSkikoMain NO-SOURCE
 > Task :shared:copyNonXmlValueResourcesForNativeMain NO-SOURCE
 > Task :shared:prepareComposeResourcesTaskForNativeMain NO-SOURCE
 > Task :shared:generateResourceAccessorsForNativeMain NO-SOURCE
-> Task :shared:convertXmlValueResourcesForSkikoMain NO-SOURCE
-> Task :shared:cinteropDeviceCryptoIosArm64 UP-TO-DATE
 > Task :shared:copyNonXmlValueResourcesForSkikoMain NO-SOURCE
-> Task :shared:downloadKotlinNativeDistribution UP-TO-DATE
-> Task :shared:prepareComposeResourcesTaskForSkikoMain NO-SOURCE
 > Task :shared:generateBuildConfig UP-TO-DATE
+> Task :shared:prepareComposeResourcesTaskForSkikoMain NO-SOURCE
 > Task :shared:generateResourceAccessorsForSkikoMain NO-SOURCE
 > Task :shared:generateComposeResClass UP-TO-DATE
-> Task :shared:createBuildSystemDirectory
 > Task :shared:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
-> Task :shared:symbolicLinkToAssembleReleaseAppleFrameworkForXcodeIosArm64
+> Task :shared:createBuildSystemDirectory
 > Task :shared:checkCanSyncComposeResourcesForIos
 > Task :shared:cinteropPlaybackObservationIosArm64 UP-TO-DATE
+> Task :shared:symbolicLinkToAssembleReleaseAppleFrameworkForXcodeIosArm64
 > Task :shared:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
 > Task :shared:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
 > Task :shared:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
@@ -1885,16 +1927,16 @@ Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: i
 > Task :shared:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
 > Task :shared:generateResourceAccessorsForCommonMain UP-TO-DATE
 > Task :shared:generateActualResourceCollectorsForIosArm64Main UP-TO-DATE
-> Task :shared:iosArm64ResolveResourcesFromDependencies
 > Task :shared:iosSimulatorArm64ResolveResourcesFromDependencies
+> Task :shared:iosArm64ResolveResourcesFromDependencies
 > Task :shared:assembleIosArm64MainResources
 > Task :shared:assembleIosSimulatorArm64MainResources
 > Task :shared:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
 > Task :shared:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
 > Task :shared:kspKotlinIosArm64 UP-TO-DATE
+> Task :shared:iosArm64AggregateResources
 > Task :shared:compileKotlinIosArm64 UP-TO-DATE
 > Task :shared:linkReleaseFrameworkIosArm64 UP-TO-DATE
-> Task :shared:iosArm64AggregateResources
 > Task :shared:iosSimulatorArm64AggregateResources
 > Task :shared:syncComposeResourcesForIos
 > Task :shared:assembleReleaseAppleFrameworkForXcodeIosArm64
@@ -1903,11 +1945,11 @@ Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: i
 
 [Incubating] Problems report is available at: file:///Users/runner/work/sushitrain/sushitrain/src/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 20s
+BUILD SUCCESSFUL in 13s
 31 actionable tasks: 17 executed, 14 up-to-date
 
 Publishing Build Scan to Develocity...
-https://gradle.com/s/igaue73by7cr2
+https://gradle.com/s/pyzyboev5rxv6
 
 Configuration cache entry stored.
 
@@ -1915,21 +1957,21 @@ Copy /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfaksh
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -bitcode-strip all -bitcode-strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip -resolve-src-symlinks -remove-static-executable /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/SourcePackages/artifacts/sentry-cocoa/Sentry/Sentry.xcframework/ios-arm64_arm64e/Sentry.framework /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks
 note: Injecting stub binary into codeless framework (in target 'iosApp' from project 'iosApp')
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null -target arm64-apple-ios100.0 -o /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.wWS1VmXy/Data.noindex/arm64-apple.o
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -dynamiclib -Xlinker -adhoc_codesign -target arm64-apple-ios100.0 -o /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.wWS1VmXy/Data.noindex/arm64-apple /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.wWS1VmXy/Data.noindex/arm64-apple.o
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create -output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks/Sentry.framework/Sentry /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.wWS1VmXy/Data.noindex/arm64-apple
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null -target arm64-apple-ios100.0 -o /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.yBzIx2iQ/Data.noindex/arm64-apple.o
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -dynamiclib -Xlinker -adhoc_codesign -target arm64-apple-ios100.0 -o /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.yBzIx2iQ/Data.noindex/arm64-apple /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.yBzIx2iQ/Data.noindex/arm64-apple.o
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create -output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks/Sentry.framework/Sentry /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/swbuild.tmp.yBzIx2iQ/Data.noindex/arm64-apple
 
 Preprocess /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/normal/arm64/Preprocessed-Info.plist /Users/runner/work/sushitrain/sushitrain/src/iosApp/Configuration/Info.plist (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -E -P -x c -Wno-trigraphs /Users/runner/work/sushitrain/sushitrain/src/iosApp/Configuration/Info.plist -F/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -target arm64-apple-ios15.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -include /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/MetrolistVersion.h -o /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/normal/arm64/Preprocessed-Info.plist
 
-MkDir /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/thinned (in target 'iosApp' from project 'iosApp')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/thinned
-
 MkDir /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/unthinned (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/thinned (in target 'iosApp' from project 'iosApp')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/thinned
 
 GenerateAssetSymbols /Users/runner/work/sushitrain/sushitrain/src/iosApp/Assets.xcassets (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
@@ -1950,54 +1992,54 @@ CompileAssetCatalogVariant thinned /Users/runner/Library/Developer/Xcode/Derived
 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/thinned/Assets.car
 
 
-SwiftDriver iosApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosApp' from project 'iosApp')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Metrolist -O @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftFileList -enable-upcoming-feature StrictConcurrency -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp-7b79493a8b7fc1f2fff3c51cd12ba024-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp -experimental-emit-module-separately -disable-cmo
-
 MergeInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Preprocessed-Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/normal/arm64/Preprocessed-Info.plist (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     builtin-mergeInfoPlist /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Preprocessed-Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/normal/arm64/Preprocessed-Info.plist
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules/Sentry-25I8SMA7SMBZ0WA107ODZH10.pcm
+SwiftDriver iosApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosApp' from project 'iosApp')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Metrolist -O @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftFileList -enable-upcoming-feature StrictConcurrency -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp-7b79493a8b7fc1f2fff3c51cd12ba024-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp -experimental-emit-module-separately -disable-cmo
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules/Shared-35XD3BABL0U38UHOETX3OCMEG.pcm
-/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:26868:16: warning: imported declaration 'SharedInnertubexAccountsListResponseAccount' could not be mapped to 'InnertubexAccountsListResponse.Account' [#ClangDeclarationImport]
-26866 | 
-26867 | __attribute__((objc_subclassing_restricted))
-26868 | __attribute__((swift_name("InnertubexAccountsListResponse.Account")))
+/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:27069:16: warning: imported declaration 'SharedInnertubexAccountsListResponseAccount' could not be mapped to 'InnertubexAccountsListResponse.Account' [#ClangDeclarationImport]
+27067 | 
+27068 | __attribute__((objc_subclassing_restricted))
+27069 | __attribute__((swift_name("InnertubexAccountsListResponse.Account")))
       |                |- warning: imported declaration 'SharedInnertubexAccountsListResponseAccount' could not be mapped to 'InnertubexAccountsListResponse.Account' [#ClangDeclarationImport]
       |                `- note: please report this issue to the owners of 'Shared'
-26869 | @interface SharedInnertubexAccountsListResponseAccount : SharedBase
-26870 | - (instancetype)initWithName:(NSString *)name byline:(NSString * _Nullable)byline channelHandle:(NSString * _Nullable)channelHandle thumbnailUrl:(NSString * _Nullable)thumbnailUrl isSelected:(BOOL)isSelected signinUrl:(NSString * _Nullable)signinUrl pageId:(NSString * _Nullable)pageId dataSyncId:(NSString * _Nullable)dataSyncId __attribute__((swift_name("init(name:byline:channelHandle:thumbnailUrl:isSelected:signinUrl:pageId:dataSyncId:)"))) __attribute__((objc_designated_initializer));
+27070 | @interface SharedInnertubexAccountsListResponseAccount : SharedBase
+27071 | - (instancetype)initWithName:(NSString *)name byline:(NSString * _Nullable)byline channelHandle:(NSString * _Nullable)channelHandle thumbnailUrl:(NSString * _Nullable)thumbnailUrl isSelected:(BOOL)isSelected signinUrl:(NSString * _Nullable)signinUrl pageId:(NSString * _Nullable)pageId dataSyncId:(NSString * _Nullable)dataSyncId __attribute__((swift_name("init(name:byline:channelHandle:thumbnailUrl:isSelected:signinUrl:pageId:dataSyncId:)"))) __attribute__((objc_designated_initializer));
 
-/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:43037:16: warning: imported declaration 'SharedInnertubexYouTubeUrlParserParsedUrl' could not be mapped to 'InnertubexYouTubeUrlParser.ParsedUrl' [#ClangDeclarationImport]
-43035 | @end
-43036 | 
-43037 | __attribute__((swift_name("InnertubexYouTubeUrlParser.ParsedUrl")))
+/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:43238:16: warning: imported declaration 'SharedInnertubexYouTubeUrlParserParsedUrl' could not be mapped to 'InnertubexYouTubeUrlParser.ParsedUrl' [#ClangDeclarationImport]
+43236 | @end
+43237 | 
+43238 | __attribute__((swift_name("InnertubexYouTubeUrlParser.ParsedUrl")))
       |                |- warning: imported declaration 'SharedInnertubexYouTubeUrlParserParsedUrl' could not be mapped to 'InnertubexYouTubeUrlParser.ParsedUrl' [#ClangDeclarationImport]
       |                `- note: please report this issue to the owners of 'Shared'
-43038 | @interface SharedInnertubexYouTubeUrlParserParsedUrl : SharedBase
-43039 | @property (readonly) NSString *id __attribute__((swift_name("id")));
+43239 | @interface SharedInnertubexYouTubeUrlParserParsedUrl : SharedBase
+43240 | @property (readonly) NSString *id __attribute__((swift_name("id")));
 
-/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:66294:16: warning: imported declaration 'SharedUi_graphicsPathSegmentType' could not be mapped to 'Ui_graphicsPathSegment.Type_' [#ClangDeclarationImport]
-66292 |  */
-66293 | __attribute__((objc_subclassing_restricted))
-66294 | __attribute__((swift_name("Ui_graphicsPathSegment.Type_")))
+/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:66495:16: warning: imported declaration 'SharedUi_graphicsPathSegmentType' could not be mapped to 'Ui_graphicsPathSegment.Type_' [#ClangDeclarationImport]
+66493 |  */
+66494 | __attribute__((objc_subclassing_restricted))
+66495 | __attribute__((swift_name("Ui_graphicsPathSegment.Type_")))
       |                |- warning: imported declaration 'SharedUi_graphicsPathSegmentType' could not be mapped to 'Ui_graphicsPathSegment.Type_' [#ClangDeclarationImport]
       |                `- note: please report this issue to the owners of 'Shared'
-66295 | @interface SharedUi_graphicsPathSegmentType : SharedKotlinEnum<SharedUi_graphicsPathSegmentType *>
-66296 | + (instancetype)alloc __attribute__((unavailable));
+66496 | @interface SharedUi_graphicsPathSegmentType : SharedKotlinEnum<SharedUi_graphicsPathSegmentType *>
+66497 | + (instancetype)alloc __attribute__((unavailable));
 
-/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:66966:16: warning: imported declaration 'SharedUi_textFontVariationSettings' could not be mapped to 'Ui_textFontVariation.Settings' [#ClangDeclarationImport]
-66964 | */
-66965 | __attribute__((objc_subclassing_restricted))
-66966 | __attribute__((swift_name("Ui_textFontVariation.Settings")))
+/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:67167:16: warning: imported declaration 'SharedUi_textFontVariationSettings' could not be mapped to 'Ui_textFontVariation.Settings' [#ClangDeclarationImport]
+67165 | */
+67166 | __attribute__((objc_subclassing_restricted))
+67167 | __attribute__((swift_name("Ui_textFontVariation.Settings")))
       |                |- warning: imported declaration 'SharedUi_textFontVariationSettings' could not be mapped to 'Ui_textFontVariation.Settings' [#ClangDeclarationImport]
       |                `- note: please report this issue to the owners of 'Shared'
-66967 | @interface SharedUi_textFontVariationSettings : SharedBase
-66968 | 
+67168 | @interface SharedUi_textFontVariationSettings : SharedBase
+67169 | 
 
 [#ClangDeclarationImport]: <https://docs.swift.org/compiler/documentation/diagnostics/clang-declaration-import>
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules/Sentry-25I8SMA7SMBZ0WA107ODZH10.pcm
 
 SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules/Sentry-3TMD0HZDV1883.swiftmodule
 
@@ -2056,71 +2098,71 @@ SwiftCompile normal arm64 Compiling\ iosApp.swift,\ IosCastNetwork.swift,\ IosRe
 SwiftCompile normal arm64 /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:109:13: warning: capture of 'done' with non-Sendable type 'any YtJoinDone' in a '@Sendable' closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:117:13: warning: capture of 'done' with non-Sendable type 'any YtJoinDone' in a '@Sendable' closure
             done.finished(problem: export.status == .completed ? nil : (export.error?.localizedDescription ?? "the join failed"))
             ^
-/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:24755:11: note: protocol 'YtJoinDone' does not conform to the 'Sendable' protocol
+/Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5/Shared.framework/Headers/Shared.h:24861:11: note: protocol 'YtJoinDone' does not conform to the 'Sendable' protocol
 @protocol SharedYtJoinDone
           ^
 /Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:12:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'Shared'
 import Shared
 ^
 @preconcurrency 
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:109:36: warning: capture of 'export' with non-Sendable type 'AVAssetExportSession' in a '@Sendable' closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:117:36: warning: capture of 'export' with non-Sendable type 'AVAssetExportSession' in a '@Sendable' closure
             done.finished(problem: export.status == .completed ? nil : (export.error?.localizedDescription ?? "the join failed"))
                                    ^
 /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVAssetExportSession.h:159:12: note: class 'AVAssetExportSession' does not conform to the 'Sendable' protocol
 @interface AVAssetExportSession : NSObject
            ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:173:13: warning: capture of 'complete' with non-Sendable type '(Bool) -> Void' in a '@Sendable' closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:181:13: warning: capture of 'complete' with non-Sendable type '(Bool) -> Void' in a '@Sendable' closure
             complete(succeeded.boolValue)
             ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:173:13: note: a function type must be marked '@Sendable' to conform to 'Sendable'
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:181:13: note: a function type must be marked '@Sendable' to conform to 'Sendable'
             complete(succeeded.boolValue)
             ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:309:5: warning: setter for 'data' is deprecated: Use setData(value:key:) instead; the data property setter will become read-only in a future release.
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:317:5: warning: setter for 'data' is deprecated: Use setData(value:key:) instead; the data property setter will become read-only in a future release.
     breadcrumb.data = breadcrumb.data?
     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:423:29: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<UIImage?>' in a '@Sendable' closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:431:29: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<UIImage?>' in a '@Sendable' closure
                             finish.call(valid)
                             ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:552:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:560:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
 private final class OnceCompletion<Value> {
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:455:25: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<URL?>' in a '@Sendable' closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:463:25: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<URL?>' in a '@Sendable' closure
                         finish.call(nil)
                         ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:552:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:560:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
 private final class OnceCompletion<Value> {
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:461:25: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<URL?>' in an isolated closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:469:25: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<URL?>' in an isolated closure
                         finish.call(valid ? fileURL : nil)
                         ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:552:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:560:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
 private final class OnceCompletion<Value> {
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:514:17: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<UIImage?>' in a '@Sendable' closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:522:17: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<UIImage?>' in a '@Sendable' closure
                 finish.call(nil)
                 ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:552:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:560:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
 private final class OnceCompletion<Value> {
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:524:21: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<UIImage?>' in an isolated closure
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:532:21: warning: capture of 'finish' with non-Sendable type 'OnceCompletion<UIImage?>' in an isolated closure
                     finish.call(Self.normalizedPreviewImage(image, targetAspectRatio: targetAspectRatio))
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:552:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:560:21: note: generic class 'OnceCompletion' does not conform to the 'Sendable' protocol
 private final class OnceCompletion<Value> {
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:459:21: warning: passing closure as a 'sending' parameter risks causing data races between code in the current task and concurrent execution of the closure; this is an error in the Swift 6 language mode
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:467:21: warning: passing closure as a 'sending' parameter risks causing data races between code in the current task and concurrent execution of the closure; this is an error in the Swift 6 language mode
                     Task {
                     ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:461:32: note: closure captures 'finish' which is accessible to code in the current task
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:469:32: note: closure captures 'finish' which is accessible to code in the current task
                         finish.call(valid ? fileURL : nil)
                                ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:518:13: warning: passing closure as a 'sending' parameter risks causing data races between code in the current task and concurrent execution of the closure; this is an error in the Swift 6 language mode
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:526:13: warning: passing closure as a 'sending' parameter risks causing data races between code in the current task and concurrent execution of the closure; this is an error in the Swift 6 language mode
             Task {
             ^
-/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:524:28: note: closure captures 'finish' which is accessible to code in the current task
+/Users/runner/work/sushitrain/sushitrain/src/iosApp/iosApp.swift:532:28: note: closure captures 'finish' which is accessible to code in the current task
                     finish.call(Self.normalizedPreviewImage(image, targetAspectRatio: targetAspectRatio))
                            ^
 
@@ -2165,24 +2207,6 @@ SwiftCompile normal arm64 /Users/runner/work/sushitrain/sushitrain/src/iosApp/Ca
 SwiftCompile normal arm64 /Users/runner/work/sushitrain/sushitrain/src/iosApp/Recognition/IosRecognitionManager.swift (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     
-
-SwiftCompile normal arm64 Compiling\ PlaybackControlIntent.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/sushitrain/sushitrain/src/iosApp/MetrolistWidget/PlaybackControlIntent.swift /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'iosApp' from project 'iosApp')
-
-SwiftCompile normal arm64 /Users/runner/work/sushitrain/sushitrain/src/iosApp/MetrolistWidget/PlaybackControlIntent.swift (in target 'iosApp' from project 'iosApp')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    
-
-SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'iosApp' from project 'iosApp')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    
-
-SwiftDriverJobDiscovery normal arm64 Emitting module for Metrolist (in target 'iosApp' from project 'iosApp')
-
-SwiftDriver\ Compilation\ Requirements iosApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosApp' from project 'iosApp')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Metrolist -O @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftFileList -enable-upcoming-feature StrictConcurrency -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp-7b79493a8b7fc1f2fff3c51cd12ba024-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp -experimental-emit-module-separately -disable-cmo
-
-SwiftDriverJobDiscovery normal arm64 Compiling PlaybackControlIntent.swift, GeneratedAssetSymbols.swift (in target 'iosApp' from project 'iosApp')
 
 SwiftCompile normal arm64 Compiling\ RecognizeMusicIntent.swift,\ MetrolistShortcuts.swift /Users/runner/work/sushitrain/sushitrain/src/iosApp/Recognition/RecognizeMusicIntent.swift /Users/runner/work/sushitrain/sushitrain/src/iosApp/Recognition/MetrolistShortcuts.swift (in target 'iosApp' from project 'iosApp')
 
@@ -2239,11 +2263,29 @@ SwiftCompile normal arm64 /Users/runner/work/sushitrain/sushitrain/src/iosApp/Re
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     
 
+SwiftDriverJobDiscovery normal arm64 Emitting module for Metrolist (in target 'iosApp' from project 'iosApp')
+
+SwiftDriver\ Compilation\ Requirements iosApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'iosApp' from project 'iosApp')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Metrolist -O @/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftFileList -enable-upcoming-feature StrictConcurrency -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -F /Users/runner/work/sushitrain/sushitrain/src/shared/build/xcode-frameworks/Release/iphoneos26.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/iosApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp-7b79493a8b7fc1f2fff3c51cd12ba024-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist-Swift.h -working-directory /Users/runner/work/sushitrain/sushitrain/src/iosApp -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling RecognizeMusicIntent.swift, MetrolistShortcuts.swift (in target 'iosApp' from project 'iosApp')
+
+SwiftCompile normal arm64 Compiling\ PlaybackControlIntent.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/sushitrain/sushitrain/src/iosApp/MetrolistWidget/PlaybackControlIntent.swift /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'iosApp' from project 'iosApp')
+
+SwiftCompile normal arm64 /Users/runner/work/sushitrain/sushitrain/src/iosApp/MetrolistWidget/PlaybackControlIntent.swift (in target 'iosApp' from project 'iosApp')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
+    
+
+SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'iosApp' from project 'iosApp')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
+    
+
 SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/Metrolist-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist-Swift.h (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/DerivedSources/Metrolist-Swift.h
 
-SwiftDriverJobDiscovery normal arm64 Compiling RecognizeMusicIntent.swift, MetrolistShortcuts.swift (in target 'iosApp' from project 'iosApp')
+SwiftDriverJobDiscovery normal arm64 Compiling PlaybackControlIntent.swift, GeneratedAssetSymbols.swift (in target 'iosApp' from project 'iosApp')
 
 Copy /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/Release-iphoneos/Metrolist.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.swiftmodule (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
@@ -2260,9 +2302,9 @@ Copy /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfaksh
 LinkAssetCatalog /Users/runner/work/sushitrain/sushitrain/src/iosApp/Assets.xcassets (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     builtin-linkAssetCatalog --thinned /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app --plist-output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_generated_info.plist
-note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/AppIcon76x76@2x~ipad.png (in target 'iosApp' from project 'iosApp')
 note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/AppIcon60x60@2x.png (in target 'iosApp' from project 'iosApp')
 note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Assets.car (in target 'iosApp' from project 'iosApp')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/AppIcon76x76@2x~ipad.png (in target 'iosApp' from project 'iosApp')
 
 SwiftDriverJobDiscovery normal arm64 Compiling iosApp.swift, IosCastNetwork.swift, IosRecognitionManager.swift (in target 'iosApp' from project 'iosApp')
 
@@ -2282,17 +2324,17 @@ ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bg
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     builtin-infoPlistUtility /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Preprocessed-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks/Sentry.framework -scanforprivacyfile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/PlugIns/MetrolistWidget.appex -requiredArchitecture arm64 -o /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Info.plist
 
-ExtractAppIntentsMetadata (in target 'iosApp' from project 'iosApp')
-    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain --module-name Metrolist --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.metrolist.MetrolistApp --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metrolist --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-26 15:48:06.814 appintentsmetadataprocessor[63237:153577] Starting appintentsmetadataprocessor export
-2026-12-26 15:48:06.985 appintentsmetadataprocessor[63237:153577] Writing Metadata.appintents
-2026-12-26 15:48:06.985 appintentsmetadataprocessor[63237:153577] Metadata root: /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metadata.appintents
-
 CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metrolist --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.nSolnG/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks --unsigned-destination /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/SwiftSupport --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metrolist --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Frameworks --unsigned-destination /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/BuildProductsPath/SwiftSupport --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
 Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'iosApp' from project 'iosApp')
+    cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.2ekbKf/Metal.xctoolchain --module-name Metrolist --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.metrolist.MetrolistApp --output /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metrolist --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Objects-normal/arm64/Metrolist.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-29 20:31:23.592 appintentsmetadataprocessor[39460:100149] Starting appintentsmetadataprocessor export
+2026-12-29 20:31:23.721 appintentsmetadataprocessor[39460:100149] Writing Metadata.appintents
+2026-12-29 20:31:23.721 appintentsmetadataprocessor[39460:100149] Metadata root: /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metadata.appintents
 
 ValidateEmbeddedBinary /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/PlugIns/MetrolistWidget.appex (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
@@ -2305,12 +2347,12 @@ GenerateDSYMFile /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwn
 AppIntentsSSUTraining (in target 'iosApp' from project 'iosApp')
     cd /Users/runner/work/sushitrain/sushitrain/src/iosApp
     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/ssu --bundle-id com.metrolist.MetrolistApp --product-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metadata.appintents --deployment-postprocessing --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/Metrolist.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Info.plist --archive-ssu-assets
-2026-12-26 15:48:07.981 appintentsnltrainingprocessor[63258:153630] Parsing options for appintentsnltrainingprocessor
-2026-12-26 15:48:07.984 appintentsnltrainingprocessor[63258:153630] Starting AppIntents SSU YAML Generation
-2026-12-26 15:48:08.039 appintentsnltrainingprocessor[63258:153630] Training 'Recognize music in ${+applicationName}|Identify song in ${+applicationName}|Shazam in ${+applicationName}' for en
-2026-12-26 15:48:08.039 appintentsnltrainingprocessor[63258:153630] Training Negative Phrases '' for en
-2026-12-26 15:48:08.039 appintentsnltrainingprocessor[63258:153630] Application name 'Metrolist' for en
-2026-12-26 15:48:08.080 appintentsnltrainingprocessor[63258:153630] Generated AppIntents SSU YAML files in file:///Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/ssu/
+2026-12-29 20:31:24.206 appintentsnltrainingprocessor[39470:100170] Parsing options for appintentsnltrainingprocessor
+2026-12-29 20:31:24.207 appintentsnltrainingprocessor[39470:100170] Starting AppIntents SSU YAML Generation
+2026-12-29 20:31:24.231 appintentsnltrainingprocessor[39470:100170] Training 'Recognize music in ${+applicationName}|Identify song in ${+applicationName}|Shazam in ${+applicationName}' for en
+2026-12-29 20:31:24.232 appintentsnltrainingprocessor[39470:100170] Training Negative Phrases '' for en
+2026-12-29 20:31:24.232 appintentsnltrainingprocessor[39470:100170] Application name 'Metrolist' for en
+2026-12-29 20:31:24.254 appintentsnltrainingprocessor[39470:100170] Generated AppIntents SSU YAML files in file:///Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/IntermediateBuildFilesPath/iosApp.build/Release-iphoneos/iosApp.build/ssu/
 Archiving all locales.
 [------------------------------------------------------------] 0% archiving en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived en[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 1 locales/Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metadata.appintents/nlu
 /Users/runner/Library/Developer/Xcode/DerivedData/iosApp-bgxmwnzvmowryfakshzksikzuzxi/Build/Intermediates.noindex/ArchiveIntermediates/iosApp/InstallationBuildProductsLocation/Applications/Metrolist.app/Metadata.appintents/nlu/b44be76578a330eac0b49d2df10cd6a0.version
@@ -2351,130 +2393,130 @@ No errors detected in compressed data of /Users/runner/work/sushitrain/sushitrai
 IPA package created: /Users/runner/work/sushitrain/sushitrain/src/dist/Metrolist.ipa
 You can install this IPA using AltStore, SideStore, TrollStore, or Sideloadly.
 + set +x
-=== build step 2 finished (15:48:33Z) ===
-/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  885M    0%   /
+=== build step 2 finished (20:31:47Z) ===
+/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  882M    0%   /
 === memory samples (last 120 lines of mem.log) ===
-total = 1024.00M  used = 572.00M  free = 452.00M  (encrypted)
-Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3746.
-Pages active:                                  75320.
-Pages inactive:                                75052.
-50450 859968 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3769 739184 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
- 3717  18288 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:42:48Z
-total = 1024.00M  used = 620.38M  free = 403.62M  (encrypted)
+20:25:26Z
+total = 1024.00M  used = 543.56M  free = 480.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3516.
-Pages active:                                  73750.
-Pages inactive:                                73316.
- 3769 997136 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
-50450 513536 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3717  18320 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     3797.
+Pages active:                                  80133.
+Pages inactive:                                76810.
+ 3425 1564368 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+ 3396  18160 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:43:18Z
-total = 2048.00M  used = 998.81M  free = 1049.19M  (encrypted)
+20:25:56Z
+total = 1024.00M  used = 535.56M  free = 488.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3743.
-Pages active:                                  73194.
-Pages inactive:                                72969.
-50450 833136 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3769 531072 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
- 3717  19184 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     3809.
+Pages active:                                  80981.
+Pages inactive:                                78695.
+ 3425 1518128 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+ 3396  18112 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:43:49Z
-total = 2048.00M  used = 1272.94M  free = 775.06M  (encrypted)
+20:26:27Z
+total = 1024.00M  used = 535.56M  free = 488.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3715.
-Pages active:                                  73613.
-Pages inactive:                                73141.
- 3769 808416 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
-50450 714448 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3717  18544 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     2745.
+Pages active:                                  79309.
+Pages inactive:                                78866.
+ 3425 1659120 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+ 3396  17568 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:44:19Z
-total = 2048.00M  used = 1480.69M  free = 567.31M  (encrypted)
+20:26:57Z
+total = 1024.00M  used = 527.56M  free = 496.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3923.
-Pages active:                                  73631.
-Pages inactive:                                73268.
- 3769 952176 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
-50450 522544 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3717  18384 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     3512.
+Pages active:                                  89946.
+Pages inactive:                                89496.
+ 3425 1949376 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+ 3396  17648 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:44:49Z
-total = 2048.00M  used = 1739.12M  free = 308.88M  (encrypted)
+20:27:27Z
+total = 1024.00M  used = 527.56M  free = 496.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3640.
-Pages active:                                  73536.
-Pages inactive:                                73106.
- 3769 1043744 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
-50450 484752 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3717  18400 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     3670.
+Pages active:                                  76743.
+Pages inactive:                                76264.
+30946 1184480 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 
+ 3425 394272 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+ 3396  17712 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:45:19Z
-total = 2048.00M  used = 1675.12M  free = 372.88M  (encrypted)
+20:27:57Z
+total = 2048.00M  used = 869.56M  free = 1178.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3958.
-Pages active:                                  93875.
-Pages inactive:                                93193.
-50450 1256752 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 
- 3769 899104 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
- 3717  18432 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     3820.
+Pages active:                                  74793.
+Pages inactive:                                73808.
+30946 827632 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
+ 3425 670944 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+ 3396  18576 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:45:50Z
-total = 2048.00M  used = 1579.12M  free = 468.88M  (encrypted)
+20:28:27Z
+total = 2048.00M  used = 1190.19M  free = 857.81M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3392.
-Pages active:                                 117603.
-Pages inactive:                               117099.
- 3769 1929504 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
-50450 978896 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
- 3717  18496 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     4308.
+Pages active:                                  74498.
+Pages inactive:                                73959.
+ 3425 789504 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+30946 699360 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
+ 3396  17728 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:46:20Z
-total = 2048.00M  used = 1274.88M  free = 773.12M  (encrypted)
+20:28:58Z
+total = 2048.00M  used = 1535.56M  free = 512.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     4097.
-Pages active:                                 127814.
-Pages inactive:                               121325.
- 3769 2367120 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+Pages free:                                     3719.
+Pages active:                                  74374.
+Pages inactive:                                73966.
+ 3425 840464 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+30946 663936 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
+ 3396  18528 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:46:50Z
-total = 2048.00M  used = 1170.88M  free = 877.12M  (encrypted)
+20:29:28Z
+total = 3072.00M  used = 1861.88M  free = 1210.12M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     4044.
-Pages active:                                 120227.
-Pages inactive:                               114967.
- 3769 1372048 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+Pages free:                                     3613.
+Pages active:                                  74632.
+Pages inactive:                                73086.
+30946 896016 /Users/runner/.konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/clang++ -cc1 -emit-obj -disable-llvm-passes -x ir -triple arm64-apple-ios15.0 -O3 /
+ 3425 629744 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+ 3396  17616 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:47:21Z
-total = 2048.00M  used = 1010.88M  free = 1037.12M  (encrypted)
+20:29:58Z
+total = 3072.00M  used = 1632.56M  free = 1439.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     3901.
-Pages active:                                 121038.
-Pages inactive:                               115154.
- 3769 1456336 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
-61046 114912 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
+Pages free:                                     3826.
+Pages active:                                 151414.
+Pages inactive:                               147825.
+ 3425 3581552 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
+ 3396  30800 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:
 
-15:47:51Z
-total = 2048.00M  used = 994.88M  free = 1053.12M  (encrypted)
+20:30:28Z
+total = 3072.00M  used = 1448.38M  free = 1623.62M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                     4478.
-Pages active:                                 104640.
-Pages inactive:                                99655.
- 3769 827888 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+Pages free:                                     4212.
+Pages active:                                 134996.
+Pages inactive:                               129388.
+ 3425 1738800 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
 
-15:48:22Z
-total = 2048.00M  used = 986.88M  free = 1061.12M  (encrypted)
+20:30:59Z
+total = 2048.00M  used = 1212.56M  free = 835.44M  (encrypted)
 Mach Virtual Memory Statistics: (page size of 16384 bytes)
-Pages free:                                    39045.
-Pages active:                                  80424.
-Pages inactive:                                66730.
- 3769  98544 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+Pages free:                                     6594.
+Pages active:                                 128380.
+Pages inactive:                               117275.
+ 3425 1469536 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --a
 
-=== collect (15:48:34Z) ===
+20:31:29Z
+total = 2048.00M  used = 1196.56M  free = 851.44M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4181.
+Pages active:                                 101544.
+Pages inactive:                                97497.
+ 3425  99104 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/aarch64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --ad
+
+=== collect (20:31:47Z) ===
 No errors detected in compressed data of src/dist/Metrolist.ipa.
 app folder in the IPA: Payload/Metrolist.app
 {
@@ -2598,9 +2640,9 @@ app folder in the IPA: Payload/Metrolist.app
       "CFBundleIconName" => "AppIcon"
     }
 bundle id in the app: com.metrolist.MetrolistApp (must be com.metrolist.MetrolistApp)
-IPA: Metrolist.ipa 44182025 bytes sha256 62663a24c98e447af9fa66f7f0d67c5d7989ab8f41bce8542158d4916f92456f
+IPA: Metrolist.ipa 44408656 bytes sha256 6ab830e8c08fc97485ee0e15204bb8eb6f130e5aa27dc5a63dd448e162c7c997
 Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
-/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  884M    0%   /
-=== job end (15:48:35Z), status success ===
+/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  881M    0%   /
+=== job end (20:31:49Z), status success ===
 Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
-/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  884M    0%   /
+/dev/disk2s1s1   320Gi    12Gi    84Gi    13%    459k  881M    0%   /
