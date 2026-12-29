@@ -1,13 +1,13 @@
-run 172: SUCCESS - 3f02f3d - 2026-12-29T17:53:16Z
+run 173: FAILURE - 4f360b2 - 2026-12-29T18:09:04Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52577759196 (attempt 1)
-Commit:   3f02f3d90d7d2573751784bb9a25ac0ed0958a9c
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52579638745 (attempt 1)
+Commit:   4f360b276579feec990191699f0986479f955e8d
+App:      ytfork-m15
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-172.log (887 lines, start and end only: it was too long)
+Log:      ytfork-m15-run-173.log (1 lines)
 
-No error lines found in the build output.
+No error lines found in the build output. (Look at the end of the log.)
