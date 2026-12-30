@@ -1,21 +1,19 @@
-run 219: SUCCESS - 40b20ae - 2026-12-30T21:35:14Z
+run 220: FAILURE - 147135d - 2026-12-30T21:49:10Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52842358346 (attempt 1)
-Commit:   40b20ae2b3381b2bec9fe49846ac279093a4ef91
-App:      ytfork-m26
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52846504475 (attempt 1)
+Commit:   147135d26491f1b7fa4245606ba5e76dc2e53736
+App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
-Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success xcode_cache_restore=success b1=success b2=success collect=success
-Release:  https://github.com/zJqson/sushitrain/releases/download/ytfork-m26-219/Metrolist.ipa
-IPA:      90c560cec39ed5b787b7ad2e7bf86e6083074af683ecfa7bf79eb4cbbc6733c6  Metrolist.ipa
-Log:      ytfork-m26-run-219.log (2732 lines)
+Status:   FAILURE
+Steps:    (none)
+Release:  (none)
+IPA:      (none)
+Log:      ytfork-ui-check-run-220.log (295 lines)
 
-First 8 error lines of the build output (number = line in ytfork-m26-run-219.log):
-   254: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/settings/SeasonalAppIcon.kt:23:35 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
-   255: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:131:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
-   267: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtMyPicSheet.kt:257:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   280: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1732:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
-   282: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:2377:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
-   283: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:169:17 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   284: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:207:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   291: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:237:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
+First 6 error lines of the build output (number = line in ytfork-ui-check-run-220.log):
+   260: > Task :shared:compileKotlinDesktop FAILED
+   264: FAILURE: Build failed with an exception.
+   266: * What went wrong:
+   267: Execution failed for task ':shared:compileKotlinDesktop' (registered in build file 'shared/build.gradle.kts').
+   285: grep: shared/build/test-results/desktopTest/*ytsite*.xml: No such file or directory
+   295: base64: 'shared/build/ytshots/*.jpg': No such file or directory
