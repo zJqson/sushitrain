@@ -1,17 +1,18 @@
-run 195: FAILURE at step 'b1' - e359d76 - 2026-12-30T00:56:34Z
+run 194: SUCCESS - e378529 - 2026-12-30T01:20:03Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52649359884 (attempt 1)
-Commit:   e359d7623acdd9f2cf6b9c6a59e89f947b5a617a
-App:      ytfork-m26-intel
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52648943455 (attempt 1)
+Commit:   e3785296d8e43bf94588bb3ade0ff636531f49c2
+App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   FAILURE
-Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success b1=failure b2=skipped collect=skipped
-Release:  (none)
-IPA:      (none)
-Log:      ytfork-m26-intel-run-195.log (338 lines)
+Status:   SUCCESS
+Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success xcode_cache_restore=success b1=success b2=success collect=success
+Release:  https://github.com/zJqson/sushitrain/releases/download/ytfork-m26-194/Metrolist.ipa
+IPA:      6691979df218d3e8882a7253ba2ee4bb10318ca83a7b246ce6a3752868c71e49  Metrolist.ipa
+Log:      ytfork-m26-run-194.log (2661 lines)
 
-First 4 error lines of the build output (number = line in ytfork-m26-intel-run-195.log):
-   226: Problem found: The host platform is not supported by Kotlin/Native (id: native-host-not-supported-error, in kotlin > kgp:misconfiguration)
-   243: FAILURE: Build failed with an exception.
-   245: * What went wrong:
-   205: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+First 5 error lines of the build output (number = line in ytfork-m26-run-194.log):
+   230: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/settings/SeasonalAppIcon.kt:23:35 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
+   231: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:131:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
+   255: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1699:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
+   257: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:2344:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
+   264: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:237:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
