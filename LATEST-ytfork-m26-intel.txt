@@ -1,0 +1,17 @@
+run 195: FAILURE at step 'b1' - e359d76 - 2026-12-30T00:56:34Z
+
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52649359884 (attempt 1)
+Commit:   e359d7623acdd9f2cf6b9c6a59e89f947b5a617a
+App:      ytfork-m26-intel
+Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
+Status:   FAILURE
+Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success b1=failure b2=skipped collect=skipped
+Release:  (none)
+IPA:      (none)
+Log:      ytfork-m26-intel-run-195.log (338 lines)
+
+First 4 error lines of the build output (number = line in ytfork-m26-intel-run-195.log):
+   226: Problem found: The host platform is not supported by Kotlin/Native (id: native-host-not-supported-error, in kotlin > kgp:misconfiguration)
+   243: FAILURE: Build failed with an exception.
+   245: * What went wrong:
+   205: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:

@@ -1,0 +1,338 @@
+build log of run 195 (attempt 1), request commit e359d7623acdd9f2cf6b9c6a59e89f947b5a617a
+started 2026-12-30T00:51:18Z
+source: MetrolistGroup/Metrolist at f9a1cfe53090a4d98e08f925bf8142891193966d
+source HEAD: f9a1cfe53090a4d98e08f925bf8142891193966d
+ c65557e90e90c23e62101e69bbdc98af9f6c7ce5 metroproto (heads/master)
+ a8b2545eec71e0f53ecead2d583e7b6baa42684d opusDecoder/src/main/jni/libopus (a8b2545)
+=== fork changes (00:51:19Z) ===
+patch host/patches/0001-youtube-screens.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
+patch host/patches/0002-screen-test.patch
+Checking patch shared/build.gradle.kts...
+Applied patch shared/build.gradle.kts cleanly.
+patch host/patches/0003-build-with-xcode26.patch
+Checking patch iosApp/iosApp.swift...
+Applied patch iosApp/iosApp.swift cleanly.
+patch host/patches/0004-colour-copy.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+patch host/patches/0005-video-rotation-and-joiner.patch
+Checking patch iosApp/iosApp.swift...
+Applied patch iosApp/iosApp.swift cleanly.
+patch host/patches/0006-play-saved-videos.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+patch host/patches/0007-picture-follows-sound.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+patch host/patches/0008-faster-seek.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Hunk #1 succeeded at 131 (offset 1 line).
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+patch host/patches/0009-faster-startup-video.patch
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+patch host/patches/0010-perf-fixes.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt...
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt...
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Checking patch shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt cleanly.
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt cleanly.
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+Applied patch shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt cleanly.
+patch host/patches/0011-path-yt-fix.patch
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/DefaultStreamResolver.kt...
+Checking patch shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/StreamResolver.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt...
+Checking patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt...
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/DefaultStreamResolver.kt cleanly.
+Applied patch shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/StreamResolver.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt cleanly.
+Applied patch shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt cleanly.
+./shared/src/commonMain/composeResources/drawable/jtube_icon.png
+./shared/src/commonMain/composeResources/files/Roboto-OFL.txt
+./shared/src/commonMain/composeResources/font/roboto_bold.ttf
+./shared/src/commonMain/composeResources/font/roboto_condensed_bold.ttf
+./shared/src/commonMain/composeResources/font/roboto_medium.ttf
+./shared/src/commonMain/composeResources/font/roboto_regular.ttf
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtColour.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtDownloads.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtIcons.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtInbox.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtLook.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtModels.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtPages.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtParser.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtPcDownload.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtRepository.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaves.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSaveUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtSheets.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtState.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtUi.kt
+./shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtWatchScreen.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtColourTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtExtraTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtLocalFilesTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtParserTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtPcDownloadTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtSavesTest.kt
+./shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/YtShellUiTest.kt
+./shared/src/desktopTest/resources/ytsite/channel_videos.json
+./shared/src/desktopTest/resources/ytsite/comments.json
+./shared/src/desktopTest/resources/ytsite/home_signedout.json
+./shared/src/desktopTest/resources/ytsite/next.json
+./shared/src/desktopTest/resources/ytsite/search.json
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtColour.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.ios.kt
+./shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtSaves.ios.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtColour.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtLocalFiles.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtOrientation.jvm.kt
+./shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/YtSaves.jvm.kt
+ M iosApp/iosApp.swift
+ M shared/build.gradle.kts
+ M shared/src/commonMain/kotlin/com/metrolist/shared/ui/mobile/MobileApp.kt
+ M shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkSizingInterceptor.kt
+ M shared/src/commonMain/kotlin/com/metrolist/shared/utils/ArtworkUrl.kt
+ M shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/DefaultStreamResolver.kt
+ M shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/StreamResolver.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosMusicVideoSurfacePlayer.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/IosPlaybackController.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/playback/MusicPlayer.kt
+ M shared/src/iosMain/kotlin/com/metrolist/shared/ui/mobile/MobileMusicVideoSurface.ios.kt
+ M shared/src/skikoMain/kotlin/com/metrolist/shared/ui/utils/FilteredSkiaImageDecoder.kt
+?? shared/src/commonMain/composeResources/drawable/jtube_icon.png
+?? shared/src/commonMain/composeResources/files/Roboto-OFL.txt
+?? shared/src/commonMain/composeResources/font/
+?? shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/desktopTest/resources/ytsite/
+?? shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/
+?? shared/src/jvmSharedMain/kotlin/com/metrolist/shared/ytsite/
+=== toolchain (00:51:19Z) ===
+Xcode 26.6
+Build version 17F113
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+cpus: 4, memory bytes: 15032385536
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   132Gi     9%    459k  1.4G    0%   /
+Python 3.14.7
+git version 2.55.0
+/Applications/Xcode_26.0.1.app
+/Applications/Xcode_26.0.app
+/Applications/Xcode_26.1.1.app
+/Applications/Xcode_26.1.app
+/Applications/Xcode_26.2.0.app
+/Applications/Xcode_26.2.app
+/Applications/Xcode_26.3.0.app
+/Applications/Xcode_26.3.app
+/Applications/Xcode_26.4.1.app
+/Applications/Xcode_26.4.app
+/Applications/Xcode_26.5.0.app
+/Applications/Xcode_26.5.app
+/Applications/Xcode_26.6.0.app
+/Applications/Xcode_26.6.app
+/Applications/Xcode.app
+=== iOS device SDK (00:51:20Z) ===
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk
+device SDK present
+=== build step 1 of 2 (00:51:35Z) ===
++ CONFIGURATION=Release
++ ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache --no-scan --console=plain
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :desktopApp
+w: ⚠️ Usage of Internal Kotlin Gradle Plugin Properties Detected
+ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+kotlin.internal.native.enableReleaseBinaryCache
+
+Internal properties are not recommended for production use.
+Stability and future compatibility of the build is not guaranteed.
+Solution: Please consider using the public API instead of internal properties.
+
+Problem found: Usage of Internal Kotlin Gradle Plugin Properties Detected (id: internal-kotlin-gradle-plugin-properties-used, in kotlin > kgp:misconfiguration)
+  Usage of Internal Kotlin Gradle Plugin Properties Detected
+    ATTENTION! This build uses the following Kotlin Gradle Plugin properties:
+
+    kotlin.internal.native.enableReleaseBinaryCache
+
+    Internal properties are not recommended for production use.
+    Stability and future compatibility of the build is not guaranteed.
+    Possible solution: Please consider using the public API instead of internal properties.
+w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/build.gradle.kts:524:48: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
+implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
+implementation("org.jetbrains.compose.material:material:<composeVersion>")
+Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
+
+> Configure project :shared
+w: ⚠️ The host platform is not supported by Kotlin/Native
+The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
+
+Compilation of Kotlin/Native targets is only possible on the following host platforms:
+* Linux (x86_64)
+* Windows (x86_64)
+* macOS (arm64)
+
+Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
+Solutions:
+ * Run your build on one of the supported host platforms (listed above).
+ * If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
+See https://kotlinlang.org/docs/native-target-support.html for more details.
+
+Problem found: The host platform is not supported by Kotlin/Native (id: native-host-not-supported-error, in kotlin > kgp:misconfiguration)
+  The host platform is not supported by Kotlin/Native
+    The Kotlin/Native compiler does not support your current host platform: macos-x86_64.
+
+    Compilation of Kotlin/Native targets is only possible on the following host platforms:
+    * Linux (x86_64)
+    * Windows (x86_64)
+    * macOS (arm64)
+
+    Your platform is not on this list, so the Kotlin/Native compiler cannot be executed.
+    For more information, please refer to https://kotlinlang.org/docs/native-target-support.html.
+    Possible solutions:
+      1. Run your build on one of the supported host platforms (listed above).
+      2. If using a CI/CD service, configure your build pipeline to use a supported runner (e.g., a Linux x86_64 agent).
+
+[Incubating] Problems report is available at: file:///Users/runner/work/sushitrain/sushitrain/src/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Could not determine the dependencies of task ':shared:compileKotlinIosArm64'.
+> Could not create task ':shared:kspKotlinIosArm64'.
+   > Unknown host target: osx x86_64
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 4m 8s
+=== memory samples (last 120 lines of mem.log) ===
+00:51:35Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   731841.
+Pages active:                                 796592.
+Pages inactive:                               783853.
+
+00:52:06Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   630826.
+Pages active:                                 890746.
+Pages inactive:                               784552.
+ 3235 200512 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-op
+ 2986 136816 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:52:37Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   502181.
+Pages active:                                1021270.
+Pages inactive:                               795325.
+ 3235 721696 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-op
+ 2986 137040 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:53:08Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   411575.
+Pages active:                                1081190.
+Pages inactive:                               818693.
+ 3235 912608 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-op
+ 2986 136492 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:53:38Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                   258531.
+Pages active:                                1229268.
+Pages inactive:                               831849.
+ 3235 1480944 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2986 136492 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:54:09Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                     4058.
+Pages active:                                1489577.
+Pages inactive:                               945067.
+ 3235 2428284 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2986 136776 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:54:41Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                     5494.
+Pages active:                                1649174.
+Pages inactive:                               998979.
+ 3235 2995880 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2986 136788 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:55:11Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                     4669.
+Pages active:                                1651869.
+Pages inactive:                              1088220.
+ 3235 3457528 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2986 136800 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+00:55:42Z
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                                     7213.
+Pages active:                                1650743.
+Pages inactive:                              1129527.
+ 3235 3504816 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-o
+ 2986 137048 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-100000002.0.LTS/x64/Contents/Home/bin/java -Xmx64m -Xms64m -Dorg.gradle.jvmargs=-Xmx8g -XX:+Use
+
+=== job end (00:55:45Z), status failure ===
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   131Gi     9%    459k  1.4G    0%   /
