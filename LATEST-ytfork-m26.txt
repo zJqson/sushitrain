@@ -1,18 +1,13 @@
-run 213: FAILURE at step 'b1' - daf5b80 - 2026-12-30T19:42:34Z
+run 214: FAILURE - aa19a74 - 2026-12-30T20:01:57Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52822855358 (attempt 1)
-Commit:   daf5b80638ccc02d3a8856bae0fa3475cde0227a
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52826713663 (attempt 1)
+Commit:   aa19a74249310fb229d46f8f6f9686727b7bca95
 App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
-Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success xcode_cache_restore=success b1=failure b2=skipped collect=skipped
+Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m26-run-213.log (381 lines)
+Log:      ytfork-m26-run-214.log (1 lines)
 
-First 5 error lines of the build output (number = line in ytfork-m26-run-213.log):
-   252: e: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ytsite/YtMyPic.ios.kt:164:17 Unresolved reference 'actionAtItemEnd'.
-   254: > Task :shared:compileKotlinIosArm64 FAILED
-   258: FAILURE: Build failed with an exception.
-   260: * What went wrong:
-   261: Execution failed for task ':shared:compileKotlinIosArm64' (registered in build file 'shared/build.gradle.kts').
+No error lines found in the build output. (Look at the end of the log.)
