@@ -1,13 +1,13 @@
-run 222: CANCELLED - d9ad11e - 2026-12-30T22:15:25Z
+run 224: FAILURE - 1fc1977 - 2026-12-30T22:30:44Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52849098940 (attempt 1)
-Commit:   d9ad11e63a911894ec0f84579250c82eae661c1c
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52851050594 (attempt 1)
+Commit:   1fc19770046789e683e6486a80b4d09888505b91
 App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   CANCELLED
+Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-m26-run-222.log (1 lines)
+Log:      ytfork-m26-run-224.log (1 lines)
 
 No error lines found in the build output. (Look at the end of the log.)
