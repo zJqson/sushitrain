@@ -1,24 +1,19 @@
-run 243: SUCCESS - c3a78d3 - 2026-12-31T03:27:43Z
+run 244: FAILURE - 0e9c538 - 2026-12-31T03:37:50Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52891052758 (attempt 1)
-Commit:   c3a78d3b5c0a9c27ed53351e1aa41d65d8922202
-App:      ytfork-m26
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52894856746 (attempt 1)
+Commit:   0e9c538e5719a2e9cfde8f99edb7ba8bd415df6c
+App:      ytfork-ui-check
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
-Status:   SUCCESS
-Steps:    host=success src=success log_init=success xcode=success platform=success java=success apply=success cache_restore=success xcode_cache_restore=success b1=success b2=success collect=success
-Release:  https://github.com/zJqson/sushitrain/releases/download/ytfork-m26-243/Metrolist.ipa
-IPA:      09b5c3e60f9b2ae8bba06c9df6aab19686bb361cded487c57cec59dae16fbd08  Metrolist.ipa
-Log:      ytfork-m26-run-243.log (2744 lines)
+Status:   FAILURE
+Steps:    (none)
+Release:  (none)
+IPA:      (none)
+Log:      ytfork-ui-check-run-244.log (300 lines)
 
-First 11 error lines of the build output (number = line in ytfork-m26-run-243.log):
-   265: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/settings/SeasonalAppIcon.kt:23:35 'fun currentSystemDefault(): TimeZone' is deprecated. Use TimeZoneContext.System.currentTimeZone instead.
-   266: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ui/components/CastDeviceDialog.kt:131:25 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = 
-   279: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtMyPicSheet.kt:446:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   292: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:1747:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
-   294: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtShell.kt:2392:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ...
-   295: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:303:17 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   296: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:359:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   297: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:381:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   298: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:592:21 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle =
-   299: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/commonMain/kotlin/com/metrolist/shared/ytsite/YtStyleSheet.kt:618:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps:
-   307: w: file:///Users/runner/work/sushitrain/sushitrain/src/shared/src/iosMain/kotlin/com/metrolist/shared/ui/settings/IosSettingsHost.ios.kt:237:85 'val current: LocaleList' is deprecated. LocaleList.current is not backed by snapshot state and does not notify readers on updates. In @Composable functions
+First 6 error lines of the build output (number = line in ytfork-ui-check-run-244.log):
+   265: > Task :shared:compileKotlinDesktop FAILED
+   269: FAILURE: Build failed with an exception.
+   271: * What went wrong:
+   272: Execution failed for task ':shared:compileKotlinDesktop' (registered in build file 'shared/build.gradle.kts').
+   290: grep: shared/build/test-results/desktopTest/*ytsite*.xml: No such file or directory
+   300: base64: 'shared/build/ytshots/*.jpg': No such file or directory
