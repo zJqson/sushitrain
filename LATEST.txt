@@ -1,17 +1,13 @@
-run 251: FAILURE - 55646c5 - 2026-12-31T11:17:59Z
+run 252: FAILURE - 2cfe73d - 2026-12-31T11:22:02Z
 
-Run:      https://github.com/zJqson/sushitrain/actions/runs/52953411221 (attempt 1)
-Commit:   55646c5865574babe71fe6344b29397baa357725
-App:      ytfork-ui-check
+Run:      https://github.com/zJqson/sushitrain/actions/runs/52953430406 (attempt 1)
+Commit:   2cfe73d39b65f389a8194dc36f78cea0a0ba2c17
+App:      ytfork-m26
 Source:   MetrolistGroup/Metrolist@f9a1cfe53090a4d98e08f925bf8142891193966d
 Status:   FAILURE
 Steps:    (none)
 Release:  (none)
 IPA:      (none)
-Log:      ytfork-ui-check-run-251.log (1073 lines, start and end only: it was too long)
+Log:      ytfork-m26-run-252.log (1 lines)
 
-First 4 error lines of the build output (number = line in ytfork-ui-check-run-251.log):
-   525: > Task :shared:desktopTest FAILED
-   529: FAILURE: Build failed with an exception.
-   531: * What went wrong:
-   532: Execution failed for task ':shared:desktopTest'.
+No error lines found in the build output. (Look at the end of the log.)
